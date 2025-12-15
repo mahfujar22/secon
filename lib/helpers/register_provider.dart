@@ -1,19 +1,13 @@
-import 'package:provider/provider.dart';
+// import 'package:kabirumar/provider/verification_masjid_provider.dart';
 
-import '../provider/subscription_provider.dart';
+import 'package:provider/provider.dart';
+import 'package:yanivash/providers/auth_provider.dart';
+
+
+
 
 var providers = [
-  // ChangeNotifierProvider<EmailProvider>(create: ((context) => EmailProvider())),
+  ChangeNotifierProvider<AuthProvider>(create: (context) => AuthProvider()),
 
-  // ChangeNotifierProvider(create: (_) => InternetConnectionProvider()),
 
-  // ChangeNotifierProvider<SubscriptionProvider>(
-  //     create: ((context) => SubscriptionProvider())),
-  ChangeNotifierProvider<SubscriptionProvider>(
-    create: ((context) => SubscriptionProvider()),
-  ),
-
-  // ChangeNotifierProvider<DateTimeProvider>(
-  //   create: ((context) => DateTimeProvider()),
-  // ),
 ];
