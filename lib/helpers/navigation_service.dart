@@ -18,23 +18,28 @@ final class NavigationService {
     return await navigatorKey.currentState!.popAndPushNamed(routeName);
   }
 
-  static Future<dynamic> navigateToUntilReplacement(String routeName) =>
+  static Future<dynamic> navigateToReplacementUntil(
+    String routeName,
+  ) =>
       navigatorKey.currentState!.pushNamedAndRemoveUntil(
         routeName,
-        (route) => false,
+        (Route<dynamic> route) => false,
       );
 
   static Future<dynamic> navigateToWithArgs(
     String routeName,
     Map<String, dynamic>? map,
-  ) => navigatorKey.currentState!.pushNamed(routeName, arguments: map);
+  ) =>
+      navigatorKey.currentState!.pushNamed(routeName, arguments: map);
 
   static Future<dynamic> popAndReplaceWihArgs(
-    String routeName,
-    Map<String, dynamic>? map,
-  ) => navigatorKey.currentState!.popAndPushNamed(routeName, arguments: map);
+          String routeName, Map<String, dynamic>? map) =>
+      navigatorKey.currentState!.popAndPushNamed(routeName, arguments: map);
 
-  static Future<dynamic> navigateToWithObject(String routeName, Object? obj) =>
+  static Future<dynamic> navigateToWithObject(
+    String routeName,
+    Object? obj,
+  ) =>
       navigatorKey.currentState!.pushNamed(routeName, arguments: obj);
 
   static get goBack => navigatorKey.currentState!.pop();
@@ -43,7 +48,17 @@ final class NavigationService {
 
   static get context => navigatorKey.currentContext;
 
-  static void goBackCall() {
-    navigatorKey.currentState?.pop();
+ static void goBackCall() {
+    navigatorKey.currentState?.pop(context);
   }
+
+  // For loading screen navigation to prevent stack accumulation
+  static Future<dynamic>? navigateAndClearStack(String routeName) {
+    if (navigatorKey.currentState != null) {
+      return navigatorKey.currentState!
+          .pushNamedAndRemoveUntil(routeName, (route) => false);
+    }
+    return null;
+  }
+
 }

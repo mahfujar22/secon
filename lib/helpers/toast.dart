@@ -1,33 +1,62 @@
-// import 'package:get/get.dart';
+// ignore_for_file: deprecated_member_use
 
-// final class ToastUtil {
-//   ToastUtil._();
-//   static void showLongToast(String message) {
-//     String trn = message.tr;
-//     Fluttertoast.showToast(
-//       msg: trn,
-//       toastLength: Toast.LENGTH_LONG,
-//     );
-//   }
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:yanivash/gen/colors.gen.dart';
 
-//   static void showShortToast(String message) {
-//     Fluttertoast.showToast(
-//       msg: message.tr,
-//       toastLength: Toast.LENGTH_SHORT,
-//     );
-//   }
 
-//   static void showNoInternetToast() {
-//     Fluttertoast.showToast(
-//       msg: "Please check your internet connection".tr,
-//       toastLength: Toast.LENGTH_SHORT,
-//     );
-//   }
+import '../constants/text_font_style.dart';
 
-//   static void showNotLoggedInToast() {
-//     Fluttertoast.showToast(
-//       msg: "Please login to perform this operation".tr,
-//       toastLength: Toast.LENGTH_SHORT,
-//     );
-//   }
-// }
+final class ToastUtil {
+  ToastUtil._();
+
+  static void showErrorMessage({required String message, String? title}) {
+    Get.snackbar(
+      titleText: Text(
+        title ?? "Warning",
+        style: TextFontStyle.font16cFB7422CCfigtreeInterw500.copyWith(
+          fontSize: 16.sp,
+          color: AppColors.stateColor,
+          fontStyle: FontStyle.normal,
+        ),
+      ),
+      messageText: Text(
+        message,
+        style: TextFontStyle.font16cFB7422CCfigtreeInterw500.copyWith(
+          fontSize: 13.sp,
+          color: AppColors.cyellowEFCA3A,
+          fontStyle: FontStyle.normal,
+          fontWeight: FontWeight.w400,
+        ),
+      ),
+      "",
+      message,
+      // backgroundColor: Color.fromARGB(255, 244, 112, 89),
+      borderRadius: 26.r,
+      margin: EdgeInsets.only(left: 20.w, right: 20.w, top: 8.h, bottom: 12.h),
+      snackPosition: SnackPosition.TOP,
+    );
+  }
+
+  static void showSuccessMessage(String message) {
+    Get.snackbar(
+      titleText: Text(
+        "Successful",
+        // style: TextFontStyle.headline16w600CFFFFFFPoppins,
+      ),
+      messageText: Text(
+        message,
+        // style: TextFontStyle.headline14w500C242424Poppins.copyWith(
+        //   color: AppColors.cFFFFFF,
+        // ),
+      ),
+      "",
+      message,
+      backgroundColor: AppColors.allPrimaryColor,
+      borderRadius: 26.r,
+      margin: EdgeInsets.only(left: 20.w, right: 20.w, top: 8.h, bottom: 10.h),
+      snackPosition: SnackPosition.TOP,
+    );
+  }
+}

@@ -1,38 +1,37 @@
-// ignore_for_file: unused_element
-
 import 'dart:io';
-
 import 'package:flutter/cupertino.dart';
+import 'package:yanivash/features/auth/presentation/OTP_verification_screen.dart';
+import 'package:yanivash/features/auth/presentation/login_screen.dart';
+import 'package:yanivash/features/auth/presentation/new_password_screen.dart';
+import 'package:yanivash/features/school_and_class_part/presentation/add_your_school_screen.dart';
+import 'package:yanivash/features/school_and_class_part/presentation/chose_your_role_screen.dart';
+import 'package:yanivash/features/school_and_class_part/presentation/create_your_class_screen.dart';
+import 'package:yanivash/features/school_and_class_part/presentation/email_verification_screen.dart';
+import 'package:yanivash/features/school_and_class_part/presentation/set_up_password.dart';
+import 'package:yanivash/features/school_and_class_part/presentation/signUp_screen.dart';
+import 'package:yanivash/features/settings/presentation/setting_screen.dart';
+
+import '../features/auth/presentation/forgot_password_screen.dart';
 
 final class Routes {
   static final Routes _routes = Routes._internal();
   Routes._internal();
   static Routes get instance => _routes;
 
-  static const String logInScreen = '/logIn';
-  static const String signUpScreen = '/signUp';
-  static const String forgetPasswordScreen = '/forget_password';
-  static const String newPasswordScreen = '/new_passowrd';
-  static const String otpVerifyScreen = '/otp_verify';
-  // static const String home = '/home';
-  static const String navigationScreen = '/nav_bar_screen';
-  static const String profileScreen = '/profile_screen';
-  // static const String onBordingScreen = '/onbording_screen';
-  static const String howYourFreeTrialScreen = '/how_your_free_trail_screen';
-  static const String archiveDetailsScreen = '/archive_details_screen';
-  static const String notificationScreen = '/notification_screen';
-  static const String editProfileScreen = '/edit_profile_screen';
-  static const String dailyCheckInScreen = '/daily_check_in_screen';
-  static const String deleteAccountScreen = '/delete_account';
-  static const String pastMoodsScreen = '/past_moods';
-  static const String onbordingNameFieldScreen = '/name_field_screen';
-  static const String onbordingProfilePhotoUploadScreen =
-      '/profile_photo_upload_screen';
-  static const String onBordingSetupScreen = '/set_up_screen';
-  static const String screenView = '/screen_view';
-  static const String addTripScreen = '/add_trip_screen';
-  static const String addArchiveScreen = '/add_archive_screen';
-  static const String addTaskScreen = '/add_task_screen';
+  // ################## Auth User ##################
+  static const String logInScreen = '/logInScreen';
+  static const String forgetPassScreen = '/forgetPassScreen';
+  static const String setPasswordScreen = '/setPasswordScreen';
+  static const String oTPInputScreen = '/oTPInputScreen';
+
+  // ################## School and class Information ##################
+  static const String signUpScreen = '/signUpScreen ';
+  static const String emailVerification = '/emailVerification';
+  static const String setUpPassword = '/setUpPassword';
+  static const String addYourSchool = '/addYourSchool';
+  static const String choseYourRole = '/choseYourRole';
+  static const String createYourSchool = '/createYourSchool';
+  static const String settingscreen = '/settingscreen';
 }
 
 final class RouteGenerator {
@@ -42,28 +41,90 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
-      //TODO: if need to pass any argument
-      // case Routes.addArchiveScreen:
-      //   Map<String, dynamic> args = settings.arguments as Map<String, dynamic>;
-      //   return Platform.isAndroid
-      //       ? _FadedTransitionRoute(
-      //         widget: AddArchiveScreen(data: args),
-      //         settings: settings,
-      //       )
-      //       : CupertinoPageRoute(
-      //         builder: (context) => AddArchiveScreen(data: args),
-      //       );
+      // ################## Auth User ##################
+      case Routes.logInScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: LogInScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => LogInScreen());
 
-      // case Routes.screenView:
-      //   Map<String, dynamic> data = settings.arguments as Map<String, dynamic>;
-      //   return Platform.isAndroid
-      //       ? _FadedTransitionRoute(
-      //         widget: ScreenView(widget: data["widget"]),
-      //         settings: settings,
-      //       )
-      //       : CupertinoPageRoute(
-      //         builder: (context) => ScreenView(widget: data["widget"]),
-      //       );
+      case Routes.forgetPassScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+                widget: ForgotPasswordScreen(),
+                settings: settings,
+              )
+            : CupertinoPageRoute(builder: (context) => ForgotPasswordScreen());
+
+      case Routes.oTPInputScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+                widget: OTPVerificationScreen(),
+                settings: settings,
+              )
+            : CupertinoPageRoute(builder: (context) => OTPVerificationScreen());
+
+      case Routes.setPasswordScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+                widget: NewPasswordScreen(),
+                settings: settings,
+              )
+            : CupertinoPageRoute(builder: (context) => NewPasswordScreen());
+
+      // ################## School and class Information ##################
+
+      case Routes.signUpScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: SignUpScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => SignUpScreen());
+
+      case Routes.emailVerification:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+                widget: EmailVerificationScreen(),
+                settings: settings,
+              )
+            : CupertinoPageRoute(
+                builder: (context) => EmailVerificationScreen(),
+              );
+
+      case Routes.setUpPassword:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+                widget: SetUpPasswordScreen(),
+                settings: settings,
+              )
+            : CupertinoPageRoute(builder: (context) => SetUpPasswordScreen());
+
+      case Routes.addYourSchool:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+                widget: AddYourSchoolScreen(),
+                settings: settings,
+              )
+            : CupertinoPageRoute(builder: (context) => AddYourSchoolScreen());
+
+      case Routes.choseYourRole:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+                widget: ChoseYourRoleScreen(),
+                settings: settings,
+              )
+            : CupertinoPageRoute(builder: (context) => ChoseYourRoleScreen());
+
+      case Routes.createYourSchool:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+                widget: CreateYourSchoolScreen(),
+                settings: settings,
+              )
+            : CupertinoPageRoute(
+                builder: (context) => CreateYourSchoolScreen(),
+              );
+      case Routes.settingscreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: SettingScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => SettingScreen());
 
       default:
         return null;
@@ -80,25 +141,27 @@ class _FadedTransitionRoute extends PageRouteBuilder {
     : super(
         settings: settings,
         reverseTransitionDuration: const Duration(milliseconds: 1),
-        pageBuilder: (
-          BuildContext context,
-          Animation<double> animation,
-          Animation<double> secondaryAnimation,
-        ) {
-          return widget;
-        },
+        pageBuilder:
+            (
+              BuildContext context,
+              Animation<double> animation,
+              Animation<double> secondaryAnimation,
+            ) {
+              return widget;
+            },
         transitionDuration: const Duration(milliseconds: 1),
-        transitionsBuilder: (
-          BuildContext context,
-          Animation<double> animation,
-          Animation<double> secondaryAnimation,
-          Widget child,
-        ) {
-          return FadeTransition(
-            opacity: CurvedAnimation(parent: animation, curve: Curves.ease),
-            child: child,
-          );
-        },
+        transitionsBuilder:
+            (
+              BuildContext context,
+              Animation<double> animation,
+              Animation<double> secondaryAnimation,
+              Widget child,
+            ) {
+              return FadeTransition(
+                opacity: CurvedAnimation(parent: animation, curve: Curves.ease),
+                child: child,
+              );
+            },
       );
 }
 
@@ -120,3 +183,36 @@ class ScreenTitle extends StatelessWidget {
     );
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//  weenAnimationBuilder(
+//   child: Widget,
+//   tween: Tween<double>(begin: 0, end: 1),
+//   duration: Duration(milliseconds: 1000),
+//   curve: Curves.bounceIn,
+//   builder: (BuildContext context, double _val, Widget child) {
+//     return Opacity(
+//       opacity: _val,
+//       child: Padding(
+//         padding: EdgeInsets.only(top: _val * 50),
+//         child: child
+//       ),
+//     );
+//   },
+// );
