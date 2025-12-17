@@ -10,6 +10,7 @@ import 'package:yanivash/features/school_and_class_part/presentation/email_verif
 import 'package:yanivash/features/school_and_class_part/presentation/set_up_password.dart';
 import 'package:yanivash/features/school_and_class_part/presentation/signUp_screen.dart';
 import 'package:yanivash/features/settings/presentation/setting_screen.dart';
+import 'package:yanivash/features/teacher_ongoing_lesson_part/presentation/ongoing_lesson.dart';
 
 import '../features/auth/presentation/forgot_password_screen.dart';
 
@@ -32,6 +33,13 @@ final class Routes {
   static const String choseYourRole = '/choseYourRole';
   static const String createYourSchool = '/createYourSchool';
   static const String settingscreen = '/settingscreen';
+
+  // ################## Teacher ongoing Lesson part ##################
+  static const String ongoingLesson = '/ongoingLesson';
+
+
+
+
 }
 
 final class RouteGenerator {
@@ -125,6 +133,16 @@ final class RouteGenerator {
         return Platform.isAndroid
             ? _FadedTransitionRoute(widget: SettingScreen(), settings: settings)
             : CupertinoPageRoute(builder: (context) => SettingScreen());
+
+
+
+      // ################## Teacher ongoing Lesson part ##################
+
+
+      case Routes.ongoingLesson:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: OngoingLesson(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => OngoingLesson());      
 
       default:
         return null;
