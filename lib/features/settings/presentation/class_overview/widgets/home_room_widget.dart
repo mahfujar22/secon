@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:yanivash/constants/text_font_style.dart';
 import 'package:yanivash/gen/colors.gen.dart';
 
@@ -16,13 +17,30 @@ class HomeRoomWidget extends StatelessWidget {
           children: [
             Text(
               'Class Secret Code',
-              style: TextFontStyle.font18c000000figtreeInterw500,
+              style: TextFontStyle.textFontStyleFigtreeSamiBold16W600.copyWith(
+                color: AppColors.c000000,
+                fontSize: 18.sp,
+              ),
             ),
 
             ListTile(
               leading: Icon(Icons.person_outline_rounded),
-              title: Text('Rachel Green',style: TextFontStyle.font16c3D3C36figtreeInterw500,),
-              subtitle: Text('rachel.green@gmail.com',style: TextFontStyle.font16c595C53figtreeInterw400,),
+              title: Text(
+                'Rachel Green',
+                style: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
+                  color: AppColors.c3D3C36,
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              subtitle: Text(
+                'rachel.green@gmail.com',
+                style: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
+                  color: AppColors.c3D3C36,
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
             ),
           ],
         ),
