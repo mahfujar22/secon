@@ -116,6 +116,9 @@ class AppColors {
   /// Color: #FFF3F3F3
   static const Color cF3F3F3 = Color(0xFFF3F3F3);
 
+  /// Color: #FFF4F6F8
+  static const Color cF4F6F8 = Color(0xFFF4F6F8);
+
   /// Color: #FFFB7422
   static const Color cFB7422 = Color(0xFFFB7422);
 

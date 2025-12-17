@@ -7,8 +7,6 @@ import 'package:yanivash/gen/colors.gen.dart';
 import 'package:yanivash/helpers/toast.dart';
 import 'package:yanivash/helpers/ui_helpers.dart';
 
-import '../../../../../constants/text_font_style.dart';
-
 class SecretCodeWidget extends StatelessWidget {
   const SecretCodeWidget({super.key});
 
@@ -16,6 +14,7 @@ class SecretCodeWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final TextEditingController passwordController = TextEditingController();
     return Card(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       color: AppColors.cFFFFFF,
       child: Padding(
         padding: const EdgeInsets.all(20.0),
@@ -24,7 +23,9 @@ class SecretCodeWidget extends StatelessWidget {
             Text(
               'Class Secret Code',
               style: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
-                color: AppColors.c000000,fontSize: 18.sp,fontWeight: FontWeight.w500
+                color: AppColors.c000000,
+                fontSize: 18.sp,
+                fontWeight: FontWeight.w500,
               ),
             ),
             Text(

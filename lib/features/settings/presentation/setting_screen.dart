@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:yanivash/features/settings/presentation/class_overview/class_overview_tab.dart';
 import 'package:yanivash/features/settings/presentation/class_overview/widgets/home_room_widget.dart';
-import 'package:yanivash/features/settings/presentation/class_overview/widgets/secret_code_widget.dart';
+import 'package:yanivash/features/settings/presentation/subject_teachers/subject_teachers.dart';
 import '../../../../constants/text_font_style.dart';
 import '../../../../gen/colors.gen.dart';
 
@@ -82,7 +82,7 @@ class _SettingScreenState extends State<SettingScreen>
         controller: _tabController,
         children: [
           ClassOverviewTab(),
-          SecretCodeWidget(),
+          SubjectTeachers(),
           HomeRoomWidget(),
         ],
       ),
