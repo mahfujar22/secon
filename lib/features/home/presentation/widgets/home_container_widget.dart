@@ -80,7 +80,7 @@ class ContainerWidget extends StatelessWidget {
                   titleName,
                   style:
                       textStyle ??
-                      TextFontStyle.font14c595C53figtreeInterw400.copyWith(
+                      TextFontStyle.textFontStyleFigtree14W400.copyWith(
                         color: fontColor ?? Color(0xFFF6F4EC),
                         fontWeight: FontWeight.w700,
                         fontSize: fontSize ?? 14.sp,
@@ -94,7 +94,7 @@ class ContainerWidget extends StatelessWidget {
                   number,
                   style:
                       textStyle ??
-                      TextFontStyle.font14c595C53figtreeInterw400.copyWith(
+                      TextFontStyle.textFontStyleFigtree14W400.copyWith(
                         color: fontNumColor ?? Color(0xFFF6F4EC),
                         fontWeight: FontWeight.w600,
                         fontSize: fontNumSize ?? 16.sp,

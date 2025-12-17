@@ -29,8 +29,13 @@ appBar: AppBar(
   ),
       title: Column(crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Derech Erets',style: TextFontStyle.font16c2E3227figtreeInterw600,),
-                Text('Technion Israel Institute of Tec...',style: TextFontStyle.font12c595C53figtreeInterw400,),
+                Text('Derech Erets',style: TextFontStyle.textFontStyleFigtreeBold24W600.copyWith(
+                  color: AppColors.c2E3227
+                ),),
+                Text('Technion Israel Institute of Tec...',style: TextFontStyle.textFontStyleFigtree14W400.copyWith(
+                  color: AppColors.c595C53,
+                  fontSize: 12,
+                ),),
               ],
             ),
       
@@ -55,7 +60,9 @@ appBar: AppBar(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             UIHelper.verticalSpace(17.sp),
-            Text('Select Class',style: TextFontStyle.font14c000000figtreeInterw400,),
+            Text('Select Class',style: TextFontStyle.textFontStyleFigtree14W400.copyWith(
+              color: AppColors.c000000,
+            ),),
             DropDownWidgets(),
             UIHelper.verticalSpace(16),
             CardWidget(onTap: () { NavigationService.navigateTo(Routes.settingscreen); },

@@ -42,5 +42,18 @@
     <color name="cDDDDDD">#FFDDDDDD</color>
     <color name="cEEEEEE">#FFEEEEEE</color>
     <color name="c514E4C">#FF514E4C</color>
+    <color name="cEEEEEE">#FFEEEEEE</color>
+    <color name="c595C5399">#FF595C5399</color>
+    <color name="c333030">#FF333030</color>
+    <color name="c595C53B2">#FF595C53B2</color>
+    <color name="cCBE3FA">#FFCBE3FA</color>
+    <color name="c6B6B70">#FF6B6B70</color>
+    <color name="c1E88E5">#FF1E88E5</color>
+    <color name="cB74221F">#FFFB74221F</color>
+    <color name="cFF4842">#FFFF4842</color>
+
+
 
 </colors>
+
+    static const Color cFF4842  = Color( 0xFFFF4842);
