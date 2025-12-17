@@ -13,6 +13,10 @@ import 'package:yanivash/features/settings/presentation/setting_screen.dart';
 import 'package:yanivash/features/teacher_ongoing_lesson_part/presentation/ongoing_lesson.dart';
 
 import '../features/auth/presentation/forgot_password_screen.dart';
+import '../features/home/presentation/home_screen.dart';
+import '../features/school_and_class_part/presentation/add_student_screen.dart';
+import '../features/school_and_class_part/presentation/join_class_screen.dart';
+import '../features/school_and_class_part/presentation/pending_screen.dart' show PendingScreen;
 
 final class Routes {
   static final Routes _routes = Routes._internal();
@@ -36,6 +40,10 @@ final class Routes {
 
   // ################## Teacher ongoing Lesson part ##################
   static const String ongoingLesson = '/ongoingLesson';
+  static const String joinClass = '/joinClass';
+  static const String pendingClass = '/pendingClass';
+  static const String addStudents = '/addStudents';
+  static const String homeScreen = '/homeScreen';
 
 
 
@@ -143,6 +151,28 @@ final class RouteGenerator {
         return Platform.isAndroid
             ? _FadedTransitionRoute(widget: OngoingLesson(), settings: settings)
             : CupertinoPageRoute(builder: (context) => OngoingLesson());      
+       case Routes.joinClass:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: JoinClassScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => JoinClassScreen());
+
+
+      case Routes.pendingClass:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget:  PendingScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) =>  PendingScreen());
+
+      case Routes.addStudents:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget:  AddStudentScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) =>  AddStudentScreen());
+
+      case Routes.homeScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget:  HomeScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) =>  HomeScreen());
+
+
 
       default:
         return null;

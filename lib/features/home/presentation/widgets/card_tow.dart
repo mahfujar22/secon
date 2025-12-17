@@ -29,12 +29,17 @@ class CardTow extends StatelessWidget {
             UIHelper.verticalSpace(16.h),
             Text(
               'Create New Class',
-              style: TextFontStyle.font16c3D3C36figtreeInterw500,
+              style: TextFontStyle.textFontStyleFigtreeSamiBold16W600.copyWith(
+                color: AppColors.c1F2120,
+               
+              ),
             ),
             UIHelper.verticalSpace(8.h),
             Text(
               'Add a new class to start managing more \nstudents and lessons',
-              style: TextFontStyle.font14c595C53figtreeInterw400,
+              style: TextFontStyle.textFontStyleFigtree14W400.copyWith(
+                color: AppColors.c595C53
+              ),
               textAlign: TextAlign.center,
             ),
             UIHelper.verticalSpace(24.h),

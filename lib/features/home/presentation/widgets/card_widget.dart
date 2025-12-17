@@ -30,11 +30,15 @@ class CardWidget extends StatelessWidget {
                   children: [
                     Text(
                       'Class Name',
-                      style: TextFontStyle.font14c000000figtreeInterw400,
+                      style: TextFontStyle.textFontStyleFigtree16W600.copyWith(
+                        color: AppColors.c3D3C36,fontWeight: FontWeight.w500,
+                      ),
                     ),
                     Text(
                       'Grade 8',
-                      style: TextFontStyle.font14c595C53figtreeInterw400,
+                      style: TextFontStyle.textFontStyleFigtree14W400.copyWith(
+                        color: AppColors.c595C53
+                      ),
                     ),
                   ],
                 ),

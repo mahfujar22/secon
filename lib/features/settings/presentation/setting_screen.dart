@@ -55,7 +55,10 @@ class _SettingScreenState extends State<SettingScreen>
       appBar: AppBar(
         title: Text(
           "Class Setting",
-          style: TextFontStyle.font18c2E3227figtreeInterw500,
+          style: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
+            color: AppColors.c2E3227,fontSize: 18.sp,
+          ),
+         
         ),
         backgroundColor: AppColors.cFFFFFF,
         bottom: PreferredSize(
@@ -126,7 +129,10 @@ class TabContaineWidget extends StatelessWidget {
             SizedBox(width: 6.w),
             Text(
               title,
-              style: TextFontStyle.font14c000000figtreeInterw400,
+              style: TextFontStyle.textFontStyleFigtree14W400.copyWith(
+                color: AppColors.c000000
+              ),
+             
             ),
           ],
         ),

@@ -7,6 +7,9 @@ import 'package:yanivash/features/school_and_class_part/widgets/text_field.dart'
 import 'package:yanivash/gen/colors.gen.dart';
 import 'package:yanivash/helpers/ui_helpers.dart';
 
+import '../../../helpers/all_routes.dart';
+import '../../../helpers/navigation_service.dart' show NavigationService;
+
 class CreateYourSchoolScreen extends StatefulWidget {
   const CreateYourSchoolScreen({super.key});
 
@@ -144,7 +147,7 @@ class _CreateYourSchoolScreenState extends State<CreateYourSchoolScreen> {
                 CustomButtonTow(
                   name: 'Continue',
                   onCallBack: () {
-                    //NavigationService.navigateTo(Routes.choseYourRole);
+                    NavigationService.navigateTo(Routes.addStudents);
                     // log("Sign in Called");
                   },
                   context: context,

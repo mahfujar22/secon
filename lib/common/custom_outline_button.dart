@@ -55,7 +55,7 @@ class CustomOutlineButton extends StatelessWidget {
               Text(
                 btnName,
                 style: textStyle ??
-                    TextFontStyle.font14c000000figtreeInterw400.copyWith(
+                    TextFontStyle.textFontStyleFigtree14W400.copyWith(
                       color: fontColor ?? AppColors.allPrimaryColor,
                       fontWeight: FontWeight.w700,
                       fontSize: fontSize ?? 14.sp,

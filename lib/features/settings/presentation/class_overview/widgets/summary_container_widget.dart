@@ -52,19 +52,28 @@ class SummaryContainerWidget extends StatelessWidget {
               child: icon,
             ),
           ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: textStyle ?? TextFontStyle.font16c9333EAfigtreeInterw600,
-              ),
-              Text(
-                subtitle,
-                style:
-                    subtextStyle ?? TextFontStyle.font12c595C53figtreeInterw400,
-              ),
-            ],
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: textStyle ?? TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
+                    color: AppColors.c9333EA,fontSize: 16,fontWeight: FontWeight.w600
+                  )
+                 
+                ),
+                Text(
+                  subtitle,
+                  style:
+                      subtextStyle ?? TextFontStyle.textFontStyleFigtree14W400.copyWith(
+                        color: AppColors.c595C53,fontSize: 12,
+                      )
+                      
+                ),
+              ],
+            ),
           ),
         ],
       ),
