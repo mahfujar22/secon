@@ -44,7 +44,7 @@ class MyApp extends StatelessWidget {
           ),
 
           builder: (context, widget) {
-            return MediaQuery(data: MediaQuery.of(context), child: widget!);
+            return MediaQuery(data: MediaQuery.of(context), child: widget!);//some changes
           },
 
           home: HomeScreen(),
