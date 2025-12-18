@@ -5,6 +5,7 @@ import 'package:yanivash/gen/colors.gen.dart';
 class CommonTextFromField extends StatefulWidget {
   final TextEditingController controller;
   final String hintText;
+  final TextStyle? hintStyle;
   final String? labelText;
   final IconData? prefixIcon;
   final IconData? suffixIcon;
@@ -25,7 +26,7 @@ class CommonTextFromField extends StatefulWidget {
     this.keyboardType = TextInputType.text,
     this.validator,
     this.onSuffixTap,
-    this.suffixIconColor,
+    this.suffixIconColor, this.hintStyle,
   });
 
   @override
@@ -51,6 +52,7 @@ class _CommonTextFromFieldState extends State<CommonTextFromField> {
         decoration: InputDecoration(
           labelText: widget.labelText,
           hintText: widget.hintText,
+          hintStyle:widget.hintStyle?? TextFontStyle.textFontStyleFigtree14W400,
           // suffixIcon: widget.suffixIcon != null
           //     ? GestureDetector(
           //   onTap: widget.onSuffixTap,

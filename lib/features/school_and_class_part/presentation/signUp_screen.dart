@@ -2,7 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:yanivash/common/common_arow_back_widgets.dart';
-import 'package:yanivash/common/custom_button_tow.dart';
+import 'package:yanivash/common/custom_button_two.dart';
 import 'package:yanivash/common/custom_text_field.dart';
 import 'package:yanivash/common/custom_text_field_one.dart';
 import 'package:yanivash/constants/text_font_style.dart';
