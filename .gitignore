@@ -7,7 +7,7 @@
 .buildlog/
 .history
 
-
+.dart_tool/
 
 # Flutter repo-specific
 /bin/cache/
