@@ -17,7 +17,7 @@ final class ToastUtil {
         title ?? "Warning",
         style: TextFontStyle.font16cFB7422CCfigtreeInterw500.copyWith(
           fontSize: 16.sp,
-          color: AppColors.stateColor,
+         // color: AppColors.stateColor,
           fontStyle: FontStyle.normal,
         ),
       ),
@@ -25,7 +25,7 @@ final class ToastUtil {
         message,
         style: TextFontStyle.font16cFB7422CCfigtreeInterw500.copyWith(
           fontSize: 13.sp,
-          color: AppColors.cyellowEFCA3A,
+          //color: AppColors.cyellowEFCA3A,
           fontStyle: FontStyle.normal,
           fontWeight: FontWeight.w400,
         ),
