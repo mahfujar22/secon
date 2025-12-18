@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../common/custom_button_tow.dart';
+import '../../../common/custom_button_two.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/colors.gen.dart';
 

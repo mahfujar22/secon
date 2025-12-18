@@ -9,6 +9,7 @@ class CustomButton extends StatelessWidget {
   final TextStyle? textStyle;
   final double? borderRadius;
   final Color? bgColor;
+  final Color? borderColor;
   final Color? fontColor;
   final double? height;
   final double? width;
@@ -26,7 +27,7 @@ class CustomButton extends StatelessWidget {
     this.width,
     this.fontSize,
     this.fontColor,
-    this.icon, 
+    this.icon, this.borderColor, 
   });
 
   @override
@@ -42,7 +43,7 @@ class CustomButton extends StatelessWidget {
           color: bgColor ?? AppColors.allPrimaryColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(borderRadius ?? 12.r),
-            side: BorderSide(color: bgColor ?? AppColors.allPrimaryColor),
+            side: BorderSide(color: borderColor ?? AppColors.allPrimaryColor),
           ),
         ),
         child: FittedBox(
