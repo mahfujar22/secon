@@ -223,7 +223,7 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
                         children: [
                           CommonValueCard(
                             title: 'Derech Erets',
-                            backgroundColor: AppColors.cF37021,
+                            backgroundColor: AppColors.cFF6900,
                             icon: Icon(
                               Icons.sentiment_satisfied,
                               color: AppColors.cFFFFFF,

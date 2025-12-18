@@ -101,7 +101,7 @@ class LesssonOverviewWidget extends StatelessWidget {
                             lessonItem['note']!,
                             style: TextFontStyle
                                 .textFontStyleFigtree14W400
-                                .copyWith(color: AppColors.c2F80ED, decoration: TextDecoration.underline, decorationThickness: 1.5),
+                                .copyWith(color: AppColors.c1988EA, decoration: TextDecoration.underline, decorationThickness: 1.5),
                           ),
                         ),
                       ],

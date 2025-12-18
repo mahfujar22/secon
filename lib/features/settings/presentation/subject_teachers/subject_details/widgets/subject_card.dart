@@ -74,9 +74,9 @@ class SubjectCard extends StatelessWidget {
                 ),
                 CommonTextContainer(
                   name: "In Progress",
-                  bgColor: AppColors.c99EFC4,
+                  bgColor: AppColors.cB9F8CF,
                   textStyle: TextFontStyle.textFontStyleFigtree14W400.copyWith(
-                    color: AppColors.c002A15,
+                    color: AppColors.c00A63E,
                   ),
                 ),
               ],
