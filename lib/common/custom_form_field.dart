@@ -145,23 +145,8 @@ final class CustomFormField extends StatelessWidget {
       ),
       style:
           style ??
-          TextFontStyle.font14c595C53figtreeInterw400.copyWith(
-            color: AppColors.cEFCA3A,
-<<<<<<< HEAD
-=======
           TextFontStyle.textFontStyleFigtree14W400.copyWith(
-<<<<<<< HEAD
-            color: AppColors.cyellowEFCA3A,
->>>>>>> 9eda747787fb9820a514939950d7f010930637bd
-=======
             color: AppColors.c000000,
->>>>>>> ffe46be8e783d3e8d8a40d0914abacea29189ff8
-=======
-            color: AppColors.cyellowEFCA3A,
-=======
-            color: AppColors.c000000,
-
->>>>>>> 558cfdaac275d38a20cc5734fa94811231af45d8
           ),
       keyboardType: inputType,
     );

@@ -278,5 +278,16 @@ class TextFontStyle {
       height: 1.50,
       fontWeight: FontWeight.w400);
 
+  static var font14c595C53figtreeInterw400 = TextStyle(
+      fontFamily: 'figtree',
+      fontFamilyFallback: const [
+        'Open Sans',
+        'Roboto',
+        'Noto Sans',
+      ],
+      color: AppColors.c595C53,
+      fontSize: 14.sp,
+      height: 1.50,
+      fontWeight: FontWeight.w400);
 
 }

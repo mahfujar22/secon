@@ -121,7 +121,7 @@ class _ChoseYourRoleScreenState extends State<ChoseYourRoleScreen> {
                         textAlign: TextAlign.center,
                         style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
                           fontSize: 12.sp,
-                          color: AppColors.c595C5399,
+                          color: AppColors.c595C53,
                         ),
                     ),
                     UIHelper.verticalSpace(12.h),
@@ -188,7 +188,7 @@ class _ChoseYourRoleScreenState extends State<ChoseYourRoleScreen> {
                           textAlign: TextAlign.center,
                         style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
                           fontSize: 12.sp,
-                          color: AppColors.c595C5399,
+                          color: AppColors.c595C53,
                         ),
                       ),
                       UIHelper.verticalSpace(12.h),
