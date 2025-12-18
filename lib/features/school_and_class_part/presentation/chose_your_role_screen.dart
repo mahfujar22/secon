@@ -177,7 +177,9 @@ class _ChoseYourRoleScreenState extends State<ChoseYourRoleScreen> {
                         width: 295.w,
                         backgroundColor: AppColors.c1988EA,
                         title: 'Continue as subject Teacher',
-                        onTap: () {},
+                        onTap: () {
+                          NavigationService.navigateTo(Routes.joinClass);
+                        },
                         iconPath: '',
                       ),
                       UIHelper.verticalSpace(12.h),

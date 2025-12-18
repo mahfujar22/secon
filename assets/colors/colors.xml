@@ -2,6 +2,7 @@
 <colors>
   <color name="allPrimaryColor">#FFFB7422</color>
   <color name="scaffoldColor">#FF3DB590</color>
+<<<<<<< HEAD
 
 
     <color name="c22252D">#22252D</color>
@@ -82,3 +83,61 @@
 
 
 
+=======
+   <color name="c3D3C36">#FF3D3C36</color> 
+   <color name="c595C53">#FF595C53</color>
+   <color name="stateColor">#FFFF4842</color>
+   <color name="cyellowEFCA3A">#FFEFCA3A</color>
+    <color name="cwhiteFFFFFF">#FFFFFFFF</color>
+    <color name="c2E3227">#FF2E3227</color>
+    <color name="cDFE3E8">#FFDFE3E8</color>
+    <color name="c1E88E5">#FF1E88E5</color>
+    <color name="c00A63E">#FF00A63E</color>
+    <color name="c9810FA">#FF9810FA</color>
+    <color name="cE6E6E6">#FFE6E6E6CC</color>
+    <color name="cDFE3E8">#FFDFE3E8</color>
+    <color name="cBEDBFF">#FFBEDBFF</color>
+    <color name="c00A63E">#FF00A63E</color>
+    <color name="c9810FA">#FF9810FA</color>
+    <color name="cBEDBFF">#FFBEDBFF</color>
+    <color name="cB9F8CF">#FFB9F8CF</color>
+    <color name="cE9D4FF">#FFE9D4FF</color>
+    <color name="cDFE3E8">#FFDFE3E8</color>
+    <color name="c1F2120">#FF1F2120</color>
+    <color name="cFB7422">#FFFB7422</color>
+    <color name="cF0F0F0">#FFF0F0F0</color>
+    <color name="c9333EA">#FF9333EA</color>
+    <color name="cF3E8FF">#FFF3E8FF</color>
+    <color name="cFFEDD5">#FFFFEDD5</color>
+    <color name="cEA580C">#FFEA580C</color>
+    <color name="c919191">#FF919191</color>
+    <color name="cECEDF0">#FFECEDF0</color>
+    <color name="cFFFFFF">#FFFFFFFF</color>
+    <color name="c000000">#FF000000</color>
+    <color name="c6B6B6B">#FF6B6B6B</color>
+    <color name="c868686">#FF868686</color>
+    <color name="c717171">#FF717171</color>
+    <color name="cF3F3F3">#FFF3F3F3</color>
+    <color name="c595C5399">#FF595C5399</color>
+    <color name="c333030">#FF333030</color>
+    <color name="c1988EA">#FF1988EA</color>
+    <color name="cDDDDDD">#FFDDDDDD</color>
+    <color name="cEEEEEE">#FFEEEEEE</color>
+    <color name="c514E4C">#FF514E4C</color>
+    <color name="cD4183D">#FFD4183D</color>
+    <color name="cEEEEEE">#FFEEEEEE</color>
+    <color name="c595C5399">#FF595C5399</color>
+    <color name="c333030">#FF333030</color>
+    <color name="c595C53B2">#FF595C53B2</color>
+    <color name="cCBE3FA">#FFCBE3FA</color>
+    <color name="c6B6B70">#FF6B6B70</color>
+    <color name="c1E88E5">#FF1E88E5</color>
+    <color name="cB74221F">#FFFB74221F</color>
+    <color name="cFF4842">#FFFF4842</color>
+
+
+
+</colors>
+
+    static const Color cFF4842  = Color( 0xFFFF4842);
+>>>>>>> 9eda747787fb9820a514939950d7f010930637bd

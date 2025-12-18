@@ -55,7 +55,7 @@ class CustomButton extends StatelessWidget {
                 name,
                 style:
                     textStyle ??
-                    TextFontStyle.font14c000000figtreeInterw400.copyWith(
+                    TextFontStyle.textFontStyleFigtree14W400.copyWith(
                       color: fontColor ?? Color(0xFFF6F4EC),
                       fontWeight: FontWeight.w700,
                       fontSize: fontSize ?? 14.sp,

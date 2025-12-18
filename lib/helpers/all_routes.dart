@@ -12,9 +12,16 @@ import 'package:yanivash/features/school_and_class_part/presentation/signUp_scre
 import 'package:yanivash/features/settings/presentation/setting_screen.dart';
 
 import '../features/auth/presentation/forgot_password_screen.dart';
+<<<<<<< HEAD
 import '../features/teacher_ongoing_lesson_part/presentation/edit_adjust_value_screen.dart';
 import '../features/teacher_ongoing_lesson_part/presentation/edit_eitan_value_screen.dart';
 import '../features/teacher_ongoing_lesson_part/presentation/ongoing_lesson_screen.dart';
+=======
+import '../features/home/presentation/home_screen.dart';
+import '../features/school_and_class_part/presentation/add_student_screen.dart';
+import '../features/school_and_class_part/presentation/join_class_screen.dart';
+import '../features/school_and_class_part/presentation/pending_screen.dart' show PendingScreen;
+>>>>>>> 9eda747787fb9820a514939950d7f010930637bd
 
 final class Routes {
   static final Routes _routes = Routes._internal();
@@ -38,8 +45,15 @@ final class Routes {
 
   // ################## Teacher ongoing Lesson part ##################
   static const String ongoingLesson = '/ongoingLesson';
+<<<<<<< HEAD
   static const String editEitanValue = '/editEitanValue';
   static const String editAdjustValue = '/editAdjustValue';
+=======
+  static const String joinClass = '/joinClass';
+  static const String pendingClass = '/pendingClass';
+  static const String addStudents = '/addStudents';
+  static const String homeScreen = '/homeScreen';
+>>>>>>> 9eda747787fb9820a514939950d7f010930637bd
 
 
 
@@ -143,6 +157,7 @@ final class RouteGenerator {
       // ################## Teacher ongoing Lesson part ##################
       case Routes.ongoingLesson:
         return Platform.isAndroid
+<<<<<<< HEAD
             ? _FadedTransitionRoute(widget: OngoingLessonScreen(), settings: settings)
             : CupertinoPageRoute(builder: (context) => OngoingLessonScreen());
 
@@ -156,6 +171,32 @@ final class RouteGenerator {
         return Platform.isAndroid
             ? _FadedTransitionRoute(widget:  EditEitanValuesScreen(), settings: settings)
             : CupertinoPageRoute(builder: (context) => EditEitanValuesScreen());
+=======
+            ? _FadedTransitionRoute(widget: OngoingLesson(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => OngoingLesson());      
+       case Routes.joinClass:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: JoinClassScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => JoinClassScreen());
+
+
+      case Routes.pendingClass:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget:  PendingScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) =>  PendingScreen());
+
+      case Routes.addStudents:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget:  AddStudentScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) =>  AddStudentScreen());
+
+      case Routes.homeScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget:  HomeScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) =>  HomeScreen());
+
+
+>>>>>>> 9eda747787fb9820a514939950d7f010930637bd
 
       default:
         return null;

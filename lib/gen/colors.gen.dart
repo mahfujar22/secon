@@ -92,11 +92,25 @@ class AppColors {
   /// Color: #F595C5399
   static const Color c595C5399 = Color(0xF595C5399);
 
+<<<<<<< HEAD
   /// Color: #F5993B7
   static const Color c5993B7 = Color(0xF5993B7);
 
   /// Color: #60AEE1
   static const Color c60AEE1 = Color(0xFF60AEE1);
+=======
+  /// Color: #FF595C53B2
+  static const Color c595C53B2 = Color(0xFF595C53B2);
+
+  /// Color: #FF6B6B6B
+  static const Color c6B6B6B = Color(0xFF6B6B6B);
+
+  /// Color: #FF6B6B70
+  static const Color c6B6B70 = Color(0xFF6B6B70);
+
+  /// Color: #FF717171
+  static const Color c717171 = Color(0xFF717171);
+>>>>>>> 9eda747787fb9820a514939950d7f010930637bd
 
   /// Color: #637381
   static const Color c637381 = Color(0xFF637381);
@@ -110,14 +124,30 @@ class AppColors {
   /// Color: #F717171
   static const Color c717171 = Color(0xF717171);
 
+<<<<<<< HEAD
   /// Color: #F868686
   static const Color c868686 = Color(0xF868686);
+=======
+  /// Color: #FFFB74221F
+  static const Color cB74221F = Color(0xFFFB74221F);
+
+  /// Color: #FFB9F8CF
+  static const Color cB9F8CF = Color(0xFFB9F8CF);
+>>>>>>> 9eda747787fb9820a514939950d7f010930637bd
 
   /// Color: #89949D
   static const Color c89949D = Color(0xFF89949D);
 
+<<<<<<< HEAD
   /// Color: #F919191
   static const Color c919191 = Color(0xF919191);
+=======
+  /// Color: #FFCBE3FA
+  static const Color cCBE3FA = Color(0xFFCBE3FA);
+
+  /// Color: #FFDDDDDD
+  static const Color cDDDDDD = Color(0xFFDDDDDD);
+>>>>>>> 9eda747787fb9820a514939950d7f010930637bd
 
   /// Color: #F9333EA
   static const Color c9333EA = Color(0xF9333EA);
@@ -188,8 +218,16 @@ class AppColors {
   /// Color: #EBF0F5
   static const Color cEBF0F5 = Color(0xFFEBF0F5);
 
+<<<<<<< HEAD
   /// Color: #FECEDF0
   static const Color cECEDF0 = Color(0xFECEDF0);
+=======
+  /// Color: #FFFF4842
+  static const Color cFF4842 = Color(0xFFFF4842);
+
+  /// Color: #FFFFEDD5
+  static const Color cFFEDD5 = Color(0xFFFFEDD5);
+>>>>>>> 9eda747787fb9820a514939950d7f010930637bd
 
   /// Color: #FEEEEEE
   static const Color cEEEEEE = Color(0xFEEEEEE);
