@@ -17,22 +17,17 @@ class AppColors {
   /// Color: #FFFB7422
   static const Color allPrimaryColor = Color(0xFFFB7422);
 
-  /// Color: #000000
-  static const Color c000000 = Color(0xFF000000);
+/// Color: #000000
+static const Color c000000 = Color(0xFF000000);
 
-<<<<<<< HEAD
-  /// Color: #F00A63E
-  static const Color c00A63E = Color(0xF00A63E);
-=======
-  /// Color: #FF002A15
-  static const Color c002A15 = Color(0xFF002A15);
+/// Color: #FF002A15
+static const Color c002A15 = Color(0xFF002A15);
 
-  /// Color: #FF00A63E
-  static const Color c00A63E = Color(0xFF00A63E);
->>>>>>> ffe46be8e783d3e8d8a40d0914abacea29189ff8
+/// Color: #FF00A63E
+static const Color c00A63E = Color(0xFF00A63E);
 
-  /// Color: #0369A1
-  static const Color c0369A1 = Color(0xFF0369A1);
+/// Color: #0369A1
+static const Color c0369A1 = Color(0xFF0369A1);
 
   /// Color: #0D9488
   static const Color c0D9488 = Color(0xFF0D9488);
@@ -61,22 +56,14 @@ class AppColors {
   /// Color: #2C3E50
   static const Color c2C3E50 = Color(0xFF2C3E50);
 
-  /// Color: #2E3227
-  static const Color c2E3227 = Color(0xFF2E3227);
+/// Color: #2E3227
+static const Color c2E3227 = Color(0xFF2E3227);
 
-<<<<<<< HEAD
-  /// Color: #2ECC71
-  static const Color c2ECC71 = Color(0xFF2ECC71);
-=======
-  /// Color: #FF2F80ED
-  static const Color c2F80ED = Color(0xFF2F80ED);
+/// Color: #FF2F80ED
+static const Color c2F80ED = Color(0xFF2F80ED);
 
-  /// Color: #FF333030
-  static const Color c333030 = Color(0xFF333030);
->>>>>>> ffe46be8e783d3e8d8a40d0914abacea29189ff8
-
-  /// Color: #F333030
-  static const Color c333030 = Color(0xF333030);
+/// Color: #FF333030
+static const Color c333030 = Color(0xFF333030);
 
   /// Color: #3C4D5E
   static const Color c3C4D5E = Color(0xFF3C4D5E);
@@ -102,77 +89,50 @@ class AppColors {
   /// Color: #52595F
   static const Color c52595F = Color(0xFF52595F);
 
-  /// Color: #595C53
-  static const Color c595C53 = Color(0xFF595C53);
+/// Color: #595C53
+static const Color c595C53 = Color(0xFF595C53);
 
-  /// Color: #F595C5399
-  static const Color c595C5399 = Color(0xF595C5399);
+/// Color: #F595C5399
+static const Color c595C5399 = Color(0xF595C5399);
 
-<<<<<<< HEAD
-  /// Color: #F5993B7
-  static const Color c5993B7 = Color(0xF5993B7);
+/// Color: #FF595C53B2
+static const Color c595C53B2 = Color(0xFF595C53B2);
 
-  /// Color: #60AEE1
-  static const Color c60AEE1 = Color(0xFF60AEE1);
-=======
-  /// Color: #FF595C53B2
-  static const Color c595C53B2 = Color(0xFF595C53B2);
+/// Color: #FF6B6B6B
+static const Color c6B6B6B = Color(0xFF6B6B6B);
 
-  /// Color: #FF6B6B6B
-  static const Color c6B6B6B = Color(0xFF6B6B6B);
+/// Color: #FF6B6B70
+static const Color c6B6B70 = Color(0xFF6B6B70);
 
-  /// Color: #FF6B6B70
-  static const Color c6B6B70 = Color(0xFF6B6B70);
+/// Color: #FF717171
+static const Color c717171 = Color(0xFF717171);
 
-  /// Color: #FF717171
-  static const Color c717171 = Color(0xFF717171);
->>>>>>> 9eda747787fb9820a514939950d7f010930637bd
+/// Color: #637381
+static const Color c637381 = Color(0xFF637381);
 
-  /// Color: #637381
-  static const Color c637381 = Color(0xFF637381);
+/// Color: #6C757D
+static const Color c6C757D = Color(0xFF6C757D);
 
-  /// Color: #Fc6B6B6B
-  static const Color c6B6B6B = Color(0xFC6B6B6B);
+/// Color: #FF99EFC4
+static const Color c99EFC4 = Color(0xFF99EFC4);
 
-  /// Color: #6C757D
-  static const Color c6C757D = Color(0xFF6C757D);
+/// Color: #FFFB74221F
+static const Color cB74221F = Color(0xFFFB74221F);
 
-  /// Color: #F717171
-  static const Color c717171 = Color(0xF717171);
+/// Color: #FFB9F8CF
+static const Color cB9F8CF = Color(0xFFB9F8CF);
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-  /// Color: #F868686
-  static const Color c868686 = Color(0xF868686);
-=======
-=======
-  /// Color: #FF99EFC4
-  static const Color c99EFC4 = Color(0xFF99EFC4);
+/// Color: #89949D
+static const Color c89949D = Color(0xFF89949D);
 
->>>>>>> ffe46be8e783d3e8d8a40d0914abacea29189ff8
-  /// Color: #FFFB74221F
-  static const Color cB74221F = Color(0xFFFB74221F);
+/// Color: #FFCBE3FA
+static const Color cCBE3FA = Color(0xFFCBE3FA);
 
-  /// Color: #FFB9F8CF
-  static const Color cB9F8CF = Color(0xFFB9F8CF);
->>>>>>> 9eda747787fb9820a514939950d7f010930637bd
+/// Color: #FFD4183D
+static const Color cD4183D = Color(0xFFD4183D);
 
-  /// Color: #89949D
-  static const Color c89949D = Color(0xFF89949D);
-
-<<<<<<< HEAD
-  /// Color: #F919191
-  static const Color c919191 = Color(0xF919191);
-=======
-  /// Color: #FFCBE3FA
-  static const Color cCBE3FA = Color(0xFFCBE3FA);
-
-  /// Color: #FFD4183D
-  static const Color cD4183D = Color(0xFFD4183D);
-
-  /// Color: #FFDDDDDD
-  static const Color cDDDDDD = Color(0xFFDDDDDD);
->>>>>>> 9eda747787fb9820a514939950d7f010930637bd
+/// Color: #FFDDDDDD
+static const Color cDDDDDD = Color(0xFFDDDDDD);
 
   /// Color: #F9333EA
   static const Color c9333EA = Color(0xF9333EA);
@@ -222,22 +182,17 @@ class AppColors {
   /// Color: #E2E5F0
   static const Color cE2E5F0 = Color(0xFFE2E5F0);
 
-  /// Color: #FE6E6E6
-  static const Color cE6E6E6 = Color(0xFE6E6E6);
+/// Color: #FE6E6E6
+static const Color cE6E6E6 = Color(0xFE6E6E6);
 
-<<<<<<< HEAD
-  /// Color: #FE9D4FF
-  static const Color cE9D4FF = Color(0xFE9D4FF);
-=======
-  /// Color: #FFECECF0
-  static const Color cECECF0 = Color(0xFFECECF0);
+/// Color: #FFECECF0
+static const Color cECECF0 = Color(0xFFECECF0);
 
-  /// Color: #FFECEDF0
-  static const Color cECEDF0 = Color(0xFFECEDF0);
->>>>>>> ffe46be8e783d3e8d8a40d0914abacea29189ff8
+/// Color: #FFECEDF0
+static const Color cECEDF0 = Color(0xFFECEDF0);
 
-  /// Color: #E9EBF3
-  static const Color cE9EBF3 = Color(0xFFE9EBF3);
+/// Color: #E9EBF3
+static const Color cE9EBF3 = Color(0xFFE9EBF3);
 
   /// Color: #FEA580C
   static const Color cEA580C = Color(0xFEA580C);
@@ -245,33 +200,23 @@ class AppColors {
   /// Color: #FEAB800
   static const Color cEAB800 = Color(0xFEAB800);
 
-  /// Color: #FEBEBEB
-  static const Color cEBEBEB = Color(0xFEBEBEB);
+/// Color: #FEBEBEB
+static const Color cEBEBEB = Color(0xFEBEBEB);
 
-<<<<<<< HEAD
-  /// Color: #EBF0F5
-  static const Color cEBF0F5 = Color(0xFFEBF0F5);
-=======
-  /// Color: #FFF4F6F8
-  static const Color cF4F6F8 = Color(0xFFF4F6F8);
+/// Color: #FFF4F6F8
+static const Color cF4F6F8 = Color(0xFFF4F6F8);
 
-  /// Color: #FFFB7422
-  static const Color cFB7422 = Color(0xFFFB7422);
->>>>>>> ffe46be8e783d3e8d8a40d0914abacea29189ff8
+/// Color: #FFFB7422
+static const Color cFB7422 = Color(0xFFFB7422);
 
-<<<<<<< HEAD
-  /// Color: #FECEDF0
-  static const Color cECEDF0 = Color(0xFECEDF0);
-=======
-  /// Color: #FFFF4842
-  static const Color cFF4842 = Color(0xFFFF4842);
+/// Color: #FFFF4842
+static const Color cFF4842 = Color(0xFFFF4842);
 
-  /// Color: #FFFFEDD5
-  static const Color cFFEDD5 = Color(0xFFFFEDD5);
->>>>>>> 9eda747787fb9820a514939950d7f010930637bd
+/// Color: #FFFFEDD5
+static const Color cFFEDD5 = Color(0xFFFFEDD5);
 
-  /// Color: #FEEEEEE
-  static const Color cEEEEEE = Color(0xFEEEEEE);
+/// Color: #FEEEEEE
+static const Color cEEEEEE = Color(0xFEEEEEE);
 
   /// Color: #EEF1F5
   static const Color cEEF1F5 = Color(0xFFEEF1F5);
@@ -312,16 +257,15 @@ class AppColors {
   /// Color: #FFFEDD5
   static const Color cFFEDD5 = Color(0xFFFEDD5);
 
-  /// Color: #FFFFFF
-  static const Color cFFFFFF = Color(0xFFFFFFFF);
-<<<<<<< HEAD
-=======
-  /// Color: #FFFFFFFF
-  static const Color cFAF5BF = Color(0xFFFAF5BF);
-  /// Color: #FFFFFFFF
-  static const Color c984B00 = Color(0xFF984B00);
->>>>>>> ffe46be8e783d3e8d8a40d0914abacea29189ff8
+/// Color: #FFFFFF
+static const Color cFFFFFF = Color(0xFFFFFFFF);
 
-  /// Color: #FF3DB590
-  static const Color scaffoldColor = Color(0xFF3DB590);
+/// Color: #FFFFFFFF
+static const Color cFAF5BF = Color(0xFFFAF5BF);
+
+/// Color: #FFFFFFFF
+static const Color c984B00 = Color(0xFF984B00);
+
+/// Color: #FF3DB590
+static const Color scaffoldColor = Color(0xFF3DB590);
 }
