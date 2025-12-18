@@ -1,25 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class ActionButton extends StatelessWidget {
+import '../../../constants/text_font_style.dart';
+import '../../../gen/colors.gen.dart';
+
+class CustomActionButton extends StatelessWidget {
   final String title;
-  final VoidCallback? onTap;
-  final Color backgroundColor;
-  final Color textColor;
-  final Color borderColor;
-  final double height;
-  final double borderRadius;
-  final FontWeight fontWeight;
+  final IconData icon;
+  final VoidCallback onTap;
+  final Color? iconColor;
+  final Color? textColor;
 
-  const ActionButton({
+  const CustomActionButton({
     super.key,
     required this.title,
-    this.onTap,
-    required this.backgroundColor,
-    required this.textColor,
-    required this.borderColor,
-    this.height = 48,
-    this.borderRadius = 14,
-    this.fontWeight = FontWeight.w600,
+    required this.icon,
+    required this.onTap,
+    this.iconColor,
+    this.textColor,
   });
 
   @override
@@ -27,19 +25,32 @@ class ActionButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        height: height,
-        alignment: Alignment.center,
+        width: 85.w,
+        height: 31.h,
         decoration: BoxDecoration(
-          color: backgroundColor,
-          borderRadius: BorderRadius.circular(borderRadius),
-          border: Border.all(color: borderColor),
-        ),
-        child: Text(
-          title,
-          style: TextStyle(
-            color: textColor,
-            fontWeight: fontWeight,
+          borderRadius: BorderRadius.circular(8.r),
+          color: AppColors.cFFFFFF,
+          border: Border.all(
+            color: AppColors.cF4F6F8,
+            width: 2,
           ),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            Icon(
+              icon,
+              color: iconColor ?? AppColors.c595C53,
+              size: 16.sp,
+            ),
+            Text(
+              title,
+              style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
+                fontSize: 14.sp,
+                color: textColor ?? AppColors.c595C53,
+              ),
+            ),
+          ],
         ),
       ),
     );

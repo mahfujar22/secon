@@ -62,8 +62,8 @@ dependencies:
 
 dev_dependencies:
   dependency_validator: ^5.0.3
+  flutter_gen_runner: 
   build_runner:
-  flutter_gen_runner:
   flutter_test:
     sdk: flutter
 

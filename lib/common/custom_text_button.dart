@@ -28,8 +28,12 @@ class CustomTextButton extends StatelessWidget {
           btnName,
           style:
               textStyle ??
-              TextFontStyle.textFontStyleFigtree14W400.copyWith(
+              TextFontStyle.font14c000000figtreeInterw400.copyWith(
                 color: fontColor ?? AppColors.cFFFFFF,
+                color: fontColor ?? AppColors.cwhiteFFFFFF,
+
+                color: fontColor ?? AppColors.cFFFFFF,
+
                 fontWeight: FontWeight.w500,
                 fontSize: fontSize ?? 16.sp,
               ),

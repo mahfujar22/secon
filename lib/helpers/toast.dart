@@ -17,7 +17,7 @@ final class ToastUtil {
         title ?? "Warning",
         style: TextFontStyle.textFontStyleFigtreeSamiBold24W600.copyWith(
           fontSize: 16.sp,
-          color: AppColors.cFF4842,
+         // color: AppColors.stateColor,
           fontStyle: FontStyle.normal,
         ),
       ),
@@ -25,7 +25,7 @@ final class ToastUtil {
         message,
         style: TextFontStyle.textFontStyleFigtreeSamiBold24W600.copyWith(
           fontSize: 13.sp,
-          color: AppColors.c000000,
+          //color: AppColors.cyellowEFCA3A,
           fontStyle: FontStyle.normal,
           fontWeight: FontWeight.w400,
         ),
