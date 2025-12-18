@@ -1,10 +1,7 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:yanivash/constants/text_font_style.dart';
 import 'package:yanivash/gen/colors.gen.dart';
-
-
 
 Widget CustomButtonTow({
   required String name,
@@ -57,8 +54,8 @@ Widget CustomButtonTow({
           Text(
             name,
             overflow: TextOverflow.ellipsis,
-            style: textStyle ??
-                TextFontStyle.textFontStyleFigtreeSamiBold16W600,
+            style:
+                textStyle ?? TextFontStyle.textFontStyleFigtreeSamiBold16W600,
           ),
           if (suffixImage != null)
             Padding(
