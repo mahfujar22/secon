@@ -28,9 +28,9 @@ class CustomTextButton extends StatelessWidget {
           btnName,
           style:
               textStyle ??
-<<<<<<< HEAD
               TextFontStyle.font14c000000figtreeInterw400.copyWith(
                 color: fontColor ?? AppColors.cFFFFFF,
+<<<<<<< HEAD
 =======
               TextFontStyle.textFontStyleFigtree14W400.copyWith(
 <<<<<<< HEAD
@@ -39,6 +39,12 @@ class CustomTextButton extends StatelessWidget {
 =======
                 color: fontColor ?? AppColors.cFFFFFF,
 >>>>>>> ffe46be8e783d3e8d8a40d0914abacea29189ff8
+=======
+                color: fontColor ?? AppColors.cwhiteFFFFFF,
+
+                color: fontColor ?? AppColors.cFFFFFF,
+
+>>>>>>> 558cfdaac275d38a20cc5734fa94811231af45d8
                 fontWeight: FontWeight.w500,
                 fontSize: fontSize ?? 16.sp,
               ),

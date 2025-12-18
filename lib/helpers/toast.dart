@@ -18,10 +18,14 @@ final class ToastUtil {
         style: TextFontStyle.textFontStyleFigtreeSamiBold24W600.copyWith(
           fontSize: 16.sp,
 <<<<<<< HEAD
+<<<<<<< HEAD
          // color: AppColors.stateColor,
 =======
           color: AppColors.cFF4842,
 >>>>>>> ffe46be8e783d3e8d8a40d0914abacea29189ff8
+=======
+         // color: AppColors.stateColor,
+>>>>>>> 558cfdaac275d38a20cc5734fa94811231af45d8
           fontStyle: FontStyle.normal,
         ),
       ),
@@ -30,10 +34,14 @@ final class ToastUtil {
         style: TextFontStyle.textFontStyleFigtreeSamiBold24W600.copyWith(
           fontSize: 13.sp,
 <<<<<<< HEAD
+<<<<<<< HEAD
           //color: AppColors.cyellowEFCA3A,
 =======
           color: AppColors.c000000,
 >>>>>>> ffe46be8e783d3e8d8a40d0914abacea29189ff8
+=======
+          //color: AppColors.cyellowEFCA3A,
+>>>>>>> 558cfdaac275d38a20cc5734fa94811231af45d8
           fontStyle: FontStyle.normal,
           fontWeight: FontWeight.w400,
         ),

@@ -2,7 +2,6 @@
 <colors>
   <color name="allPrimaryColor">#FFFB7422</color>
   <color name="scaffoldColor">#FF3DB590</color>
-<<<<<<< HEAD
 
 
     <color name="c22252D">#22252D</color>
@@ -83,6 +82,7 @@
 
 
 
+<<<<<<< HEAD
 =======
    <color name="c3D3C36">#FF3D3C36</color> 
    <color name="c595C53">#FF595C53</color>
@@ -152,3 +152,11 @@
 =======
 </colors> 
 >>>>>>> ffe46be8e783d3e8d8a40d0914abacea29189ff8
+=======
+</colors>
+
+    static const Color cFF4842  = Color( 0xFFFF4842);
+=======
+</colors> 
+
+>>>>>>> 558cfdaac275d38a20cc5734fa94811231af45d8
