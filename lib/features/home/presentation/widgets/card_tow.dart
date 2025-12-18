@@ -12,6 +12,7 @@ class CardTow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       color: AppColors.cFFFFFF,
       child: Padding(
         padding: const EdgeInsets.all(20.0),
@@ -31,14 +32,13 @@ class CardTow extends StatelessWidget {
               'Create New Class',
               style: TextFontStyle.textFontStyleFigtreeSamiBold16W600.copyWith(
                 color: AppColors.c1F2120,
-               
               ),
             ),
             UIHelper.verticalSpace(8.h),
             Text(
               'Add a new class to start managing more \nstudents and lessons',
               style: TextFontStyle.textFontStyleFigtree14W400.copyWith(
-                color: AppColors.c595C53
+                color: AppColors.c595C53,
               ),
               textAlign: TextAlign.center,
             ),

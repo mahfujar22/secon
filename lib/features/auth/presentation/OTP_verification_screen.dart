@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:yanivash/common/common_arow_back_widgets.dart';
-import 'package:yanivash/common/custom_button_tow.dart';
+import 'package:yanivash/common/custom_button_two.dart';
 import 'package:yanivash/constants/text_font_style.dart';
 import 'package:yanivash/gen/colors.gen.dart';
 import 'package:yanivash/helpers/all_routes.dart';
