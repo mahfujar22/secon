@@ -14,6 +14,7 @@ class SecretCodeWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final TextEditingController passwordController = TextEditingController();
     return Card(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       color: AppColors.cFFFFFF,
       child: Padding(
         padding: const EdgeInsets.all(20.0),
@@ -21,11 +22,17 @@ class SecretCodeWidget extends StatelessWidget {
           children: [
             Text(
               'Class Secret Code',
-              style: TextFontStyle.font18c000000figtreeInterw500,
+              style: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
+                color: AppColors.c000000,
+                fontSize: 18.sp,
+                fontWeight: FontWeight.w500,
+              ),
             ),
             Text(
               'Use this code to invite subject teachers to join your class',
-              style: TextFontStyle.font14c000000figtreeInterw400,
+              style: TextFontStyle.textFontStyleFigtree14W400.copyWith(
+                color: AppColors.c595C53,
+              ),
             ),
             UIHelper.verticalSpace(16.h),
             Row(
@@ -53,6 +60,7 @@ class SecretCodeWidget extends StatelessWidget {
                     fontColor: AppColors.c000000,
                     icon: Icon(Icons.copy),
                     bgColor: AppColors.cECEDF0,
+                     borderColor: AppColors.cECEDF0,
                     height: 48.h,
                   ),
                 ),
@@ -62,9 +70,12 @@ class SecretCodeWidget extends StatelessWidget {
             CustomButton(
               onTap: ToastUtil.showSuccessMessage.toString,
               name: "Generate New Code",
-              textStyle: TextFontStyle.font14c3D3C36figtreeInterw400,
+              textStyle: TextFontStyle.textFontStyleFigtree14W400.copyWith(
+                color: AppColors.c3D3C36,
+              ),
               icon: Icon(Icons.circle_sharp),
               bgColor: AppColors.cECEDF0,
+              borderColor: AppColors.cECEDF0,
             ),
           ],
         ),

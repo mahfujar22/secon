@@ -11,6 +11,7 @@ class ClassSummaryWidgets extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       color: AppColors.cFFFFFF,
       child: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -19,7 +20,11 @@ class ClassSummaryWidgets extends StatelessWidget {
           children: [
             Text(
               'Class Summary',
-              style: TextFontStyle.font18c000000figtreeInterw500,
+              style: TextFontStyle.textFontStyleFigtree16W600.copyWith(
+                color: AppColors.c000000,
+                fontSize: 18,
+                fontWeight: FontWeight.w500,
+              ),
             ),
             UIHelper.verticalSpace(16.h),
             Row(
@@ -41,7 +46,8 @@ class ClassSummaryWidgets extends StatelessWidget {
                       color: AppColors.cEA580C,
                     ),
                     bgicon: AppColors.cFFEDD5,
-                    textStyle: TextFontStyle.font16cEA580CfigtreeInterw600,
+                    textStyle: TextFontStyle.textFontStyleFigtreeBold24W600
+                        .copyWith(color: AppColors.cEA580C, fontSize: 16),
                   ),
                 ),
               ],
@@ -52,11 +58,15 @@ class ClassSummaryWidgets extends StatelessWidget {
               children: [
                 Text(
                   'Class Name',
-                  style: TextFontStyle.font16c595C53figtreeInterw400,
+                  style: TextFontStyle.textFontStyleFigtree14W400.copyWith(
+                    color: AppColors.c595C53,
+                    fontSize: 16,
+                  ),
                 ),
                 Text(
                   'Mathematics 101',
-                  style: TextFontStyle.font16c3D3C36figtreeInterw500,
+                  style: TextFontStyle.textFontStyleFigtreeMedium14W500
+                      .copyWith(color: AppColors.c3D3C36),
                 ),
               ],
             ),
@@ -66,11 +76,15 @@ class ClassSummaryWidgets extends StatelessWidget {
               children: [
                 Text(
                   'Grade Level',
-                  style: TextFontStyle.font16c595C53figtreeInterw400,
+                  style: TextFontStyle.textFontStyleFigtree14W400.copyWith(
+                    color: AppColors.c595C53,
+                    fontSize: 16,
+                  ),
                 ),
                 Text(
                   'Grade 8',
-                  style: TextFontStyle.font16c3D3C36figtreeInterw500,
+                  style: TextFontStyle.textFontStyleFigtreeMedium14W500
+                      .copyWith(color: AppColors.c3D3C36),
                 ),
               ],
             ),
@@ -80,11 +94,15 @@ class ClassSummaryWidgets extends StatelessWidget {
               children: [
                 Text(
                   'Class Create Date',
-                  style: TextFontStyle.font16c595C53figtreeInterw400,
+                  style: TextFontStyle.textFontStyleFigtree14W400.copyWith(
+                    color: AppColors.c595C53,
+                    fontSize: 16,
+                  ),
                 ),
                 Text(
                   '12/03/2025',
-                  style: TextFontStyle.font16c3D3C36figtreeInterw500,
+                  style: TextFontStyle.textFontStyleFigtreeMedium14W500
+                      .copyWith(color: AppColors.c3D3C36),
                 ),
               ],
             ),

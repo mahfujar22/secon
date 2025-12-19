@@ -16,6 +16,7 @@ class CardWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       color: AppColors.cFFFFFF,
       child: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -30,11 +31,16 @@ class CardWidget extends StatelessWidget {
                   children: [
                     Text(
                       'Class Name',
-                      style: TextFontStyle.font14c000000figtreeInterw400,
+                      style: TextFontStyle.textFontStyleFigtree16W600.copyWith(
+                        color: AppColors.c3D3C36,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                     Text(
                       'Grade 8',
-                      style: TextFontStyle.font14c595C53figtreeInterw400,
+                      style: TextFontStyle.textFontStyleFigtree14W400.copyWith(
+                        color: AppColors.c595C53,
+                      ),
                     ),
                   ],
                 ),
@@ -55,7 +61,8 @@ class CardWidget extends StatelessWidget {
             ),
             UIHelper.verticalSpace(12.sp),
             ContainerWidget(
-              onTap: () => ToastUtil.showSuccessMessage("Total Students Clicked"),
+              onTap: () =>
+                  ToastUtil.showSuccessMessage("Total Students Clicked"),
               titleName: "Total Students",
               icon: Icons.people_alt_outlined,
               iconContainerColor: AppColors.c00A63E,
@@ -67,7 +74,8 @@ class CardWidget extends StatelessWidget {
             ),
             UIHelper.verticalSpace(12.sp),
             ContainerWidget(
-              onTap: () => ToastUtil.showSuccessMessage("Lessons Conducted Clicked"),
+              onTap: () =>
+                  ToastUtil.showSuccessMessage("Lessons Conducted Clicked"),
               titleName: "Lessons Conducted",
               icon: Icons.menu_book_sharp,
               iconContainerColor: AppColors.c9810FA,
@@ -79,7 +87,8 @@ class CardWidget extends StatelessWidget {
             ),
             UIHelper.verticalSpace(32.sp),
             CustomOutlineButton(
-              onTap: () => ToastUtil.showSuccessMessage("View Students Clicked"),
+              onTap: () =>
+                  ToastUtil.showSuccessMessage("View Students Clicked"),
               btnName: "View Students",
               fontColor: AppColors.c595C53,
               icon: Icon(Icons.people_alt_outlined, color: AppColors.c595C53),

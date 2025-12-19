@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:yanivash/common/custom_button_tow.dart';
+import 'package:yanivash/common/custom_button_two.dart';
 import 'package:yanivash/constants/text_font_style.dart';
 import 'package:yanivash/features/school_and_class_part/widgets/custom_button.dart';
 import 'package:yanivash/features/school_and_class_part/widgets/step_header.dart';
@@ -124,7 +124,7 @@ class _AddYourSchoolScreenState extends State<AddYourSchoolScreen> {
                 textAlign: TextAlign.center,
                 style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
                   fontSize: 12,
-                  color: AppColors.c595C5399,
+                  color: AppColors.c595C53,
                 ),
               ),
               UIHelper.verticalSpace(44.h),

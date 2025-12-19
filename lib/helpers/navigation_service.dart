@@ -18,6 +18,13 @@ final class NavigationService {
     return await navigatorKey.currentState!.popAndPushNamed(routeName);
   }
 
+  static Future<dynamic>? navigateToUntilReplacement(String routeName) {
+    if (navigatorKey.currentState != null) {
+      return navigatorKey.currentState!
+          .pushNamedAndRemoveUntil(routeName, (route) => false);
+    }
+    return null;
+  }
   static Future<dynamic> navigateToReplacementUntil(
     String routeName,
   ) =>

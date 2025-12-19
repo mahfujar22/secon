@@ -43,7 +43,9 @@ class _DropDownWidgetsState extends State<DropDownWidgets> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(value,style: TextFontStyle.font14c595C53figtreeInterw400,),
+                  Text(value,style: TextFontStyle.textFontStyleFigtree14W400.copyWith(
+                    color: AppColors.c595C53
+                  ),),
                   if (dropdownValue == value)
                     const Icon(
                       Icons.check,
@@ -62,7 +64,9 @@ class _DropDownWidgetsState extends State<DropDownWidgets> {
               children: [
                 Icon(Icons.add, size: 18),
                 SizedBox(width: 8),
-                Text('Create New Class',style:TextFontStyle.font14c595C53figtreeInterw400,),
+                Text('Create New Class',style:TextFontStyle.textFontStyleFigtree14W400.copyWith(
+                    color: AppColors.c595C53
+                  ),),
               ],
             ),
           ),
@@ -83,7 +87,9 @@ class _DropDownWidgetsState extends State<DropDownWidgets> {
             children: [
               Text(
                 dropdownValue,
-                style: TextFontStyle.font14c000000figtreeInterw400,
+                style: TextFontStyle.textFontStyleFigtree14W400.copyWith(
+                    color: AppColors.c595C53
+                  ),
               ),
               const Icon(Icons.keyboard_arrow_down),
             ],

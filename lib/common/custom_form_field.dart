@@ -103,8 +103,9 @@ final class CustomFormField extends StatelessWidget {
         hintText: hintText,
         hintStyle:
             hintsTextStyle ??
-            TextFontStyle.font14c595C53figtreeInterw400.copyWith(
+            TextFontStyle.textFontStyleFigtree14W400.copyWith(
               fontSize: hintFontSize ?? 14.sp,
+              color: AppColors.c919191
             ),
         labelText: labelText,
         errorStyle: TextStyle(
@@ -126,7 +127,7 @@ final class CustomFormField extends StatelessWidget {
         disabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(borderRadius ?? 8.r),
           borderSide: BorderSide(
-            // color: disableColor ?? AppColors.c6D6D6D.withOpacity(0.19),
+            color: disableColor ?? AppColors.cF0F0F0,
             width: 1.w,
           ),
         ),
@@ -144,8 +145,8 @@ final class CustomFormField extends StatelessWidget {
       ),
       style:
           style ??
-          TextFontStyle.font14c595C53figtreeInterw400.copyWith(
-            color: AppColors.cEFCA3A,
+          TextFontStyle.textFontStyleFigtree14W400.copyWith(
+            color: AppColors.c000000,
           ),
       keyboardType: inputType,
     );

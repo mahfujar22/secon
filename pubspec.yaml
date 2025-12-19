@@ -125,7 +125,7 @@ flutter:
         - asset: assets/fonts/Manrope-Light.ttf
         - asset: assets/fonts/Manrope-Medium.ttf
         - asset: assets/fonts/Manrope-Regular.ttf
-        - asset: assets/fonts/Manrope-semiBold.ttf
+        - asset: assets/fonts/Manrope-SemiBold.ttf
     
     # - family: glacialIndifference
     #   fonts:

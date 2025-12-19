@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:yanivash/common/custom_button_tow.dart';
+import 'package:yanivash/common/custom_button_two.dart';
 import 'package:yanivash/constants/text_font_style.dart';
 import 'package:yanivash/features/school_and_class_part/widgets/step_header.dart';
 import 'package:yanivash/features/school_and_class_part/widgets/text_field.dart';
 import 'package:yanivash/gen/colors.gen.dart';
 import 'package:yanivash/helpers/ui_helpers.dart';
+
+import '../../../helpers/all_routes.dart';
+import '../../../helpers/navigation_service.dart' show NavigationService;
 
 class CreateYourSchoolScreen extends StatefulWidget {
   const CreateYourSchoolScreen({super.key});
@@ -144,7 +147,7 @@ class _CreateYourSchoolScreenState extends State<CreateYourSchoolScreen> {
                 CustomButtonTow(
                   name: 'Continue',
                   onCallBack: () {
-                    //NavigationService.navigateTo(Routes.choseYourRole);
+                    NavigationService.navigateTo(Routes.addStudents);
                     // log("Sign in Called");
                   },
                   context: context,

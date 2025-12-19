@@ -15,17 +15,17 @@ final class ToastUtil {
     Get.snackbar(
       titleText: Text(
         title ?? "Warning",
-        style: TextFontStyle.font16cFB7422CCfigtreeInterw500.copyWith(
+        style: TextFontStyle.textFontStyleFigtreeSamiBold24W600.copyWith(
           fontSize: 16.sp,
-         // color: AppColors.stateColor,
+          color: AppColors.cFF4842,
           fontStyle: FontStyle.normal,
         ),
       ),
       messageText: Text(
         message,
-        style: TextFontStyle.font16cFB7422CCfigtreeInterw500.copyWith(
+        style: TextFontStyle.textFontStyleFigtreeSamiBold24W600.copyWith(
           fontSize: 13.sp,
-          //color: AppColors.cyellowEFCA3A,
+          color: AppColors.c000000,
           fontStyle: FontStyle.normal,
           fontWeight: FontWeight.w400,
         ),

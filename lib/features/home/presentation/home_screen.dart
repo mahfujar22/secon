@@ -19,55 +19,73 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
-    return  Scaffold(
-appBar: AppBar(
-  leading:Padding(
-    padding: const EdgeInsets.fromLTRB(20, 0, 8, 8),
-    child: Container(
-                height: 40,width: 80,
-                child: Placeholder()),
-  ),
-      title: Column(crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Derech Erets',style: TextFontStyle.font16c2E3227figtreeInterw600,),
-                Text('Technion Israel Institute of Tec...',style: TextFontStyle.font12c595C53figtreeInterw400,),
-              ],
-            ),
-      
-      actions: [
-        Icon(Icons.notifications_none_outlined,size: 30,),
-        Builder(
-      builder: (context) => IconButton(
-        icon: const Icon(Icons.menu_outlined,size:30,),
-        onPressed: () {
-          Scaffold.of(context).openEndDrawer();
-        },
-      ),
-    ),
-      ],
-    backgroundColor: AppColors.cFFFFFF,
-      shadowColor: AppColors.c000000,
-      elevation: 0.5,
-    ),
-    body: SingleChildScrollView(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start,
+    return Scaffold(
+      appBar: AppBar(
+        leading: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 8, 8),
+          child: Container(height: 40, width: 80, child: Placeholder()),
+        ),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            UIHelper.verticalSpace(17.sp),
-            Text('Select Class',style: TextFontStyle.font14c000000figtreeInterw400,),
-            DropDownWidgets(),
-            UIHelper.verticalSpace(16),
-            CardWidget(onTap: () { NavigationService.navigateTo(Routes.settingscreen); },
-              
+            Text(
+              'Derech Erets',
+              style: TextFontStyle.textFontStyleFigtreeBold24W600.copyWith(
+                color: AppColors.c2E3227,
+              ),
             ),
-            UIHelper.verticalSpace(16),
-            CardTow()
+            Text(
+              'Technion Israel Institute of Tec...',
+              style: TextFontStyle.textFontStyleFigtree14W400.copyWith(
+                color: AppColors.c595C53,
+                fontSize: 12,
+              ),
+            ),
           ],
         ),
+
+        actions: [
+          Icon(Icons.notifications_none_outlined, size: 30),
+          Builder(
+            builder: (context) => IconButton(
+              icon: const Icon(Icons.menu_outlined, size: 30),
+              onPressed: () {
+                Scaffold.of(context).openEndDrawer();
+              },
+            ),
+          ),
+        ],
+        backgroundColor: AppColors.cFFFFFF,
+        shadowColor: AppColors.c000000,
+        elevation: 0.5,
       ),
-    ),
-    endDrawer: Drawer(),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              UIHelper.verticalSpace(17.sp),
+              Text(
+                'Select Class',
+                style: TextFontStyle.textFontStyleFigtree14W400.copyWith(
+                  color: AppColors.c000000,
+                ),
+              ),
+              DropDownWidgets(),
+              UIHelper.verticalSpace(16),
+              CardWidget(
+                onTap: () {
+                  NavigationService.navigateTo(Routes.settingscreen);
+                },
+              ),
+              UIHelper.verticalSpace(16),
+              CardTow(),
+            ],
+          ),
+        ),
+      ),
+      endDrawer: Drawer(),
     );
   }
 }
