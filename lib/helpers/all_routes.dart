@@ -10,6 +10,8 @@ import 'package:yanivash/features/school_and_class_part/presentation/email_verif
 import 'package:yanivash/features/school_and_class_part/presentation/set_up_password.dart';
 import 'package:yanivash/features/school_and_class_part/presentation/signUp_screen.dart';
 import 'package:yanivash/features/settings/presentation/setting_screen.dart';
+import 'package:yanivash/features/teacher_ongoing_lesson_part/presentation/edit_spical_button_screen.dart';
+import 'package:yanivash/features/teacher_ongoing_lesson_part/presentation/ongoing_timer.dart';
 
 import '../features/auth/presentation/forgot_password_screen.dart';
 import '../features/teacher_ongoing_lesson_part/presentation/edit_adjust_value_screen.dart';
@@ -48,6 +50,9 @@ static const String joinClass = '/joinClass';
 static const String pendingClass = '/pendingClass';
 static const String addStudents = '/addStudents';
 static const String homeScreen = '/homeScreen';
+static const String editSpicalButtonScreen = '/editSpicalButtonScreen';
+static const String ongoingTimer = '/ongoingTimer';
+
 
 
 
@@ -183,6 +188,17 @@ case Routes.homeScreen:
   return Platform.isAndroid
       ? _FadedTransitionRoute(widget:  HomeScreen(), settings: settings)
       : CupertinoPageRoute(builder: (context) =>  HomeScreen());
+
+
+case Routes.editSpicalButtonScreen:
+  return Platform.isAndroid
+      ? _FadedTransitionRoute(widget:  EditSpicalButtonScreen(), settings: settings)
+      : CupertinoPageRoute(builder: (context) =>  EditSpicalButtonScreen());
+
+case Routes.ongoingTimer:
+  return Platform.isAndroid
+      ? _FadedTransitionRoute(widget:  OngoingTimerScreen(), settings: settings)
+      : CupertinoPageRoute(builder: (context) =>  OngoingTimerScreen());
 
       default:
         return null;
