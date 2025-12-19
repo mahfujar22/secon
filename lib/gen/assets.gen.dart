@@ -91,8 +91,11 @@ class $AssetsImagesGen {
   AssetGenImage get googleLogo =>
       const AssetGenImage('assets/images/google-logo.webp');
 
+  /// File path: assets/images/trophy.avif
+  String get trophy => 'assets/images/trophy.avif';
+
   /// List of all assets
-  List<AssetGenImage> get values => [appleLogosu, googleLogo];
+  List<dynamic> get values => [appleLogosu, googleLogo, trophy];
 }
 
 class Assets {
