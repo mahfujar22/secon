@@ -16,7 +16,7 @@ class ActionHistoryCard extends StatelessWidget {
     required this.title,
     required this.subTitle,
     required this.points,
-    this.pointsColor = const Color(0xFF28A745),
+    this.pointsColor = AppColors.c00A63E,
     this.onTap,
   });
 
@@ -48,7 +48,6 @@ class ActionHistoryCard extends StatelessWidget {
                     title,
                     style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
                       fontSize: 14.sp,
-                      //color: const Color(0xFF455A64),
                       color: AppColors.c595C53,
                     ),
                     maxLines: 1,
@@ -58,8 +57,7 @@ class ActionHistoryCard extends StatelessWidget {
                   Text(
                     subTitle,
                     style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
-                      fontSize: 1.sp,
-                      //color: Colors.grey.shade500,
+                      fontSize: 12.sp,
                       color: AppColors.c919191,
                     ),
                   ),
@@ -71,8 +69,6 @@ class ActionHistoryCard extends StatelessWidget {
               points,
               style: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
                 color: pointsColor,
-                //color: AppColors.c00A63E,
-
               ),
             ),
           ],
