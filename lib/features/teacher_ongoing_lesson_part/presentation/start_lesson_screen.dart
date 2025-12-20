@@ -185,7 +185,7 @@ class _StartLessonScreenState extends State<StartLessonScreen> {
                             ),
                           ),
                       ],
-                     )
+                     ),
                   ],
                 ),
               ),

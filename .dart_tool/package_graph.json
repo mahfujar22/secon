@@ -43,6 +43,7 @@
         "record",
         "rxdart",
         "shimmer",
+        "syncfusion_flutter_gauges",
         "url_launcher",
         "video_player"
       ],
@@ -146,6 +147,15 @@
         "pub_semver",
         "pubspec_parse",
         "yaml"
+      ]
+    },
+    {
+      "name": "syncfusion_flutter_gauges",
+      "version": "32.1.19",
+      "dependencies": [
+        "flutter",
+        "intl",
+        "syncfusion_flutter_core"
       ]
     },
     {
@@ -919,6 +929,14 @@
         "json_annotation",
         "source_span",
         "yaml"
+      ]
+    },
+    {
+      "name": "syncfusion_flutter_core",
+      "version": "32.1.19",
+      "dependencies": [
+        "flutter",
+        "vector_math"
       ]
     },
     {

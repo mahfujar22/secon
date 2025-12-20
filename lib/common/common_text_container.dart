@@ -31,7 +31,9 @@ class CommonTextContainer extends StatelessWidget {
           padding: const EdgeInsets.all(8.0),
           child: Text(
             name,
-            style: textStyle ?? TextFontStyle.textFontStyleFigtree14W400,
+            style: textStyle ?? TextFontStyle.textFontStyleFigtree14W400.copyWith(
+              color: AppColors.cFFFFFF,
+            ),
           ),
         ),
       ),
