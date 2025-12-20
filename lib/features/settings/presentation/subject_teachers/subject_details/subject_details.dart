@@ -5,6 +5,7 @@ import 'package:yanivash/features/settings/presentation/subject_teachers/subject
 import 'package:yanivash/features/settings/presentation/subject_teachers/subject_details/widgets/subject_card.dart';
 import '../../../../../constants/text_font_style.dart';
 import '../../../../../gen/colors.gen.dart';
+import '../../../../../helpers/ui_helpers.dart';
 
 class SubjectDetails extends StatelessWidget {
   SubjectDetails({super.key});
@@ -21,30 +22,56 @@ class SubjectDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        // mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(top: 40),
-            child: AppBar(
-              title: Text(
-                "Subject Details",
-                style: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
-                  color: AppColors.c2E3227,
-                  fontSize: 18.sp,
-                ),
+    return SafeArea(
+      child: Scaffold(
+         appBar: AppBar(
+            automaticallyImplyLeading: false,
+            elevation: 1,
+            toolbarHeight: 100.h,
+            leading: Padding(
+              padding:  EdgeInsets.only(left: 16.w),
+              child: Column(
+                children: [
+                  UIHelper.verticalSpace(50.h),
+                  IconButton(
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                    icon: Icon(
+                      Icons.arrow_back,
+                      color: AppColors.c2E3227,
+                      size: 24.sp,
+                    ),
+                  ),
+                ],
               ),
-              elevation: 1,
-              toolbarHeight: 80,
+            ),
+            title: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                UIHelper.verticalSpace(40.h),
+                Text(
+                  "Sent Invitations",
+                  style: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
+                    color: AppColors.c2E3227,
+                    fontSize: 18.sp,
+                  ),
+                ),
+              ],
             ),
           ),
-          SubjectCard(),
-      
-          LesssonOverviewWidget(),
-          ManageWidget(),
-        ],
+        body: SingleChildScrollView(
+          child: Column(
+            // mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SubjectCard(),
+          
+              LesssonOverviewWidget(),
+              ManageWidget(),
+            ],
+          ),
+        ),
       ),
     );
   }

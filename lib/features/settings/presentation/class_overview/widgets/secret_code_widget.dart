@@ -14,10 +14,10 @@ class SecretCodeWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final TextEditingController passwordController = TextEditingController();
     return Card(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
       color: AppColors.cFFFFFF,
       child: Padding(
-        padding: const EdgeInsets.all(20.0),
+        padding:EdgeInsets.all(20.w),
         child: Column(
           children: [
             Text(
@@ -50,7 +50,7 @@ class SecretCodeWidget extends StatelessWidget {
                     suffixIcon: Icon(Icons.remove_red_eye_outlined),
                   ),
                 ),
-                UIHelper.horizontalSpace(12.h),
+                UIHelper.horizontalSpace(12.w),
 
                 Expanded(
                   flex: 1,

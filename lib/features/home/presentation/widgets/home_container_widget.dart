@@ -68,7 +68,7 @@ class ContainerWidget extends StatelessWidget {
                   height: 32.h,
                   decoration: BoxDecoration(
                     color: iconContainerColor,
-                    borderRadius: BorderRadius.circular(12.sp),
+                    borderRadius: BorderRadius.circular(12.r),
                   ),
                   child: Icon(icon, size: iconSize, color: iconColor),
                 ),

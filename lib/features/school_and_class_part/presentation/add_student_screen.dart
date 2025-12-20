@@ -39,7 +39,7 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
                     width: 232.w,
                     height: 125.h,
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(12.r),
                     ),
                     child: const Placeholder(),
                   ),

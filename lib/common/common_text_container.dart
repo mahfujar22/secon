@@ -24,11 +24,11 @@ class CommonTextContainer extends StatelessWidget {
       height:height?? 26.h,
       decoration: BoxDecoration(
         color: bgColor ?? AppColors.cF4F6F8,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(12.r),
       ),
       child: FittedBox(
         child: Padding(
-          padding: const EdgeInsets.all(8.0),
+          padding:  EdgeInsets.all(8.w),
           child: Text(
             name,
             style: textStyle ?? TextFontStyle.textFontStyleFigtree14W400,

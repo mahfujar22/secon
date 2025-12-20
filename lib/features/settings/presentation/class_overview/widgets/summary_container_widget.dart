@@ -31,17 +31,17 @@ class SummaryContainerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: height ?? 66,
-      width: width ?? 150,
+      height: height ?? 66.h,
+      width: width ?? 150.w,
       decoration: BoxDecoration(
         color: bgColor ?? AppColors.cFFFFFF,
-        borderRadius: borderRadius ?? BorderRadius.circular(12.sp),
+        borderRadius: borderRadius ?? BorderRadius.circular(12.r),
         border: Border.all(color: AppColors.cDFE3E8),
       ),
       child: Row(
         children: [
           Padding(
-            padding: const EdgeInsets.all(8.0),
+            padding: EdgeInsets.all(8.w),
             child: Container(
               width: 32.w,
               height: 32.h,
@@ -53,14 +53,14 @@ class SummaryContainerWidget extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(8.0),
+            padding:  EdgeInsets.all(8.w),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   title,
                   style: textStyle ?? TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
-                    color: AppColors.c9333EA,fontSize: 16,fontWeight: FontWeight.w600
+                    color: AppColors.c9333EA,fontSize: 16.sp,fontWeight: FontWeight.w600
                   )
                  
                 ),
@@ -68,7 +68,7 @@ class SummaryContainerWidget extends StatelessWidget {
                   subtitle,
                   style:
                       subtextStyle ?? TextFontStyle.textFontStyleFigtree14W400.copyWith(
-                        color: AppColors.c595C53,fontSize: 12,
+                        color: AppColors.c595C53,fontSize: 12.sp,
                       )
                       
                 ),

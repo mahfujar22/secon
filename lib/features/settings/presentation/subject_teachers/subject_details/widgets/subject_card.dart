@@ -17,11 +17,11 @@ class SubjectCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      margin: EdgeInsets.all(20),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      margin: EdgeInsets.all(20.w),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
       color: AppColors.cFFFFFF,
       child: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding:EdgeInsets.all(16.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -29,13 +29,13 @@ class SubjectCard extends StatelessWidget {
               'Subject Details',
               style: TextFontStyle.textFontStyleFigtree14W400.copyWith(
                 color: AppColors.c595C53,
-                fontSize: 18,
+                fontSize: 18.sp,
                 fontWeight: FontWeight.bold,
               ),
             ),
             UIHelper.verticalSpaceSmall,
             Container(
-              height: 100.h,
+              height: 110.h,
               child: ListView.builder(
                 itemCount: subjectDetails.length,
                 itemBuilder: (context, index) {
@@ -48,12 +48,12 @@ class SubjectCard extends StatelessWidget {
                         Text(
                           item['label']!,
                           style: TextFontStyle.textFontStyleFigtree14W400
-                              .copyWith(color: AppColors.c595C53, fontSize: 16),
+                              .copyWith(color: AppColors.c595C53, fontSize: 16.sp),
                         ),
                         Text(
                           item['value']!,
                           style: TextFontStyle.textFontStyleFigtreeMedium14W500
-                              .copyWith(color: AppColors.c3D3C36, fontSize: 16),
+                              .copyWith(color: AppColors.c3D3C36, fontSize: 16.sp),
                         ),
                       ],
                     ),
@@ -69,7 +69,7 @@ class SubjectCard extends StatelessWidget {
                   'Subject Status',
                   style: TextFontStyle.textFontStyleFigtree14W400.copyWith(
                     color: AppColors.c595C53,
-                    fontSize: 16,
+                    fontSize: 16.sp,
                   ),
                 ),
                 CommonTextContainer(

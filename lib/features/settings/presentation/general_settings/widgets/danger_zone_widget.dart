@@ -1,0 +1,48 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:yanivash/common/custom_button.dart';
+import 'package:yanivash/features/settings/presentation/subject_teachers/subject_details/widgets/delete_dialoge_widget.dart';
+import '../../../../../../constants/text_font_style.dart';
+import '../../../../../../gen/colors.gen.dart';
+import '../../../../../../helpers/ui_helpers.dart';
+
+class DangerZoneWidget extends StatelessWidget {
+  const DangerZoneWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+       margin: EdgeInsets.all(20.w),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
+      child: Padding(
+        padding: EdgeInsets.all(16.w),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+              Text(
+                'Danger Zone',
+                style: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
+                  fontSize: 18.sp,
+                  color: AppColors.cD4183D,
+                ),
+              ),
+               UIHelper.verticalSpace(4.h),
+              Text(
+                "Permanently delete this class and all associated data information",
+                style: TextFontStyle.textFontStyleFigtree14W400.copyWith(
+                  color: AppColors.c595C53,
+                ),
+              ),
+        
+              UIHelper.verticalSpace(24.h),
+              CustomButton(onTap: () {
+            //  BottomDialoge.show(context);  
+            DeleteDialogeWiget.show(context); 
+              }, name: 'Delete This Subject',bgColor: AppColors.cD4183D,icon: Icon(Icons.delete_forever_outlined,color: AppColors.cFFFFFF,),textStyle: TextFontStyle.textFontStyleFigtreeSamiBold16W600.copyWith(
+                color: AppColors.cFFFFFF,fontSize: 14.sp,
+              ),)
+          ],
+        ),
+      ),
+    );
+  }
+}

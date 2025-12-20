@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:yanivash/features/home/presentation/widgets/drop_down_widgets.dart';
 import 'package:yanivash/constants/text_font_style.dart';
-import 'package:yanivash/features/home/presentation/widgets/card_tow.dart';
-import 'package:yanivash/features/home/presentation/widgets/card_widget.dart';
+import 'package:yanivash/features/home/presentation/widgets/create_new_class_widget.dart';
+import 'package:yanivash/features/home/presentation/widgets/class_name_widget.dart';
+import 'package:yanivash/features/home/presentation/widgets/menu_screen/menu_screen.dart';
 import 'package:yanivash/gen/colors.gen.dart';
 import 'package:yanivash/helpers/all_routes.dart';
 import 'package:yanivash/helpers/navigation_service.dart';
@@ -21,9 +22,13 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: AppColors.cFFFFFF,
+        shadowColor: AppColors.c000000,
+        elevation: 0.5,
+        toolbarHeight: 80.sp,
         leading: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 8, 8),
-          child: Container(height: 40, width: 80, child: Placeholder()),
+          padding:  EdgeInsets.fromLTRB(20.w, 0.h, 8.w, 8.h),
+          child: Container(height: 30.h, width: 20.w, child: Placeholder()),
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,30 +43,27 @@ class _HomeScreenState extends State<HomeScreen> {
               'Technion Israel Institute of Tec...',
               style: TextFontStyle.textFontStyleFigtree14W400.copyWith(
                 color: AppColors.c595C53,
-                fontSize: 12,
+                fontSize: 12.sp,
               ),
             ),
           ],
         ),
 
         actions: [
-          Icon(Icons.notifications_none_outlined, size: 30),
+          Icon(Icons.notifications_none_outlined, size: 30.sp),
           Builder(
             builder: (context) => IconButton(
-              icon: const Icon(Icons.menu_outlined, size: 30),
+              icon:  Icon(Icons.menu_outlined, size: 30.sp),
               onPressed: () {
                 Scaffold.of(context).openEndDrawer();
               },
             ),
           ),
         ],
-        backgroundColor: AppColors.cFFFFFF,
-        shadowColor: AppColors.c000000,
-        elevation: 0.5,
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding:  EdgeInsets.symmetric(horizontal: 20.w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -73,19 +75,22 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               DropDownWidgets(),
-              UIHelper.verticalSpace(16),
-              CardWidget(
+              UIHelper.verticalSpace(16.h),
+              ClassNameWidget(
                 onTap: () {
                   NavigationService.navigateTo(Routes.settingscreen);
                 },
               ),
-              UIHelper.verticalSpace(16),
-              CardTow(),
+              UIHelper.verticalSpace(16.h),
+              CreateNewClassWidget(),
             ],
           ),
         ),
       ),
-      endDrawer: Drawer(),
+     endDrawer: MenuScreen(),
     );
   }
 }
+
+
+

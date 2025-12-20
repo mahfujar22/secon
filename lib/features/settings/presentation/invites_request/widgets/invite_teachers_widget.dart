@@ -12,10 +12,10 @@ class InviteTeachersWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      margin: const EdgeInsets.all(20),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      margin: EdgeInsets.all(20.w),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
       child: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: EdgeInsets.all(16.w),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -45,6 +45,8 @@ class InviteTeachersWidget extends StatelessWidget {
 
             CommonTextFromField(
               controller: _text,
+              borderColor: AppColors.cF0F0F0,
+              height: 48.h,
               hintText: "Enter email address",
               hintStyle: TextFontStyle.textFontStyleFigtree14W400.copyWith(
                 color: AppColors.c919191,
@@ -61,6 +63,8 @@ class InviteTeachersWidget extends StatelessWidget {
 
             CommonTextFromField(
               controller: _text,
+              borderColor: AppColors.cF0F0F0,
+              height: 48.h,
               hintText: "Enter your class secret code",
               hintStyle: TextFontStyle.textFontStyleFigtree14W400.copyWith(
                 color: AppColors.c919191,
@@ -78,7 +82,7 @@ class InviteTeachersWidget extends StatelessWidget {
 
             Container(
               height: 52.h,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
+              padding: EdgeInsets.symmetric(horizontal: 12.w),
               decoration: BoxDecoration(
                 color: AppColors.cFFFFFF,
                 borderRadius: BorderRadius.circular(12.sp),
@@ -102,7 +106,7 @@ class InviteTeachersWidget extends StatelessWidget {
             CustomButton(
               onTap: () {},
               name: "Send Invitation",
-              icon: Icon(Icons.send, color: AppColors.cFFFFFF, size: 20),
+              icon: Icon(Icons.send, color: AppColors.cFFFFFF, size: 20.sp),
               textStyle: TextFontStyle.textFontStyleFigtreeMedium14W500
                   .copyWith(color: AppColors.cFFFFFF),
             ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:yanivash/features/settings/presentation/invites_request/widgets/invite_teachers_widget.dart';
-import 'package:yanivash/features/settings/presentation/invites_request/widgets/join_requiest_widget.dart';
-import 'package:yanivash/features/settings/presentation/invites_request/widgets/sent_invitation_widget.dart';
+import 'package:yanivash/features/settings/presentation/invites_request/widgets/join_request/join_requiest_widget.dart';
+import 'package:yanivash/features/settings/presentation/invites_request/widgets/sent_invitations/sent_invitation_widget.dart';
 
 class InvitesRequest extends StatelessWidget {
   const InvitesRequest({super.key});
@@ -13,7 +13,7 @@ class InvitesRequest extends StatelessWidget {
         children: [
           InviteTeachersWidget(),
           SentInvitationWidget(),
-        JoinRequiestWidget(),
+          JoinRequiestWidget(),
         ],
       ),
     );
