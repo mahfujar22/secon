@@ -20,7 +20,13 @@ class _EditProfileState extends State<EditProfile> {
   final TextEditingController _nameTEController = TextEditingController();
   final TextEditingController _birthDayTEController = TextEditingController();
   bool isChecked = false;
-
+@override
+void dispose() {
+    super.dispose();
+    _emailTEController.dispose();
+    _nameTEController.dispose();
+    _birthDayTEController.dispose();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
