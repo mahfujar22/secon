@@ -8,18 +8,18 @@ import 'package:yanivash/gen/colors.gen.dart';
 import 'package:yanivash/helpers/toast.dart';
 import 'package:yanivash/helpers/ui_helpers.dart';
 
-class CardWidget extends StatelessWidget {
+class ClassNameWidget extends StatelessWidget {
   final VoidCallback onTap;
 
-  const CardWidget({super.key, required this.onTap});
+  const ClassNameWidget({super.key, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return Card(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
       color: AppColors.cFFFFFF,
       child: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: EdgeInsets.all(16.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -44,7 +44,7 @@ class CardWidget extends StatelessWidget {
                     ),
                   ],
                 ),
-                Container(height: 40, width: 40, child: Placeholder()),
+                Container(height: 40.h, width: 40.w, child: Placeholder()),
               ],
             ),
             UIHelper.verticalSpace(16.sp),
@@ -58,6 +58,7 @@ class CardWidget extends StatelessWidget {
               bgColor: AppColors.cBEDBFF,
               fontColor: AppColors.c595C53,
               fontNumColor: AppColors.c1E88E5,
+              height: 64.h,
             ),
             UIHelper.verticalSpace(12.sp),
             ContainerWidget(
@@ -71,6 +72,7 @@ class CardWidget extends StatelessWidget {
               bgColor: AppColors.cB9F8CF,
               fontColor: AppColors.c595C53,
               fontNumColor: AppColors.c00A63E,
+                height: 64.h,
             ),
             UIHelper.verticalSpace(12.sp),
             ContainerWidget(
@@ -84,6 +86,7 @@ class CardWidget extends StatelessWidget {
               bgColor: AppColors.cE9D4FF,
               fontColor: AppColors.c595C53,
               fontNumColor: AppColors.c9810FA,
+                height: 64.h,
             ),
             UIHelper.verticalSpace(32.sp),
             CustomOutlineButton(
@@ -96,7 +99,7 @@ class CardWidget extends StatelessWidget {
             ),
             UIHelper.verticalSpace(16.sp),
             CustomOutlineButton(
-              onTap: onTap, // From constructor
+              onTap: onTap,
               btnName: "Class Settings",
               fontColor: AppColors.c595C53,
               icon: Icon(Icons.settings_outlined, color: AppColors.c595C53),

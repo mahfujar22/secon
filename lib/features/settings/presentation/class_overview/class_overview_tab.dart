@@ -14,7 +14,7 @@ class ClassOverviewTab extends StatelessWidget {
       body:
        SingleChildScrollView(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              padding: EdgeInsets.all( 20.w),
               child: Column(
                 children: [
                   // UIHelper.verticalSpace(20.h),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:yanivash/constants/text_font_style.dart';
 import 'package:yanivash/gen/colors.gen.dart';
 
@@ -10,6 +11,8 @@ class CommonTextFromField extends StatefulWidget {
   final IconData? prefixIcon;
   final IconData? suffixIcon;
   final Color? suffixIconColor;
+  final Color? borderColor;
+  final double? height;
   final bool obscureText;
   final TextInputType keyboardType;
   final FormFieldValidator<String>? validator;
@@ -26,7 +29,10 @@ class CommonTextFromField extends StatefulWidget {
     this.keyboardType = TextInputType.text,
     this.validator,
     this.onSuffixTap,
-    this.suffixIconColor, this.hintStyle,
+    this.suffixIconColor,
+    this.hintStyle,
+    this.borderColor,
+    this.height,
   });
 
   @override
@@ -37,11 +43,12 @@ class _CommonTextFromFieldState extends State<CommonTextFromField> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 52,
+      height: widget.height ?? 52.h,
       width: double.infinity,
       decoration: BoxDecoration(
         color: AppColors.cFFFFFF,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(8.r),
+        border: Border.all(color: widget.borderColor ?? AppColors.cDFE3E8),
       ),
       child: TextFormField(
         controller: widget.controller,
@@ -52,29 +59,16 @@ class _CommonTextFromFieldState extends State<CommonTextFromField> {
         decoration: InputDecoration(
           labelText: widget.labelText,
           hintText: widget.hintText,
-          hintStyle:widget.hintStyle?? TextFontStyle.textFontStyleFigtree14W400,
-          // suffixIcon: widget.suffixIcon != null
-          //     ? GestureDetector(
-          //   onTap: widget.onSuffixTap,
-          //   child: Icon(
-          //     widget.suffixIcon,
-          //     color: widget.suffixIconColor ?? Colors.grey,
-          //   ),
-          // )
-          //     : null,
-          //
-          // prefixIcon: widget.suffixIcon != null
-          //     ? GestureDetector(
-          //   onTap: widget.onSuffixTap,
-          //   child: Icon(
-          //     widget.suffixIcon,
-          //     color: widget.suffixIconColor ?? Colors.grey,
-          //   ),
-          // )
-          //     : null,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
+          hintStyle:
+              widget.hintStyle ?? TextFontStyle.textFontStyleFigtree14W400,
+          suffixIcon: widget.suffixIcon != null
+              ? Icon(
+                  widget.suffixIcon,
+                  color: widget.suffixIconColor ?? AppColors.c595C53,
+                  size: 20.r,
+                )
+              : null,
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(8.r)),
         ),
       ),
     );

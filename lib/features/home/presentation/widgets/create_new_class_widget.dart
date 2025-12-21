@@ -6,24 +6,25 @@ import 'package:yanivash/gen/colors.gen.dart';
 import 'package:yanivash/helpers/toast.dart';
 import 'package:yanivash/helpers/ui_helpers.dart';
 
-class CardTow extends StatelessWidget {
-  const CardTow({super.key});
+class CreateNewClassWidget extends StatelessWidget {
+  const CreateNewClassWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Card(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
       color: AppColors.cFFFFFF,
       child: Padding(
-        padding: const EdgeInsets.all(20.0),
+        padding:  EdgeInsets.all(20.w),
         child: Column(
           children: [
             Container(
               width: 64.w,
               height: 54.h,
               decoration: BoxDecoration(
-                color: AppColors.cE6E6E6.withValues(alpha: .8),
-                borderRadius: BorderRadius.circular(100.sp),
+                color: AppColors.cF4F6F8.withValues(alpha: .8),
+                borderRadius: BorderRadius.circular(100.r),
+                
               ),
               child: Icon(Icons.add, size: 30.sp),
             ),

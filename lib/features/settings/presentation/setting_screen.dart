@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:yanivash/features/settings/presentation/class_overview/class_overview_tab.dart';
+import 'package:yanivash/features/settings/presentation/general_settings/general_settings.dart';
 
 import 'package:yanivash/features/settings/presentation/invites_request/invites_request.dart';
 import 'package:yanivash/features/settings/presentation/subject_teachers/subject_teachers.dart';
@@ -21,7 +22,7 @@ class _SettingScreenState extends State<SettingScreen>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 3, vsync: this);
+    _tabController = TabController(length: 4, vsync: this);
     _tabController.addListener(() {
       setState(() {});
     });
@@ -33,18 +34,13 @@ class _SettingScreenState extends State<SettingScreen>
     super.dispose();
   }
 
-  
   Widget buildTab(String title, IconData icon, int index) {
     bool isSelected = _tabController.index == index;
     return Tab(
       child: TabContaineWidget(
         title: title,
-        icon: Icon(
-          icon,
-          size: 18.sp,
-          color: AppColors.c3D3C36,
-        ),
-    
+        icon: Icon(icon, size: 18.sp, color: AppColors.c3D3C36),
+
         isSelected: isSelected,
       ),
     );
@@ -57,7 +53,8 @@ class _SettingScreenState extends State<SettingScreen>
         title: Text(
           "Class Setting",
           style: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
-            color: AppColors.c2E3227,fontSize: 18.sp,
+            color: AppColors.c2E3227,
+            fontSize: 18.sp,
           ),
         ),
         backgroundColor: AppColors.cFFFFFF,
@@ -73,6 +70,7 @@ class _SettingScreenState extends State<SettingScreen>
                 buildTab("Class Overview", Icons.home_outlined, 0),
                 buildTab("Subjects & Teachers", Icons.book_online, 1),
                 buildTab("Invites & Requests", Icons.email_outlined, 2),
+                buildTab("General Settings", Icons.settings_outlined, 3),
               ],
             ),
           ),
@@ -80,16 +78,11 @@ class _SettingScreenState extends State<SettingScreen>
       ),
       body: TabBarView(
         controller: _tabController,
-        children: [
-          ClassOverviewTab(),
-          SubjectTeachers(),
-        InvitesRequest()
-        ],
+        children: [ClassOverviewTab(), SubjectTeachers(), InvitesRequest(),GeneralSettings()],
       ),
     );
   }
 }
-
 
 class TabContaineWidget extends StatelessWidget {
   final String title;
@@ -130,9 +123,8 @@ class TabContaineWidget extends StatelessWidget {
             Text(
               title,
               style: TextFontStyle.textFontStyleFigtree14W400.copyWith(
-                color: AppColors.c000000
+                color: AppColors.c000000,
               ),
-             
             ),
           ],
         ),

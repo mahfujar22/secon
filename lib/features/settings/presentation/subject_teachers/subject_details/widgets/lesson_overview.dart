@@ -16,10 +16,10 @@ class LesssonOverviewWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      margin: const EdgeInsets.all(20),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      margin: EdgeInsets.all(20.w),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.all(16.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -59,7 +59,7 @@ class LesssonOverviewWidget extends StatelessWidget {
                   style: TextFontStyle.textFontStyleFigtreeMedium14W500,
                 ),
               ],
-            ),  
+            ),
             ListView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
@@ -78,8 +78,7 @@ class LesssonOverviewWidget extends StatelessWidget {
                           flex: 3,
                           child: Text(
                             lessonItem['date']!,
-                            style: TextFontStyle
-                                .textFontStyleFigtree14W400
+                            style: TextFontStyle.textFontStyleFigtree14W400
                                 .copyWith(color: AppColors.c595C53),
                           ),
                         ),
@@ -87,21 +86,23 @@ class LesssonOverviewWidget extends StatelessWidget {
                           flex: 3,
                           child: Text(
                             lessonItem['point']!,
-                            style: TextFontStyle
-                                .textFontStyleFigtree14W400
+                            style: TextFontStyle.textFontStyleFigtree14W400
                                 .copyWith(color: AppColors.c595C53),
                           ),
                         ),
                         InkWell(
                           onTap: () {
-                        
-                          //  print('Tapped on note for ${lessonItem['date']}');
+                            //  print('Tapped on note for ${lessonItem['date']}');
                           },
                           child: Text(
                             lessonItem['note']!,
-                            style: TextFontStyle
-                                .textFontStyleFigtree14W400
-                                .copyWith(color: AppColors.c1988EA, decoration: TextDecoration.underline, decorationThickness: 1.5),
+               style: TextFontStyle.textFontStyleFigtree14W400
+                                .copyWith(
+                                  color: AppColors.c2F80ED,
+                                  decoration: TextDecoration.underline,
+                                  decorationThickness: 1.5,
+                                ),
+
                           ),
                         ),
                       ],

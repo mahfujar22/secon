@@ -6,8 +6,8 @@ import '../../../../../../gen/colors.gen.dart';
 import '../../../../../../helpers/ui_helpers.dart';
 
 class DeleteDialogeWiget extends StatelessWidget {
-  DeleteDialogeWiget({super.key});
-  final TextEditingController _text = TextEditingController();
+  const DeleteDialogeWiget({super.key});
+
   static void show(BuildContext context) {
     showModalBottomSheet(
       context: context,
@@ -23,12 +23,12 @@ class DeleteDialogeWiget extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
-        left: 16,
-        right: 16,
-        top: 20,
+        left: 16.w,
+        right: 16.w,
+        top: 20.h,
       ),
       child: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: EdgeInsets.all(16.w),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,

@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:yanivash/features/auth/presentation/OTP_verification_screen.dart';
 import 'package:yanivash/features/auth/presentation/login_screen.dart';
 import 'package:yanivash/features/auth/presentation/new_password_screen.dart';
+import 'package:yanivash/features/home/presentation/widgets/menu_screen/edit_profile/edit_profile.dart';
 import 'package:yanivash/features/school_and_class_part/presentation/add_your_school_screen.dart';
 import 'package:yanivash/features/school_and_class_part/presentation/chose_your_role_screen.dart';
 import 'package:yanivash/features/school_and_class_part/presentation/create_your_class_screen.dart';
@@ -42,17 +43,18 @@ final class Routes {
   static const String createYourSchool = '/createYourSchool';
   static const String settingscreen = '/settingscreen';
 
-// ################## Teacher ongoing Lesson part ##################
-static const String ongoingLesson = '/ongoingLesson';
-static const String editEitanValue = '/editEitanValue';
-static const String editAdjustValue = '/editAdjustValue';
-static const String joinClass = '/joinClass';
-static const String pendingClass = '/pendingClass';
-static const String addStudents = '/addStudents';
-static const String homeScreen = '/homeScreen';
-static const String editSpicalButtonScreen = '/editSpicalButtonScreen';
-static const String ongoingTimer = '/ongoingTimer';
 
+  // ################## Teacher ongoing Lesson part ##################
+  static const String ongoingLesson = '/ongoingLesson';
+  static const String joinClass = '/joinClass';
+  static const String pendingClass = '/pendingClass';
+  static const String addStudents = '/addStudents';
+  static const String homeScreen = '/homeScreen';
+  static const String EditProfile = '/EditProfile';
+  static const String editEitanValue = '/editEitanValue';
+  static const String editAdjustValue = '/editAdjustValue';
+  static const String editSpicalButtonScreen = '/editSpicalButtonScreen';
+static const String ongoingTimer = '/ongoingTimer';
 
 
 
@@ -150,6 +152,10 @@ final class RouteGenerator {
         return Platform.isAndroid
             ? _FadedTransitionRoute(widget: SettingScreen(), settings: settings)
             : CupertinoPageRoute(builder: (context) => SettingScreen());
+      case Routes.EditProfile:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: EditProfile(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => EditProfile());
 
 
 

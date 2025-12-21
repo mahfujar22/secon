@@ -1,35 +1,40 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:yanivash/constants/text_font_style.dart';
-import 'package:yanivash/features/settings/presentation/subject_teachers/subject_details/subject_details.dart';
+import 'package:yanivash/features/settings/presentation/invites_request/widgets/join_request/join_request_details.dart';
 import 'package:yanivash/helpers/ui_helpers.dart';
-import '../../../../../common/common_text_container.dart';
-import '../../../../../gen/colors.gen.dart';
+import '../../../../../../gen/colors.gen.dart';
 
-class SentInvitationWidget extends StatelessWidget {
-  SentInvitationWidget({super.key});
+class JoinRequiestWidget extends StatelessWidget {
+  JoinRequiestWidget({super.key});
 
   final List<Map<String, String>> details = [
-    {'email': 'mark@gmail.com', 'status': 'Pending'},
-    {'email': 'sarah@gmail.com', 'status': 'Pending'},
- 
+   
+    {'teachertname': 'Sarah Cohen', 'date': '21/03/2025'},
+    {'teachertname': 'Michael Stone', 'date': '21/03/2025'},
   ];
 
   @override
   Widget build(BuildContext context) {
     return Card(
-      margin: const EdgeInsets.all(20),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      margin:EdgeInsets.all(20.w),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.all(16.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Sent Invitations',
+              'Join Requests from Teachers',
               style: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
                 fontSize: 18.sp,
                 color: AppColors.c000000,
+              ),
+            ),
+            Text(
+              'Teachers who entered your class secret code\n will appear here for approval',
+              style: TextFontStyle.textFontStyleFigtree14W400.copyWith(
+                color: AppColors.c595C53,
               ),
             ),
 
@@ -40,14 +45,14 @@ class SentInvitationWidget extends StatelessWidget {
                 Expanded(
                   flex: 3,
                   child: Text(
-                    'Teacher Email',
+                    'Teacher Name',
                     style: TextFontStyle.textFontStyleFigtreeMedium14W500,
                   ),
                 ),
                 Expanded(
                   flex: 3,
                   child: Text(
-                    'Status',
+                    'Date',
                     style: TextFontStyle.textFontStyleFigtreeMedium14W500,
                   ),
                 ),
@@ -72,55 +77,58 @@ class SentInvitationWidget extends StatelessWidget {
                     UIHelper.verticalSpace(6.h),
 
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          detail['email']!,
-                          style: TextFontStyle.textFontStyleFigtree14W400
-                              .copyWith(color: AppColors.c595C53),
+                    
+                        Expanded(
+                          flex: 3,
+                          child: Text(
+                                detail['teachertname']!,
+                                style: TextFontStyle
+                                    .textFontStyleFigtree14W400
+                                    .copyWith(color: AppColors.c595C53),
+                              ),
                         ),
 
-                        CommonTextContainer(
-                          name:detail["status"]!,
-                          bgColor: AppColors.cF9FAFB,
-                          width: 60,
-                          textStyle: TextFontStyle.textFontStyleFigtree14W400
-                              .copyWith(color: AppColors.c919191),
+                        Expanded(
+                          flex: 3,
+                          child: Text(
+                            detail['date']!,
+                            style: TextFontStyle
+                                .textFontStyleFigtree14W400
+                                .copyWith(color: AppColors.c595C53),
+                          ),
                         ),
-                        UIHelper.verticalSpace(10),
+
                         InkWell(
                           onTap: () async {
                             final result = await showMenu<String>(
                               context: context,
-                              position: const RelativeRect.fromLTRB(
-                                100,
-                                100,
-                                0,
-                                0,
-                              ),
+                              position:  RelativeRect.fromLTRB(
+                                  100.w, 100.h, 0.w, 0.h),
                               items: const [
                                 PopupMenuItem(
                                   value: 'view',
                                   child: Text('View Details'),
                                 ),
                                 PopupMenuItem(
-                                  value: 'delete',
-                                  child: Text('Cancel'),
+                                  value: 'done',
+                                  child: Text('Approve'),
                                 ),
                                 PopupMenuItem(
-                                  value: 'again',
-                                  child: Text('Resend'),
+                                  value: 'delete',
+                                  child: Text('Reject'),
                                 ),
                               ],
                             );
 
                             if (result == 'view') {
-                              SubjectDetails.show(context);
+                              JoinRequestDetails.show(context);
                             }
+
                           },
                           child: Icon(
                             Icons.more_vert,
-                            size: 20,
+                            size: 20.sp,
                             color: AppColors.c000000,
                           ),
                         ),
@@ -136,3 +144,4 @@ class SentInvitationWidget extends StatelessWidget {
     );
   }
 }
+

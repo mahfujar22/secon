@@ -1,40 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:yanivash/constants/text_font_style.dart';
-import 'package:yanivash/features/settings/presentation/subject_teachers/subject_details/subject_details.dart';
+import 'package:yanivash/features/settings/presentation/invites_request/widgets/sent_invitations/sent_invitation_details.dart';
 import 'package:yanivash/helpers/ui_helpers.dart';
-import '../../../../../gen/colors.gen.dart';
+import '../../../../../../common/common_text_container.dart';
+import '../../../../../../gen/colors.gen.dart';
 
-class JoinRequiestWidget extends StatelessWidget {
-  JoinRequiestWidget({super.key});
+class SentInvitationWidget extends StatelessWidget {
+  SentInvitationWidget({super.key});
 
   final List<Map<String, String>> details = [
-   
-    {'teachertname': 'Sarah Cohen', 'date': '21/03/2025'},
-    {'teachertname': 'Michael Stone', 'date': '21/03/2025'},
+    {'email': 'mark@gmail.com', 'status': 'Pending'},
+    {'email': 'sarah@gmail.com', 'status': 'Pending'},
   ];
 
   @override
   Widget build(BuildContext context) {
     return Card(
-      margin: const EdgeInsets.all(20),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      margin:  EdgeInsets.all(20.w),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding:EdgeInsets.all(16.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Join Requests from Teachers',
+              'Sent Invitations',
               style: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
                 fontSize: 18.sp,
                 color: AppColors.c000000,
-              ),
-            ),
-            Text(
-              'Teachers who entered your class secret code\n will appear here for approval',
-              style: TextFontStyle.textFontStyleFigtree14W400.copyWith(
-                color: AppColors.c595C53,
               ),
             ),
 
@@ -45,14 +39,14 @@ class JoinRequiestWidget extends StatelessWidget {
                 Expanded(
                   flex: 3,
                   child: Text(
-                    'Teacher Name',
+                    'Teacher Email',
                     style: TextFontStyle.textFontStyleFigtreeMedium14W500,
                   ),
                 ),
                 Expanded(
                   flex: 3,
                   child: Text(
-                    'Date',
+                    'Status',
                     style: TextFontStyle.textFontStyleFigtreeMedium14W500,
                   ),
                 ),
@@ -77,34 +71,34 @@ class JoinRequiestWidget extends StatelessWidget {
                     UIHelper.verticalSpace(6.h),
 
                     Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                    
-                        Expanded(
-                          flex: 3,
-                          child: Text(
-                                detail['teachertname']!,
-                                style: TextFontStyle
-                                    .textFontStyleFigtree14W400
-                                    .copyWith(color: AppColors.c595C53),
-                              ),
+                        Text(
+                          detail['email']!,
+                          style: TextFontStyle.textFontStyleFigtree14W400
+                              .copyWith(color: AppColors.c595C53),
                         ),
 
-                        Expanded(
-                          flex: 3,
-                          child: Text(
-                            detail['date']!,
-                            style: TextFontStyle
-                                .textFontStyleFigtree14W400
-                                .copyWith(color: AppColors.c595C53),
-                          ),
-                        ),
+                        CommonTextContainer(
 
+                          name: detail["status"]!,
+                          bgColor: AppColors.cFAF5BF,
+                          width: 60.w,
+
+                          textStyle: TextFontStyle.textFontStyleFigtree14W400
+                              .copyWith(color: AppColors.c919191),
+                        ),
+                        UIHelper.verticalSpace(10),
                         InkWell(
                           onTap: () async {
                             final result = await showMenu<String>(
                               context: context,
-                              position: const RelativeRect.fromLTRB(
-                                  100, 100, 0, 0),
+                              position:  RelativeRect.fromLTRB(
+                                100.w,
+                                100.h,
+                                0.w,
+                                0.h,
+                              ),
                               items: const [
                                 PopupMenuItem(
                                   value: 'view',
@@ -112,20 +106,22 @@ class JoinRequiestWidget extends StatelessWidget {
                                 ),
                                 PopupMenuItem(
                                   value: 'delete',
-                                  child: Text('Edit Subject'),
+                                  child: Text('Cancel'),
+                                ),
+                                PopupMenuItem(
+                                  value: 'again',
+                                  child: Text('Resend'),
                                 ),
                               ],
                             );
 
                             if (result == 'view') {
-                            
-                               SubjectDetails.show(context);
+                              SentInvitationDetails.show(context);
                             }
-
                           },
                           child: Icon(
                             Icons.more_vert,
-                            size: 20,
+                            size: 20.sp,
                             color: AppColors.c000000,
                           ),
                         ),
@@ -141,4 +137,3 @@ class JoinRequiestWidget extends StatelessWidget {
     );
   }
 }
-
