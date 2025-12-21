@@ -124,7 +124,7 @@ class _AddYourSchoolScreenState extends State<AddYourSchoolScreen> {
                 textAlign: TextAlign.center,
                 style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
                   fontSize: 12,
-                  color: AppColors.c595C5399,
+                  color: AppColors.c595C53,
                 ),
               ),
               UIHelper.verticalSpace(44.h),

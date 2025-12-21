@@ -80,11 +80,13 @@ class SentInvitationWidget extends StatelessWidget {
                         ),
 
                         CommonTextContainer(
+
                           name: detail["status"]!,
                           bgColor: AppColors.cFAF5BF,
                           width: 60.w,
+
                           textStyle: TextFontStyle.textFontStyleFigtree14W400
-                              .copyWith(color: AppColors.c984B00),
+                              .copyWith(color: AppColors.c919191),
                         ),
                         UIHelper.verticalSpace(10),
                         InkWell(

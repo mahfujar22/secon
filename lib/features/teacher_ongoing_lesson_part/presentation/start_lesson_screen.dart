@@ -170,13 +170,13 @@ class _StartLessonScreenState extends State<StartLessonScreen> {
                             iconColor: AppColors.c3D3C36,
                             ),
                           ),
-
+                          UIHelper.horizontalSpace(8.w),
                            Expanded(
                             child: CustomIconButton(
                             onTap: () { 
                               NavigationService.navigateTo(Routes.ongoingLesson);
                              }, 
-                            title: 'Cancle', 
+                            title: 'Start Lesson', 
                             icon: Icons.play_circle_filled, 
                             backgroundColor: AppColors.allPrimaryColor, 
                             borderColor: AppColors.allPrimaryColor, 
@@ -185,7 +185,7 @@ class _StartLessonScreenState extends State<StartLessonScreen> {
                             ),
                           ),
                       ],
-                     )
+                     ),
                   ],
                 ),
               ),

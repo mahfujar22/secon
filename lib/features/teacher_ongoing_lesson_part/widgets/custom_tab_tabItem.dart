@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../gen/colors.gen.dart';
+
 class CustomTabItem extends StatelessWidget {
   final String title;
   final bool isActive;
@@ -20,11 +22,11 @@ class CustomTabItem extends StatelessWidget {
     required this.title,
     required this.isActive,
     this.onTap,
-    this.activeBackgroundColor = Colors.orange,
-    this.inactiveBackgroundColor = Colors.white,
-    this.activeTextColor = Colors.white,
-    this.inactiveTextColor = Colors.black,
-    this.borderColor = Colors.grey,
+    this.activeBackgroundColor = AppColors.allPrimaryColor,
+    this.inactiveBackgroundColor = AppColors.cFFFFFF,
+    this.activeTextColor = AppColors.cFFFFFF,
+    this.inactiveTextColor = AppColors.c595C53,
+    this.borderColor = AppColors.c595C53,
     this.padding =
         const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
     this.borderRadius = 20,

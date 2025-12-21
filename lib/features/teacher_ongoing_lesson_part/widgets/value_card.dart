@@ -1,23 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../constants/text_font_style.dart';
+import '../../../gen/colors.gen.dart' show AppColors;
+import '../../../helpers/ui_helpers.dart';
 
-class ValueCard extends StatelessWidget {
+class CommonValueCard extends StatelessWidget {
   final String title;
-  final String subtitle;
+  final String subTitle;
   final Color backgroundColor;
-  final IconData icon;
-  final VoidCallback? onTap;
-  final double borderRadius;
-  final EdgeInsets padding;
+  final Widget icon;
+  final VoidCallback onTap;
 
-  const ValueCard({
+  const CommonValueCard({
     super.key,
     required this.title,
-    this.subtitle = 'Tap to add +10',
+    this.subTitle = 'Tap to add+10',
     required this.backgroundColor,
-    this.icon = Icons.add_circle_outline,
-    this.onTap,
-    this.borderRadius = 16,
-    this.padding = const EdgeInsets.all(12),
+    required this.icon,
+    required this.onTap,
   });
 
   @override
@@ -25,31 +25,47 @@ class ValueCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: padding,
+        padding: EdgeInsets.all(4.r),
         decoration: BoxDecoration(
           color: backgroundColor,
-          borderRadius: BorderRadius.circular(borderRadius),
+          borderRadius: BorderRadius.circular(16.r),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, color: Colors.white),
-            const SizedBox(height: 8),
+            SizedBox(
+              height: 32.h,
+              width: 32.w,
+              child: icon,
+            ),
+            UIHelper.verticalSpace(8.h),
             Text(
               title,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.w600,
+              style: TextFontStyle.textFontStyleFigtreeSamiBold24W600.copyWith(
+                fontSize: 16.sp,
+                color: AppColors.cFFFFFF,
               ),
             ),
-            const SizedBox(height: 4),
-            Text(
-              subtitle,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: Colors.white70,
-                fontSize: 11,
+            UIHelper.verticalSpace(8.h),
+            Container(
+              width: 83.w,
+              height: 21.h,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8.r),
+                color: Colors.transparent,
+                border: Border.all(
+                  color: AppColors.cF4F6F8,
+                  width: 0.5,
+                ),
+              ),
+              child: Text(
+                textAlign: TextAlign.center,
+                subTitle,
+                style: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
+                  fontSize: 10.sp,
+                  color: AppColors.cFFFFFF,
+                ),
               ),
             ),
           ],

@@ -173,7 +173,7 @@ class _LogInScreenState extends State<LogInScreen> {
                         'Or sign in with',
                         style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
                           fontSize: 14.sp,
-                          color: AppColors.c868686,
+                          color: AppColors.c868686
                         ),
                       ),
                     ),

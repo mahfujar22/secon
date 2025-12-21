@@ -96,12 +96,13 @@ class LesssonOverviewWidget extends StatelessWidget {
                           },
                           child: Text(
                             lessonItem['note']!,
-                            style: TextFontStyle.textFontStyleFigtree14W400
+               style: TextFontStyle.textFontStyleFigtree14W400
                                 .copyWith(
                                   color: AppColors.c2F80ED,
                                   decoration: TextDecoration.underline,
                                   decorationThickness: 1.5,
                                 ),
+
                           ),
                         ),
                       ],

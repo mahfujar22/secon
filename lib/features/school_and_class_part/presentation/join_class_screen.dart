@@ -83,7 +83,7 @@ class _JoinClassScreenState extends State<JoinClassScreen> {
                   'Get this code form your homeroom teacher',
                 style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
                   fontSize: 12.sp,
-                  color: AppColors.c595C53B2,
+                  color: AppColors.c595C53,
                 ),
               ),
               UIHelper.verticalSpaceMedium,
@@ -92,7 +92,7 @@ class _JoinClassScreenState extends State<JoinClassScreen> {
                 width: 335.w,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(14.r),
-                  color: AppColors.cCBE3FA,
+                  color: AppColors.cBAE6FD,
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -116,14 +116,14 @@ class _JoinClassScreenState extends State<JoinClassScreen> {
                             UIHelper.verticalSpaceMedium,
                             Text( 'Homeroom Teacher Approval Required',
                             style: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
-                              color: AppColors.c6B6B70,
+                              color: AppColors.c6B6B6B,
                             ),
                             ),
                             UIHelper.verticalSpace(6.h),
                             Text('The homeroom teacher will review and approve your request '
                                 'before you can access the class.',
                               style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
-                                color: AppColors.c595C5399,
+                                color: AppColors.c595C53,
                               ),
                             ),
                           ],

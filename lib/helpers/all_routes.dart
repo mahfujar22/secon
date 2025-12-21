@@ -11,9 +11,13 @@ import 'package:yanivash/features/school_and_class_part/presentation/email_verif
 import 'package:yanivash/features/school_and_class_part/presentation/set_up_password.dart';
 import 'package:yanivash/features/school_and_class_part/presentation/signUp_screen.dart';
 import 'package:yanivash/features/settings/presentation/setting_screen.dart';
-import 'package:yanivash/features/teacher_ongoing_lesson_part/presentation/ongoing_lesson.dart';
+import 'package:yanivash/features/teacher_ongoing_lesson_part/presentation/edit_spical_button_screen.dart';
+import 'package:yanivash/features/teacher_ongoing_lesson_part/presentation/ongoing_timer.dart';
 
 import '../features/auth/presentation/forgot_password_screen.dart';
+import '../features/teacher_ongoing_lesson_part/presentation/edit_adjust_value_screen.dart';
+import '../features/teacher_ongoing_lesson_part/presentation/edit_eitan_value_screen.dart';
+import '../features/teacher_ongoing_lesson_part/presentation/ongoing_lesson_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/school_and_class_part/presentation/add_student_screen.dart';
 import '../features/school_and_class_part/presentation/join_class_screen.dart';
@@ -39,6 +43,7 @@ final class Routes {
   static const String createYourSchool = '/createYourSchool';
   static const String settingscreen = '/settingscreen';
 
+
   // ################## Teacher ongoing Lesson part ##################
   static const String ongoingLesson = '/ongoingLesson';
   static const String joinClass = '/joinClass';
@@ -46,6 +51,10 @@ final class Routes {
   static const String addStudents = '/addStudents';
   static const String homeScreen = '/homeScreen';
   static const String EditProfile = '/EditProfile';
+  static const String editEitanValue = '/editEitanValue';
+  static const String editAdjustValue = '/editAdjustValue';
+  static const String editSpicalButtonScreen = '/editSpicalButtonScreen';
+static const String ongoingTimer = '/ongoingTimer';
 
 
 
@@ -150,35 +159,52 @@ final class RouteGenerator {
 
 
 
-      // ################## Teacher ongoing Lesson part ##################
+// ################## Teacher ongoing Lesson part ##################
+case Routes.ongoingLesson:
+  return Platform.isAndroid
+      ? _FadedTransitionRoute(widget: OngoingLessonScreen(), settings: settings)
+      : CupertinoPageRoute(builder: (context) => OngoingLessonScreen());
+
+case Routes.editAdjustValue:
+  return Platform.isAndroid
+      ? _FadedTransitionRoute(widget: EditAdjustedValuesScreen(), settings: settings)
+      : CupertinoPageRoute(builder: (context) => EditAdjustedValuesScreen());
+
+case Routes.editEitanValue:
+  return Platform.isAndroid
+      ? _FadedTransitionRoute(widget:  EditEitanValuesScreen(), settings: settings)
+      : CupertinoPageRoute(builder: (context) => EditEitanValuesScreen());
+
+case Routes.joinClass:
+  return Platform.isAndroid
+      ? _FadedTransitionRoute(widget: JoinClassScreen(), settings: settings)
+      : CupertinoPageRoute(builder: (context) => JoinClassScreen());
+
+case Routes.pendingClass:
+  return Platform.isAndroid
+      ? _FadedTransitionRoute(widget:  PendingScreen(), settings: settings)
+      : CupertinoPageRoute(builder: (context) =>  PendingScreen());
+
+case Routes.addStudents:
+  return Platform.isAndroid
+      ? _FadedTransitionRoute(widget:  AddStudentScreen(), settings: settings)
+      : CupertinoPageRoute(builder: (context) =>  AddStudentScreen());
+
+case Routes.homeScreen:
+  return Platform.isAndroid
+      ? _FadedTransitionRoute(widget:  HomeScreen(), settings: settings)
+      : CupertinoPageRoute(builder: (context) =>  HomeScreen());
 
 
-      case Routes.ongoingLesson:
-        return Platform.isAndroid
-            ? _FadedTransitionRoute(widget: OngoingLesson(), settings: settings)
-            : CupertinoPageRoute(builder: (context) => OngoingLesson());      
-       case Routes.joinClass:
-        return Platform.isAndroid
-            ? _FadedTransitionRoute(widget: JoinClassScreen(), settings: settings)
-            : CupertinoPageRoute(builder: (context) => JoinClassScreen());
+case Routes.editSpicalButtonScreen:
+  return Platform.isAndroid
+      ? _FadedTransitionRoute(widget:  EditSpicalButtonScreen(), settings: settings)
+      : CupertinoPageRoute(builder: (context) =>  EditSpicalButtonScreen());
 
-
-      case Routes.pendingClass:
-        return Platform.isAndroid
-            ? _FadedTransitionRoute(widget:  PendingScreen(), settings: settings)
-            : CupertinoPageRoute(builder: (context) =>  PendingScreen());
-
-      case Routes.addStudents:
-        return Platform.isAndroid
-            ? _FadedTransitionRoute(widget:  AddStudentScreen(), settings: settings)
-            : CupertinoPageRoute(builder: (context) =>  AddStudentScreen());
-
-      case Routes.homeScreen:
-        return Platform.isAndroid
-            ? _FadedTransitionRoute(widget:  HomeScreen(), settings: settings)
-            : CupertinoPageRoute(builder: (context) =>  HomeScreen());
-
-
+case Routes.ongoingTimer:
+  return Platform.isAndroid
+      ? _FadedTransitionRoute(widget:  OngoingTimerScreen(), settings: settings)
+      : CupertinoPageRoute(builder: (context) =>  OngoingTimerScreen());
 
       default:
         return null;
@@ -253,20 +279,3 @@ class ScreenTitle extends StatelessWidget {
 
 
 
-
-
-//  weenAnimationBuilder(
-//   child: Widget,
-//   tween: Tween<double>(begin: 0, end: 1),
-//   duration: Duration(milliseconds: 1000),
-//   curve: Curves.bounceIn,
-//   builder: (BuildContext context, double _val, Widget child) {
-//     return Opacity(
-//       opacity: _val,
-//       child: Padding(
-//         padding: EdgeInsets.only(top: _val * 50),
-//         child: child
-//       ),
-//     );
-//   },
-// );
