@@ -4,7 +4,7 @@ import 'package:yanivash/features/home/presentation/widgets/drop_down_widgets.da
 import 'package:yanivash/constants/text_font_style.dart';
 import 'package:yanivash/features/home/presentation/widgets/create_new_class_widget.dart';
 import 'package:yanivash/features/home/presentation/widgets/class_name_widget.dart';
-import 'package:yanivash/features/home/presentation/widgets/menu_screen/menu_screen.dart';
+import 'package:yanivash/features/menu_screen/presentation/menu_screen.dart';
 import 'package:yanivash/gen/colors.gen.dart';
 import 'package:yanivash/helpers/all_routes.dart';
 import 'package:yanivash/helpers/navigation_service.dart';

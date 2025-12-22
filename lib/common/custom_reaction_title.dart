@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../constants/text_font_style.dart';
-import '../../../gen/colors.gen.dart';
+import '../constants/text_font_style.dart';
+import '../gen/colors.gen.dart';
 
 class ActionHistoryCard extends StatelessWidget {
   final String title;
@@ -31,10 +31,7 @@ class ActionHistoryCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(
-            color: AppColors.cF4F6F8,
-            width: 2,
-          ),
+          border: Border.all(color: AppColors.cF4F6F8, width: 2),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -46,20 +43,16 @@ class ActionHistoryCard extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
-                      fontSize: 14.sp,
-                      color: AppColors.c595C53,
-                    ),
+                    style: TextFontStyle.textFontStyleFigtreeRegular16W400
+                        .copyWith(fontSize: 14.sp, color: AppColors.c595C53),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                   SizedBox(height: 4.h),
                   Text(
                     subTitle,
-                    style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
-                      fontSize: 12.sp,
-                      color: AppColors.c919191,
-                    ),
+                    style: TextFontStyle.textFontStyleFigtreeRegular16W400
+                        .copyWith(fontSize: 12.sp, color: AppColors.c919191),
                   ),
                 ],
               ),

@@ -10,7 +10,7 @@ import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
 import '../widgets/action_button.dart';
 import '../widgets/bonus_point_card.dart';
-import '../widgets/custom_reaction_title.dart';
+import '../../../common/custom_reaction_title.dart';
 import '../widgets/deduct_button.dart';
 import '../widgets/value_card.dart';
 
@@ -653,7 +653,6 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
               ),
               UIHelper.verticalSpace(16.h),
               Container(
-                
                 width: double.infinity,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12.r),
@@ -668,11 +667,9 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
                     children: [
                       Text(
                         'Noise Level Scale',
-                         style: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
-              
-                      color: AppColors.c595C53,
+                        style: TextFontStyle.textFontStyleFigtreeMedium14W500
+                            .copyWith(color: AppColors.c595C53),
                       ),
-                     ),
                       Container(
                         child: SfRadialGauge(
                           axes: <RadialAxis>[
@@ -704,10 +701,12 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
                                   widget: Container(
                                     child: Text(
                                       'Level 3 . Pair Wark',
-                                      style:TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
-                                        fontSize: 14,
-                                        color: AppColors.c1A1A1A,
-                                      ),
+                                      style: TextFontStyle
+                                          .textFontStyleFigtreeRegular16W400
+                                          .copyWith(
+                                            fontSize: 14,
+                                            color: AppColors.c1A1A1A,
+                                          ),
                                     ),
                                   ),
                                   angle: 90,

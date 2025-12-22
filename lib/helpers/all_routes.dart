@@ -3,8 +3,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:yanivash/features/auth/presentation/OTP_verification_screen.dart';
 import 'package:yanivash/features/auth/presentation/login_screen.dart';
 import 'package:yanivash/features/auth/presentation/new_password_screen.dart';
-import 'package:yanivash/features/home/presentation/widgets/menu_screen/edit_profile/edit_profile.dart';
 import 'package:yanivash/features/menu_screen/presentation/widgets/change_password.dart';
+import 'package:yanivash/features/menu_screen/presentation/widgets/edit_profile.dart';
 import 'package:yanivash/features/menu_screen/presentation/widgets/privacy_policy.dart';
 import 'package:yanivash/features/menu_screen/presentation/widgets/terms_conditions.dart';
 import 'package:yanivash/features/school_and_class_part/presentation/add_your_school_screen.dart';
@@ -16,7 +16,6 @@ import 'package:yanivash/features/school_and_class_part/presentation/signUp_scre
 import 'package:yanivash/features/settings/presentation/setting_screen.dart';
 import 'package:yanivash/features/teacher_ongoing_lesson_part/presentation/edit_spical_button_screen.dart';
 import 'package:yanivash/features/teacher_ongoing_lesson_part/presentation/ongoing_timer.dart';
-
 import '../features/auth/presentation/forgot_password_screen.dart';
 import '../features/teacher_ongoing_lesson_part/presentation/edit_adjust_value_screen.dart';
 import '../features/teacher_ongoing_lesson_part/presentation/edit_eitan_value_screen.dart';
@@ -38,7 +37,7 @@ final class Routes {
   static const String oTPInputScreen = '/oTPInputScreen';
 
   // ################## School and class Information ##################
-  static const String signUpScreen = '/signUpScreen ';
+  static const String signUpScreen = '/signUpScreen';
   static const String emailVerification = '/emailVerification';
   static const String setUpPassword = '/setUpPassword';
   static const String addYourSchool = '/addYourSchool';
