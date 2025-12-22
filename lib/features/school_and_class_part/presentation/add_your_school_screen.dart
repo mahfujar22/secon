@@ -4,6 +4,7 @@ import 'package:yanivash/common/custom_button_two.dart';
 import 'package:yanivash/constants/text_font_style.dart';
 import 'package:yanivash/features/school_and_class_part/widgets/custom_button.dart';
 import 'package:yanivash/features/school_and_class_part/widgets/step_header.dart';
+import 'package:yanivash/features/school_and_class_part/widgets/step_progress_appbar.dart';
 import 'package:yanivash/features/school_and_class_part/widgets/text_field.dart';
 import 'package:yanivash/gen/colors.gen.dart';
 import 'package:yanivash/helpers/all_routes.dart';
@@ -27,21 +28,22 @@ class _AddYourSchoolScreenState extends State<AddYourSchoolScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.cFFFFFF,
+      appBar: StepProgressAppBar(
+        currentStep: 1,
+         totalSteps: 4,
+         ),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.all(UIHelper.kDefaulutPadding()),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              UIHelper.verticalSpace(55.h),
-              StepHeader(currentStep: 1, totalSteps: 4),
-              UIHelper.verticalSpaceSmall,
               Center(
                 child: Container(
                   width: 232.w,
                   height: 125.h,
                   decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   child: Placeholder(),
                 ),
@@ -59,9 +61,8 @@ class _AddYourSchoolScreenState extends State<AddYourSchoolScreen> {
                 child: Text(
                   "Enter your school details to get started",
                   textAlign: TextAlign.center,
-                  style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
-                    color: AppColors.c717171,
-                  ),
+                  style: TextFontStyle.textFontStyleFigtreeRegular16W400
+                      .copyWith(color: AppColors.c717171),
                 ),
               ),
               UIHelper.verticalSpaceSemiLarge,

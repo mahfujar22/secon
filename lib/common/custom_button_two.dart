@@ -29,7 +29,7 @@ Widget CustomButtonTow({
         minimumSize: Size(minWidth ?? 170.w, height ?? 55.h),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(borderRadius ?? 12.r),
-          side: BorderSide(color: borderColor ?? AppColors.c868686),
+         // side: BorderSide(color: borderColor ?? AppColors.c868686),
         ),
         elevation: elevation,
       ),
