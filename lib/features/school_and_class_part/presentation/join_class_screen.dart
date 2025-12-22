@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:yanivash/features/school_and_class_part/widgets/step_progress_appbar.dart';
 
 import '../../../common/custom_button_two.dart';
 import '../../../constants/text_font_style.dart';
@@ -26,15 +27,16 @@ class _JoinClassScreenState extends State<JoinClassScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.cFFFFFF,
+       appBar: StepProgressAppBar(
+        currentStep: 3,
+         totalSteps: 4,
+         ),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.all(UIHelper.kDefaulutPadding()),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              UIHelper.verticalSpace(55.h),
-              StepHeader(currentStep: 3, totalSteps: 4),
-              UIHelper.verticalSpaceSmall,
               Center(
                 child: Container(
                   width: 232.w,
@@ -92,7 +94,7 @@ class _JoinClassScreenState extends State<JoinClassScreen> {
                 width: 335.w,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(14.r),
-                  color: AppColors.cBAE6FD,
+                  color: AppColors.cBAE6FD.withOpacity(0.2),
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -117,6 +119,7 @@ class _JoinClassScreenState extends State<JoinClassScreen> {
                             Text( 'Homeroom Teacher Approval Required',
                             style: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
                               color: AppColors.c6B6B6B,
+                             
                             ),
                             ),
                             UIHelper.verticalSpace(6.h),
@@ -124,10 +127,11 @@ class _JoinClassScreenState extends State<JoinClassScreen> {
                                 'before you can access the class.',
                               style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
                                 color: AppColors.c595C53,
+                                fontSize: 14.sp,
                               ),
                             ),
                           ],
-                        )
+                        ),
                     ),
                   ],
                 ),

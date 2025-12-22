@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:yanivash/features/school_and_class_part/widgets/step_progress_appbar.dart';
 import '../../../common/custom_button_two.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/colors.gen.dart';
@@ -25,6 +26,10 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.cFFFFFF,
+       appBar: StepProgressAppBar(
+        currentStep: 4,
+         totalSteps: 4,
+         ),
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(UIHelper.kDefaulutPadding()),
@@ -32,8 +37,6 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                StepHeader(currentStep: 4, totalSteps: 4),
-                UIHelper.verticalSpaceSmall,
                 Center(
                   child: Container(
                     width: 232.w,

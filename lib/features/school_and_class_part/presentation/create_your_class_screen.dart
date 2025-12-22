@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:yanivash/common/custom_button_two.dart';
 import 'package:yanivash/constants/text_font_style.dart';
 import 'package:yanivash/features/school_and_class_part/widgets/step_header.dart';
+import 'package:yanivash/features/school_and_class_part/widgets/step_progress_appbar.dart';
 import 'package:yanivash/features/school_and_class_part/widgets/text_field.dart';
 import 'package:yanivash/gen/colors.gen.dart';
 import 'package:yanivash/helpers/ui_helpers.dart';
@@ -38,6 +39,10 @@ class _CreateYourSchoolScreenState extends State<CreateYourSchoolScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.cFFFFFF,
+       appBar: StepProgressAppBar(
+        currentStep: 3,
+         totalSteps: 4,
+         ),
       body: SafeArea(
         child: Padding(
           padding:  EdgeInsets.all(UIHelper.kDefaulutPadding()),
@@ -45,8 +50,6 @@ class _CreateYourSchoolScreenState extends State<CreateYourSchoolScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                StepHeader(currentStep: 3, totalSteps: 4),
-                UIHelper.verticalSpaceSmall,
                 Center(
                   child: Container(
                     width: 232.w,

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:yanivash/constants/text_font_style.dart';
 import 'package:yanivash/features/school_and_class_part/widgets/custom_button_three.dart';
 import 'package:yanivash/features/school_and_class_part/widgets/step_header.dart';
+import 'package:yanivash/features/school_and_class_part/widgets/step_progress_appbar.dart';
 import 'package:yanivash/gen/colors.gen.dart';
 import 'package:yanivash/helpers/all_routes.dart';
 import 'package:yanivash/helpers/navigation_service.dart';
@@ -21,16 +22,16 @@ class _ChoseYourRoleScreenState extends State<ChoseYourRoleScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.cFFFFFF,
+       appBar: StepProgressAppBar(
+        currentStep: 2,
+         totalSteps: 4,
+         ),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.all(UIHelper.kDefaulutPadding()),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              UIHelper.verticalSpace(55.w),
-              StepHeader(currentStep: 2, totalSteps: 4),
-              UIHelper.verticalSpaceSmall,
-
               Center(
                 child: Container(
                   width: 232.w,

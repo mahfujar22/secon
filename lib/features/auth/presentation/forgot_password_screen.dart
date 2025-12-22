@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:yanivash/common/common_arow_back_widgets.dart';
@@ -9,7 +8,6 @@ import 'package:yanivash/gen/colors.gen.dart';
 import 'package:yanivash/helpers/all_routes.dart';
 import 'package:yanivash/helpers/navigation_service.dart';
 import 'package:yanivash/helpers/ui_helpers.dart';
-
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
@@ -24,45 +22,28 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-       backgroundColor:AppColors.cFFFFFF,
-    /*  appBar: AppBar(
-        leading: CircleAvatar(
-          radius: 18.r,
-          backgroundColor: AppColor.cEEEEEE,
-          child: IconButton(
-            icon: Icon(Icons.arrow_back),
-            onPressed: (){
-              NavigationService.goBackCall();
-            },
-          ),
+      backgroundColor: AppColors.cFFFFFF,
+      appBar: AppBar(
+        leading: CommonArrowBackWidgets(
+          onTap: () {
+            NavigationService.goBackCall();
+          },
         ),
-      ),*/
+      ),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsetsGeometry.all(UIHelper.kDefaulutPadding()),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              UIHelper.verticalSpace(55.h),
               Center(
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CommonArrowBackWidgets(
-                      onTap: (){
-                        NavigationService.goBackCall();
-                      },
-                    ),
-                    UIHelper.horizontalSpaceSmall,
-                    Container(
-                      width: 232.w,
-                      height: 125.h,
-                      decoration:
-                      BoxDecoration(borderRadius: BorderRadius.circular(12)),
-                      child: Placeholder(),
-                    ),
-                  ],
+                child: Container(
+                  width: 232.w,
+                  height: 125.h,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Placeholder(),
                 ),
               ),
               UIHelper.verticalSpaceSmall,
@@ -95,7 +76,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               CustomButtonTow(
                 name: 'Continue',
                 onCallBack: () {
-                   NavigationService.navigateTo(Routes.oTPInputScreen);
+                  NavigationService.navigateTo(Routes.oTPInputScreen);
                 },
                 context: context,
               ),

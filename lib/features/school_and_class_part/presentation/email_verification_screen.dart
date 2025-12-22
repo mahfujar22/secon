@@ -24,24 +24,21 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.cFFFFFF,
+        appBar: AppBar(
+        leading: CommonArrowBackWidgets(
+          onTap: () {
+            NavigationService.goBackCall();
+          },
+        ),
+      ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsetsGeometry.all(UIHelper.kDefaulutPadding()),
+          padding: EdgeInsets.all(UIHelper.kDefaulutPadding()),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              UIHelper.verticalSpace(55.w),
               Center(
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CommonArrowBackWidgets(
-                      onTap: (){
-                        NavigationService.goBackCall();
-                      },
-                    ),
-                    UIHelper.horizontalSpaceSmall,
+                child: 
                     Container(
                       width: 232.w,
                       height: 125.h,
@@ -49,8 +46,6 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
                       BoxDecoration(borderRadius: BorderRadius.circular(12)),
                       child: Placeholder(),
                     ),
-                  ],
-                ),
               ),
               UIHelper.verticalSpaceSmall,
               Center(

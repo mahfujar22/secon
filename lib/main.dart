@@ -6,6 +6,7 @@ import 'package:yanivash/gen/colors.gen.dart';
 import 'package:yanivash/helpers/all_routes.dart';
 import 'package:yanivash/helpers/navigation_service.dart';
 import 'package:yanivash/wheels/wheel.dart';
+import 'package:yanivash/splash_screen.dart';
 
 
 void main() {
@@ -51,6 +52,8 @@ class MyApp extends StatelessWidget {
           // home: StartLessonScreen(),
           // home: SplashScreen(),
           home: Wheel(),
+          home: StartLessonScreen(),
+         // home: SplashScreen(),
         );
       },
     );
