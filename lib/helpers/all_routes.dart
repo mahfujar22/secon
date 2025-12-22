@@ -4,6 +4,9 @@ import 'package:yanivash/features/auth/presentation/OTP_verification_screen.dart
 import 'package:yanivash/features/auth/presentation/login_screen.dart';
 import 'package:yanivash/features/auth/presentation/new_password_screen.dart';
 import 'package:yanivash/features/home/presentation/widgets/menu_screen/edit_profile/edit_profile.dart';
+import 'package:yanivash/features/menu_screen/presentation/widgets/change_password.dart';
+import 'package:yanivash/features/menu_screen/presentation/widgets/privacy_policy.dart';
+import 'package:yanivash/features/menu_screen/presentation/widgets/terms_conditions.dart';
 import 'package:yanivash/features/school_and_class_part/presentation/add_your_school_screen.dart';
 import 'package:yanivash/features/school_and_class_part/presentation/chose_your_role_screen.dart';
 import 'package:yanivash/features/school_and_class_part/presentation/create_your_class_screen.dart';
@@ -49,15 +52,19 @@ final class Routes {
   static const String joinClass = '/joinClass';
   static const String pendingClass = '/pendingClass';
   static const String addStudents = '/addStudents';
-  static const String homeScreen = '/homeScreen';
-  static const String EditProfile = '/EditProfile';
+  
   static const String editEitanValue = '/editEitanValue';
   static const String editAdjustValue = '/editAdjustValue';
   static const String editSpicalButtonScreen = '/editSpicalButtonScreen';
 static const String ongoingTimer = '/ongoingTimer';
 
 
-
+ // ################## HomeScreen Setting Menue ##################
+static const String homeScreen = '/homeScreen';
+  static const String EditProfile = '/EditProfile';
+  static const String PrivacyPolicy = '/PrivacyPolicy';
+  static const String TermsConditions = '/TermsConditions';
+  static const String ChangePassword = '/ChangePassword';
 
 }
 
@@ -148,15 +155,7 @@ final class RouteGenerator {
             : CupertinoPageRoute(
                 builder: (context) => CreateYourSchoolScreen(),
               );
-      case Routes.settingscreen:
-        return Platform.isAndroid
-            ? _FadedTransitionRoute(widget: SettingScreen(), settings: settings)
-            : CupertinoPageRoute(builder: (context) => SettingScreen());
-      case Routes.EditProfile:
-        return Platform.isAndroid
-            ? _FadedTransitionRoute(widget: EditProfile(), settings: settings)
-            : CupertinoPageRoute(builder: (context) => EditProfile());
-
+     
 
 
 // ################## Teacher ongoing Lesson part ##################
@@ -190,10 +189,7 @@ case Routes.addStudents:
       ? _FadedTransitionRoute(widget:  AddStudentScreen(), settings: settings)
       : CupertinoPageRoute(builder: (context) =>  AddStudentScreen());
 
-case Routes.homeScreen:
-  return Platform.isAndroid
-      ? _FadedTransitionRoute(widget:  HomeScreen(), settings: settings)
-      : CupertinoPageRoute(builder: (context) =>  HomeScreen());
+
 
 
 case Routes.editSpicalButtonScreen:
@@ -205,6 +201,36 @@ case Routes.ongoingTimer:
   return Platform.isAndroid
       ? _FadedTransitionRoute(widget:  OngoingTimerScreen(), settings: settings)
       : CupertinoPageRoute(builder: (context) =>  OngoingTimerScreen());
+
+
+
+ // ################## HomeScreen Setting Menue ##################
+      case Routes.homeScreen:
+  return Platform.isAndroid
+      ? _FadedTransitionRoute(widget:  HomeScreen(), settings: settings)
+      : CupertinoPageRoute(builder: (context) =>  HomeScreen());
+
+ case Routes.EditProfile:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: EditProfile(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => EditProfile());
+    case Routes.settingscreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: SettingScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => SettingScreen());
+    case Routes.PrivacyPolicy:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: PrivacyPolicy(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => PrivacyPolicy());
+    case Routes.TermsConditions:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: TermsConditions(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => TermsConditions());
+    case Routes.ChangePassword:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: ChangePassword(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => ChangePassword());
+        
 
       default:
         return null;

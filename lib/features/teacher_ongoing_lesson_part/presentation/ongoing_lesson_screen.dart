@@ -1,14 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get_utils/src/extensions/num_extensions.dart';
 import 'package:syncfusion_flutter_gauges/gauges.dart';
-import 'package:yanivash/features/teacher_ongoing_lesson_part/presentation/noise_gauge_Painter.dart';
-import 'package:yanivash/features/teacher_ongoing_lesson_part/widgets/custom_button.dart';
 import 'package:yanivash/helpers/all_routes.dart';
 import 'package:yanivash/helpers/navigation_service.dart';
 import 'package:yanivash/helpers/ui_helpers.dart';
 import '../../../common/common_text_container.dart';
-import '../../../common/custom_button.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
