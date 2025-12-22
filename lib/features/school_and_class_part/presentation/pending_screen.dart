@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:yanivash/features/school_and_class_part/widgets/step_progress_appbar.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/ui_helpers.dart';
@@ -18,15 +19,16 @@ class _PendingScreenState extends State<PendingScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.cFFFFFF,
+      appBar: StepProgressAppBar(
+        currentStep: 4,
+         totalSteps: 4,
+         ),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.all(UIHelper.kDefaulutPadding()),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              UIHelper.verticalSpace(55.h),
-              StepHeader(currentStep: 4, totalSteps: 4),
-              UIHelper.verticalSpaceSmall,
               Center(
                 child: Container(
                   width: 232.w,

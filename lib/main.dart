@@ -7,6 +7,7 @@ import 'package:yanivash/features/teacher_ongoing_lesson_part/presentation/start
 import 'package:yanivash/gen/colors.gen.dart';
 import 'package:yanivash/helpers/all_routes.dart';
 import 'package:yanivash/helpers/navigation_service.dart';
+import 'package:yanivash/splash_screen.dart';
 
 
 void main() {
@@ -49,8 +50,8 @@ class MyApp extends StatelessWidget {
             return MediaQuery(data: MediaQuery.of(context), child: widget!);
           },
           
-          home: StartLessonScreen(),
-          //home: SplashScreen(),
+         // home: StartLessonScreen(),
+          home: SplashScreen(),
         );
       },
     );

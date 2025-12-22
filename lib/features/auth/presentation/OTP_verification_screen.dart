@@ -18,45 +18,31 @@ class OTPVerificationScreen extends StatefulWidget {
 }
 
 class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.cFFFFFF,
-      // appBar: AppBar(
-      //   backgroundColor: AppColor.cFFFFFF,
-      //   leading: CommonArrowBackWidgets(
-      //     onTap: (){
-      //       NavigationService.goBackCall();
-      //     },
-      //   ),
-      // ),
+      appBar: AppBar(
+        leading: CommonArrowBackWidgets(
+          onTap: () {
+            NavigationService.goBackCall();
+          },
+        ),
+      ),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsetsGeometry.all(UIHelper.kDefaulutPadding()),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              UIHelper.verticalSpace(55.h),
               Center(
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CommonArrowBackWidgets(
-                      onTap: (){
-                        NavigationService.goBackCall();
-                      },
-                    ),
-                    UIHelper.horizontalSpaceSmall,
-                    Container(
-                      width: 232.w,
-                      height: 125.h,
-                      decoration:
-                      BoxDecoration(borderRadius: BorderRadius.circular(12)),
-                      child: Placeholder(),
-                    ),
-                  ],
+                child: Container(
+                  width: 232.w,
+                  height: 125.h,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Placeholder(),
                 ),
               ),
               UIHelper.verticalSpaceSmall,
@@ -64,28 +50,25 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
                 child: Text(
                   "OTP Verification",
                   textAlign: TextAlign.center,
-                  style: TextFontStyle.textFontStyleFigtreeSamiBold16W600.copyWith(
-                    fontSize: 24.sp,
-                    color: AppColors.c3D3C36,
-                  ),
+                  style: TextFontStyle.textFontStyleFigtreeSamiBold16W600
+                      .copyWith(fontSize: 24.sp, color: AppColors.c3D3C36),
                 ),
               ),
               UIHelper.verticalSpace(4.h),
               Center(
-
                 child: RichText(
                   textAlign: TextAlign.center,
                   text: TextSpan(
                     children: [
                       TextSpan(
-                        text: 'To ensure the safety and reliability of our community, please enter the 4-digit OTP sent to ',
+                        text:
+                            'To ensure the safety and reliability of our community, please enter the 4-digit OTP sent to ',
                         style: TextFontStyle.textFontStyleFigtreeRegular16W400,
                       ),
                       TextSpan(
                         text: ' md@gmail.com',
-                        style: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
-                          color: AppColors.allPrimaryColor,
-                        ),
+                        style: TextFontStyle.textFontStyleFigtreeMedium14W500
+                            .copyWith(color: AppColors.allPrimaryColor),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () {
                             //  NavigationService.navigateTo(Routes.signUpScreen);
@@ -117,7 +100,7 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
                   fieldWidth: 70,
                   activeFillColor: AppColors.c595C53,
                   inactiveFillColor: AppColors.cDDDDDD,
-                 selectedFillColor: AppColors.c3D3C36,
+                  selectedFillColor: AppColors.c3D3C36,
                   activeColor: AppColors.cFFFFFF,
                   inactiveColor: Colors.transparent,
                   selectedColor: Colors.blue,
@@ -129,8 +112,7 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
               CustomButtonTow(
                 name: 'Verify',
                 onCallBack: () {
-                   NavigationService.navigateTo(Routes.setPasswordScreen);
-
+                  NavigationService.navigateTo(Routes.setPasswordScreen);
                 },
                 context: context,
               ),
@@ -145,10 +127,11 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
                       ),
                       TextSpan(
                         text: ' Resent',
-                        style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
-                          color: AppColors.allPrimaryColor,
-                          decoration: TextDecoration.underline,
-                        ),
+                        style: TextFontStyle.textFontStyleFigtreeRegular16W400
+                            .copyWith(
+                              color: AppColors.allPrimaryColor,
+                              decoration: TextDecoration.underline,
+                            ),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () {
                             //  NavigationService.navigateTo(Routes.signUpScreen);
