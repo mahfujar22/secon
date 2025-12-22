@@ -50,8 +50,8 @@ class MyApp extends StatelessWidget {
             return MediaQuery(data: MediaQuery.of(context), child: widget!);
           },
           
-         // home: StartLessonScreen(),
-          home: SplashScreen(),
+          home: StartLessonScreen(),
+         // home: SplashScreen(),
         );
       },
     );
