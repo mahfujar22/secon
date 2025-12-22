@@ -13,6 +13,7 @@ import 'package:yanivash/features/school_and_class_part/presentation/signUp_scre
 import 'package:yanivash/features/settings/presentation/setting_screen.dart';
 import 'package:yanivash/features/teacher_ongoing_lesson_part/presentation/edit_spical_button_screen.dart';
 import 'package:yanivash/features/teacher_ongoing_lesson_part/presentation/ongoing_timer.dart';
+import 'package:yanivash/features/teacher_ongoing_lesson_part/presentation/previously_setup_groups.dart';
 
 import '../features/auth/presentation/forgot_password_screen.dart';
 import '../features/teacher_ongoing_lesson_part/presentation/edit_adjust_value_screen.dart';
@@ -54,7 +55,8 @@ final class Routes {
   static const String editEitanValue = '/editEitanValue';
   static const String editAdjustValue = '/editAdjustValue';
   static const String editSpicalButtonScreen = '/editSpicalButtonScreen';
-static const String ongoingTimer = '/ongoingTimer';
+  static const String ongoingTimer = '/ongoingTimer';
+  static const String previouslySetupGroups = '/previouslySetupGroups';
 
 
 
@@ -206,6 +208,12 @@ case Routes.ongoingTimer:
       ? _FadedTransitionRoute(widget:  OngoingTimerScreen(), settings: settings)
       : CupertinoPageRoute(builder: (context) =>  OngoingTimerScreen());
 
+
+
+case Routes.previouslySetupGroups:
+  return Platform.isAndroid
+      ? _FadedTransitionRoute(widget:  PreviouslySetupGroups(), settings: settings)
+      : CupertinoPageRoute(builder: (context) =>  PreviouslySetupGroups());
       default:
         return null;
     }
