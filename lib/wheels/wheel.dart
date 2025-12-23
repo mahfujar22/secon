@@ -16,8 +16,7 @@ class _WheelState extends State<Wheel> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.all(20.w),
+      
           child: Column(
             children: [
               WheelWidget(),
@@ -26,7 +25,7 @@ class _WheelState extends State<Wheel> {
             ],
           ),
         ),
-      ),
+      
     );
   }
 }

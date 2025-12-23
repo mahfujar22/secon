@@ -5,6 +5,7 @@ import 'package:flutter_fortune_wheel/flutter_fortune_wheel.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:yanivash/common/custom_button.dart';
 import 'package:yanivash/helpers/ui_helpers.dart';
+import 'package:yanivash/wheels/widgets/wheel_setting_widget.dart';
 
 import '../../constants/text_font_style.dart';
 import '../../gen/colors.gen.dart';
@@ -24,18 +25,6 @@ class _WheelWidgetState extends State<WheelWidget> {
   int winnerIndex = 0;
 
   final List<String> items = [
-    // "A",
-    // "B",
-    // "C",
-    // "D",
-    // "E",
-    // "F",
-    // "G",
-    // "H",
-    // "I",
-    // "J",
-    // "K",
-    // "L",
     "Guy Hawkins",
     "Theresa Webb",
     "Jacob Jones",
@@ -51,18 +40,6 @@ class _WheelWidgetState extends State<WheelWidget> {
   ];
 
   final List<Color> colors = [
-    // Colors.orange.shade400,
-    // Colors.brown.shade300,
-    // Colors.teal.shade400,
-    // Colors.red.shade400,
-    // Colors.orange.shade300,
-    // Colors.purple.shade400,
-    // Colors.teal.shade200,
-    // Colors.blue.shade300,
-    // Colors.pink.shade300,
-    // Colors.green.shade400,
-    // Colors.orange.shade600,
-    // Colors.cyan.shade300,
     AppColors.cADA582,
     AppColors.c009A9A,
     AppColors.cE83A55,
@@ -76,6 +53,8 @@ class _WheelWidgetState extends State<WheelWidget> {
     AppColors.cF6A000,
     AppColors.c70C8DD,
   ];
+
+  bool isSettingsOpen = false;
 
   @override
   void dispose() {
@@ -101,41 +80,81 @@ class _WheelWidgetState extends State<WheelWidget> {
   Widget build(BuildContext context) {
     return Card(
       elevation: 8,
-      margin: EdgeInsets.all(16.w),
+      
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.r)),
       child: Padding(
         padding: EdgeInsets.all(16.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
-    Row(
+         
+            Row(
               children: [
                 Icon(Icons.circle, color: AppColors.c3D3C36),
                 UIHelper.horizontalSpace(6.w),
                 Text(
-                  'Wheel Topic -Gilboa Class',
+                  'Wheel Topic - Gilboa Class',
                   style: TextFontStyle.textFontStyleFigtreeMedium14W500
                       .copyWith(color: AppColors.c3D3C36, fontSize: 16.sp),
                 ),
-                UIHelper.horizontalSpace(6.w),
+                Spacer(),
+                InkWell(
+                  onTap: () {
+                    setState(() {
+                      isSettingsOpen = !isSettingsOpen;
+                    });
+                  },
+                  child: Container(
+                    height: 32.h,
+                    width: 52.w,
+                    decoration: BoxDecoration(
+                      color: AppColors.cFFFFFF,
+                      borderRadius: BorderRadius.circular(8.r),
+                      border: Border.all(color: AppColors.cDFE3E8),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        Icon(
+                          Icons.settings_outlined,
+                          size: 16.sp,
+                          color: AppColors.c3D3C36,
+                        ),
+                        Icon(
+                          isSettingsOpen ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
+                          size: 16.sp,
+                          color: AppColors.c3D3C36,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ],
             ),
+            UIHelper.verticalSpace(16.h),
+              Text(
+              "Students (12)",
+              style:TextFontStyle.textFontStyleFigtree14W400.copyWith(
+                color: AppColors.c3D3C36,
+              ),
+            ),
 
+            if (isSettingsOpen)
+              WheelSettingWidget(),
 
-            UIHelper.verticalSpace(40.h),
+            UIHelper.verticalSpace(16.h),
 
             Container(
               padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 16.h),
               margin: EdgeInsets.symmetric(horizontal: 32.w),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Colors.orange.shade600, Colors.orange.shade400],
+                  colors: [AppColors.cFDC700, AppColors.allPrimaryColor],
                 ),
                 borderRadius: BorderRadius.circular(30.r),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.orange.withOpacity(0.5),
+                    color: AppColors.allPrimaryColor.withValues(alpha:0.5),
                     blurRadius: 12,
                     offset: const Offset(0, 6),
                   ),
@@ -160,31 +179,6 @@ class _WheelWidgetState extends State<WheelWidget> {
               child: Stack(
                 alignment: Alignment.center,
                 children: [
-                  Positioned(
-                    top: 0,
-                    child: Container(
-                      width: 60.w,
-                      height: 80.h,
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [Colors.redAccent, Colors.orange],
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                        ),
-                        borderRadius: BorderRadius.vertical(
-                          bottom: Radius.circular(30.r),
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black26,
-                            blurRadius: 8,
-                            offset: Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: Icon(Icons.star, color: Colors.amber, size: 40.sp),
-                    ),
-                  ),
                   FortuneWheel(
                     selected: selectedStreamController.stream,
                     animateFirst: false,
@@ -221,7 +215,6 @@ class _WheelWidgetState extends State<WheelWidget> {
                       );
                     }),
                   ),
-
                   Container(
                     width: 80.w,
                     height: 80.h,
@@ -236,77 +229,13 @@ class _WheelWidgetState extends State<WheelWidget> {
                 ],
               ),
             ),
-            RichText(
-              text: TextSpan(
-                children: [
-                  TextSpan(
-                    text: 'Type : ',
-                    style: TextFontStyle.textFontStyleFigtreeMedium14W500
-                        .copyWith(color: AppColors.c3D3C36, fontSize: 16.sp),
-                  ),
-                  TextSpan(
-                    text: 'Students of Class',
-                    style: TextFontStyle.textFontStyleFigtree14W400.copyWith(
-                      color: AppColors.c595C53,
-                      fontSize: 16.sp,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            UIHelper.verticalSpace(8.h),
-            RichText(
-              text: TextSpan(
-                children: [
-                  TextSpan(
-                    text: 'Students : ',
-                    style: TextFontStyle.textFontStyleFigtreeMedium14W500
-                        .copyWith(color: AppColors.c3D3C36, fontSize: 16.sp),
-                  ),
-                  TextSpan(
-                    text: '12',
-                    style: TextFontStyle.textFontStyleFigtree14W400.copyWith(
-                      color: AppColors.c595C53,
-                      fontSize: 16.sp,
-                    ),
-                  ),
-                ],
-              ),
-            ),
 
             UIHelper.verticalSpace(16.h),
             CustomButton(onTap: spinWheel, name: 'Rotate'),
-            UIHelper.verticalSpace(16.h),
-            Row(
-              children: [
-                Expanded(
-                  child: CustomButton(
-                    onTap: () {},
-                    name: 'Reset',
-                    bgColor: AppColors.cFFFFFF,
-                    borderColor: AppColors.cC4CDD5,textStyle: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
-                      color: AppColors.c2E3227,
-                      
-                    ),
-                  ),
-                ),
-                 UIHelper.horizontalSpace(16.h),
-                Expanded(
-                  child: CustomButton(
-                    onTap: () {},
-                    name: 'Remove List',
-                    bgColor: AppColors.cFFFFFF,
-                    borderColor: AppColors.cC4CDD5,textStyle: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
-                      color: AppColors.c2E3227,
-                      
-                    ),
-                  ),
-                ),
-              ],
-            ),
           ],
         ),
       ),
     );
   }
 }
+

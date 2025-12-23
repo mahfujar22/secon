@@ -4,7 +4,6 @@ import 'package:yanivash/features/school_and_class_part/widgets/step_progress_ap
 import '../../../constants/text_font_style.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/ui_helpers.dart';
-import '../widgets/step_header.dart';
 
 class PendingScreen extends StatefulWidget {
   const PendingScreen({super.key});
