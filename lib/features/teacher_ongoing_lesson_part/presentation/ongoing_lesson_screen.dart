@@ -41,6 +41,62 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.cFFFFFF,
+      appBar: AppBar(
+        backgroundColor: AppColors.cFFFFFF,
+        elevation: 0,
+        automaticallyImplyLeading: false,
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'History - Grade 5',
+                  style: TextFontStyle.textFontStyleFigtreeSamiBold16W600
+                      .copyWith(fontSize: 18.sp, color: AppColors.c2E3227),
+                ),
+                Row(
+                  children: [
+                    Container(
+                      width: 8.w,
+                      height: 8.h,
+                      decoration: BoxDecoration(
+                        color: AppColors.c0D9488,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    UIHelper.horizontalSpace(6.w),
+                    Text(
+                      'Active Lesson',
+                      style: TextFontStyle.textFontStyleFigtreeRegular16W400
+                          .copyWith(fontSize: 12.sp, color: AppColors.c595C53),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            ElevatedButton(
+              onPressed: () {},
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.cD4183D,
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12.r),
+                ),
+                elevation: 0,
+              ),
+              child: Text(
+                'End of Lesson',
+                style: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
+                  fontSize: 12.sp,
+                  color: AppColors.cFFFFFF,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.all(UIHelper.kDefaulutPadding()),
@@ -265,7 +321,9 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
                     ),
                   ],
                 ),
+                UIHelper.verticalSpace(8.h),
                 GridView.count(
+                  padding: EdgeInsets.zero,
                   crossAxisCount: 2,
                   crossAxisSpacing: 12,
                   mainAxisSpacing: 12,
@@ -300,7 +358,7 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
                     ),
                     CommonValueCard(
                       title: 'Improvement',
-                      backgroundColor: AppColors.cF79300,
+                      backgroundColor: AppColors.cD8AF0C,
                       icon: Icon(
                         Icons.trending_up,
                         color: AppColors.cFFFFFF,
@@ -726,6 +784,7 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
                   ],
                 ),
               ),
+
               Container(
                 width: double.infinity,
                 height: 54.h,
@@ -742,6 +801,7 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
                   ),
                 ),
               ),
+
               Container(
                 width: double.infinity,
                 decoration: BoxDecoration(
@@ -954,6 +1014,108 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
             ],
           ),
         ),
+        
+        UIHelper.verticalSpaceMedium,
+        Container(
+          width: double.infinity,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12.r),
+            color: AppColors.cFFFFFF,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Group Tools',style: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
+                color: AppColors.c3D3C36,
+                fontSize: 16.sp,
+              ),
+              ),
+              UIHelper.verticalSpace(12.h),
+              Container(
+                width: double.infinity,
+                height: 145.h,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16.r),
+                  color: AppColors.cFFFFFF,
+                  border: Border.all(color: AppColors.cFB7422.withOpacity(0.1),width: 2)
+                ),
+                child: Padding(
+                  padding: EdgeInsets.all(16.r),
+                  child: Column(
+                    children: [
+                       GroupToolsWidgets(
+                        gradientColors: [
+                          AppColors.cD8AF0C,
+                          AppColors.cFF6900,
+                        ],
+                        icon: Icon(Icons.add,color: AppColors.cFFFFFF,),
+                        title: 'Bonus for veryone! 20+',
+                        onTap: (){},
+                        ),
+                        UIHelper.verticalSpaceMedium,
+                          GroupToolsWidgets(
+                        gradientColors: [
+                          AppColors.cFFFFFF,
+                          AppColors.cFFFFFF,
+                        ],
+                        icon: Icon(Icons.alarm,color: AppColors.c1988EA,),
+                        title: 'Timer',
+                        textStyle: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
+                          color: AppColors.c000000,
+                        ),
+                        onTap: (){},
+                        border: 1.5,
+                        borderColor: AppColors.cDFE3E8,
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              UIHelper.verticalSpaceMediumLarge,
+              Container(
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16.r),
+                  color: AppColors.cFFF5F5,
+                  border: Border.all(
+                    color: AppColors.cFF949466,
+                   width: 1,
+                  ),
+                ),
+                child: Padding(
+                  padding:  EdgeInsets.all(16.r),
+                  child: Column(
+                    children: [
+                      Text('This is your save group setup, you can delete it anytime',
+                      style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
+                        fontSize: 14.sp,
+                        color: AppColors.c3D3C36,
+                      ),
+                      ),
+                      UIHelper.verticalSpace(7.h),
+                      Row(
+                        children: [
+                          Icon(Icons.delete,color: AppColors.cE83A55,size: 20.sp,),
+                          UIHelper.horizontalSpace(8.w),
+                          Text(
+                            'Delete Everything',
+                            style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
+                              fontSize: 14.sp,
+                              color: AppColors.cE83A55,
+                              decoration: TextDecoration.underline,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            
+
+            ],
+          ),
+          ),
         UIHelper.verticalSpaceMedium,
         Container(
           width: 335.w,
@@ -1270,7 +1432,6 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
               ),
               UIHelper.verticalSpace(16.h),
               Container(
-                height: 340.h,
                 width: double.infinity,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12.r),
@@ -1301,11 +1462,11 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
                           ),
                           UIHelper.horizontalSpace(8.w),
                           Padding(
-                            padding: const EdgeInsets.only(top: 6.0),
+                            padding:  EdgeInsets.only(top: 6.0),
                             child: Container(
                               width: 4.w,
                               height: 4.h,
-                              decoration: const BoxDecoration(
+                              decoration:  BoxDecoration(
                                 color: AppColors.c3D7FD8,
                                 shape: BoxShape.circle,
                               ),

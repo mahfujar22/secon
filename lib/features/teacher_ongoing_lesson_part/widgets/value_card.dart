@@ -25,7 +25,7 @@ class CommonValueCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.all(4.r),
+        // padding: EdgeInsets.all(4.r),
         decoration: BoxDecoration(
           color: backgroundColor,
           borderRadius: BorderRadius.circular(16.r),

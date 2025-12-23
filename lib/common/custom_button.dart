@@ -43,7 +43,6 @@ class CustomButton extends StatelessWidget {
           color: bgColor ?? AppColors.allPrimaryColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(borderRadius ?? 12.r),
-            side: BorderSide(color: borderColor ?? AppColors.allPrimaryColor),
           ),
         ),
         child: FittedBox(
