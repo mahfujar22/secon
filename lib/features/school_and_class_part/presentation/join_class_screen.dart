@@ -9,7 +9,6 @@ import '../../../gen/colors.gen.dart';
 import '../../../helpers/all_routes.dart';
 import '../../../helpers/navigation_service.dart';
 import '../../../helpers/ui_helpers.dart' show UIHelper;
-import '../widgets/step_header.dart';
 import '../widgets/text_field.dart';
 
 class JoinClassScreen extends StatefulWidget {

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:yanivash/constants/text_font_style.dart';
 import 'package:yanivash/features/school_and_class_part/widgets/custom_button_three.dart';
-import 'package:yanivash/features/school_and_class_part/widgets/step_header.dart';
 import 'package:yanivash/features/school_and_class_part/widgets/step_progress_appbar.dart';
 import 'package:yanivash/gen/colors.gen.dart';
 import 'package:yanivash/helpers/all_routes.dart';

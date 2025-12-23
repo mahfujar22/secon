@@ -26,7 +26,7 @@ class StepProgressAppBar extends StatelessWidget
 
   @override
   Widget build(BuildContext context) {
-    double progress = currentStep / totalSteps;
+    // double progress = currentStep / totalSteps;
     return AppBar(
       backgroundColor: Colors.white,
       elevation: 0,
