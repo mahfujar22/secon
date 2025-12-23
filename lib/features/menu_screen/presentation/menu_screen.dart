@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:yanivash/features/home/presentation/widgets/menu_screen/widgets/menu_screen_widget.dart';
-
-import '../../../../../constants/text_font_style.dart';
-import '../../../../../gen/colors.gen.dart';
-import '../../../../../helpers/all_routes.dart';
-import '../../../../../helpers/navigation_service.dart';
-import '../../../../../helpers/ui_helpers.dart';
+import 'package:yanivash/features/menu_screen/presentation/widgets/menu_screen_widget.dart';
+import '../../../constants/text_font_style.dart';
+import '../../../gen/colors.gen.dart';
+import '../../../helpers/all_routes.dart';
+import '../../../helpers/navigation_service.dart';
+import '../../../helpers/ui_helpers.dart';
 
 class MenuScreen extends StatelessWidget {
   const MenuScreen({super.key});
@@ -59,7 +58,9 @@ class MenuScreen extends StatelessWidget {
                               children: [
                                 Text(
                                   "Jenny Wilson",
-                                  style: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
+                                  style: TextFontStyle
+                                      .textFontStyleFigtreeMedium14W500
+                                      .copyWith(
                                         fontSize: 20.sp,
                                         color: AppColors.c3D3C36,
                                       ),
@@ -97,31 +98,43 @@ class MenuScreen extends StatelessWidget {
                       MenuScreenWidget(
                         icon: Icons.settings_outlined,
                         title: "Class Settings",
-                        onTap: () {},
+                        onTap: () {
+                          NavigationService.navigateTo(Routes.settingscreen);
+                        },
                       ),
                       Divider(color: AppColors.cF0F0F0, thickness: 2),
                       MenuScreenWidget(
                         icon: Icons.privacy_tip_outlined,
                         title: "Privacy policy",
-                        onTap: () {},
+                        onTap: () {
+                          NavigationService.navigateTo(Routes.PrivacyPolicy);
+                        },
                       ),
                       Divider(color: AppColors.cF0F0F0, thickness: 2),
                       MenuScreenWidget(
                         icon: Icons.description_outlined,
                         title: "Terms & Conditions",
-                        onTap: () {},
+                        onTap: () {
+                          NavigationService.navigateTo(Routes.TermsConditions);
+                        },
                       ),
                       Divider(color: AppColors.cF0F0F0, thickness: 2),
                       MenuScreenWidget(
                         icon: Icons.lock_outline,
                         title: "Change Password",
-                        onTap: () {},
+                        onTap: () {
+                          NavigationService.navigateTo(Routes.ChangePassword);
+                        },
                       ),
                       Divider(color: AppColors.cF0F0F0, thickness: 2),
                       MenuScreenWidget(
                         icon: Icons.logout,
                         title: "Log Out",
-                        onTap: () {},
+                        onTap: () {
+                          NavigationService.navigateAndClearStack(
+                            Routes.logInScreen,
+                          );
+                        },
                       ),
                     ],
                   ),

@@ -26,14 +26,10 @@ class MenuScreenWidget extends StatelessWidget {
         width: 32.w,
         padding: EdgeInsets.all(8.sp),
         decoration: BoxDecoration(
-          color: AppColors.allPrimaryColor, 
+          color: AppColors.allPrimaryColor,
           borderRadius: BorderRadius.circular(8.r),
         ),
-        child: Icon(
-          icon,
-          color: Colors.white,
-          size: 18.sp,
-        ),
+        child: Icon(icon, color: Colors.white, size: 18.sp),
       ),
       title: Text(
         title,
@@ -44,7 +40,8 @@ class MenuScreenWidget extends StatelessWidget {
       ),
       trailing: InkWell(
         onTap: onTap,
-        child: Icon(Icons.chevron_right,size: 18.sp,color: AppColors.c3D3C36,))
+        child: Icon(Icons.chevron_right, size: 18.sp, color: AppColors.c3D3C36),
+      ),
     );
   }
 }
