@@ -1,22 +1,234 @@
+// Missing widget classes
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:syncfusion_flutter_gauges/gauges.dart';
-import 'package:yanivash/features/teacher_ongoing_lesson_part/presentation/noise_gauge_Painter.dart';
-import 'package:yanivash/features/teacher_ongoing_lesson_part/widgets/custom_button.dart';
-import 'package:yanivash/features/teacher_ongoing_lesson_part/widgets/width_value_card.dart';
-import 'package:yanivash/helpers/all_routes.dart';
+import 'package:yanivash/common/common_text_container.dart';
+import 'package:yanivash/constants/text_font_style.dart';
+import 'package:yanivash/features/teacher_ongoing_lesson_part/widgets/deduct_button.dart';
+import 'package:yanivash/gen/assets.gen.dart';
+import 'package:yanivash/gen/colors.gen.dart';
 import 'package:yanivash/helpers/navigation_service.dart';
 import 'package:yanivash/helpers/ui_helpers.dart';
 import 'package:yanivash/wheels/wheel.dart';
-import '../../../common/common_text_container.dart';
-import '../../../constants/text_font_style.dart';
-import '../../../gen/assets.gen.dart';
-import '../../../gen/colors.gen.dart';
-import '../widgets/action_button.dart';
-import '../widgets/bonus_point_card.dart';
-import '../../../common/custom_reaction_title.dart';
-import '../widgets/deduct_button.dart';
-import '../widgets/value_card.dart';
+
+class CustomActionButton extends StatelessWidget {
+  final String title;
+  final IconData icon;
+  final VoidCallback onTap;
+  
+  const CustomActionButton({Key? key, required this.title, required this.icon, required this.onTap}) : super(key: key);
+  
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Row(
+        children: [
+          Icon(icon, size: 16.sp, color: AppColors.c595C53),
+          SizedBox(width: 4.w),
+          Text(title, style: TextStyle(fontSize: 12.sp, color: AppColors.c595C53)),
+        ],
+      ),
+    );
+  }
+}
+
+class CommonValueCard extends StatelessWidget {
+  final String title;
+  final Color backgroundColor;
+  final Widget icon;
+  final VoidCallback onTap;
+  
+  const CommonValueCard({Key? key, required this.title, required this.backgroundColor, required this.icon, required this.onTap}) : super(key: key);
+  
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.all(16.w),
+        decoration: BoxDecoration(
+          color: backgroundColor,
+          borderRadius: BorderRadius.circular(12.r),
+        ),
+        child: Column(
+          children: [
+            icon,
+            SizedBox(height: 8.h),
+            Text(title, style: TextStyle(color: Colors.white, fontSize: 12.sp)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class WideValueCard extends StatelessWidget {
+  final String title;
+  final Color color;
+  final VoidCallback onTap;
+  
+  const WideValueCard({Key? key, required this.title, required this.color, required this.onTap}) : super(key: key);
+  
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.all(16.w),
+        margin: EdgeInsets.only(bottom: 8.h),
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(12.r),
+        ),
+        child: Text(title, style: TextStyle(color: Colors.white, fontSize: 14.sp)),
+      ),
+    );
+  }
+}
+
+class BonusPointsCard extends StatelessWidget {
+  final String title;
+  final String subTitle;
+  final String points;
+  final Widget icon;
+  final List<Color> gradientColors;
+  final VoidCallback onTap;
+  
+  const BonusPointsCard({Key? key, required this.title, required this.subTitle, required this.points, required this.icon, required this.gradientColors, required this.onTap}) : super(key: key);
+  
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.all(16.w),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(colors: gradientColors),
+          borderRadius: BorderRadius.circular(12.r),
+        ),
+        child: Row(
+          children: [
+            icon,
+            SizedBox(width: 12.w),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: TextStyle(color: Colors.white, fontSize: 16.sp)),
+                Text(subTitle, style: TextStyle(color: Colors.white, fontSize: 12.sp)),
+              ],
+            ),
+            Spacer(),
+            Text(points, style: TextStyle(color: Colors.white, fontSize: 14.sp)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class ActionHistoryCard extends StatelessWidget {
+  final String title;
+  final String subTitle;
+  final String points;
+  final VoidCallback onTap;
+  
+  const ActionHistoryCard({Key? key, required this.title, required this.subTitle, required this.points, required this.onTap}) : super(key: key);
+  
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.all(12.w),
+        margin: EdgeInsets.only(bottom: 8.h),
+        decoration: BoxDecoration(
+          color: AppColors.cF4F6F8,
+          borderRadius: BorderRadius.circular(8.r),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: TextStyle(fontSize: 14.sp)),
+                  Text(subTitle, style: TextStyle(fontSize: 12.sp, color: AppColors.c595C53)),
+                ],
+              ),
+            ),
+            Text(points, style: TextStyle(fontSize: 12.sp, color: AppColors.c4CAF50)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class GroupToolsWidgets extends StatelessWidget {
+  final List<Color> gradientColors;
+  final Widget icon;
+  final String title;
+  final VoidCallback onTap;
+  final TextStyle? textStyle;
+  final double? border;
+  final Color? borderColor;
+  
+  const GroupToolsWidgets({Key? key, required this.gradientColors, required this.icon, required this.title, required this.onTap, this.textStyle, this.border, this.borderColor}) : super(key: key);
+  
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.all(12.w),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(colors: gradientColors),
+          borderRadius: BorderRadius.circular(8.r),
+          border: border != null ? Border.all(color: borderColor!, width: border!) : null,
+        ),
+        child: Row(
+          children: [
+            icon,
+            SizedBox(width: 8.w),
+            Text(title, style: textStyle ?? TextStyle(color: Colors.white)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class Routes {
+  static const String editEitanValue = '/edit-eitan-value';
+  static const String editAdjustValue = '/edit-adjust-value';
+  static const String editSpicalButtonScreen = '/edit-spical-button';
+  static const String previouslySetupGroups = '/previously-setup-groups';
+  static const String ongoingTimer = '/ongoing-timer';
+}
+
+class CustomButton extends StatelessWidget {
+  final String text;
+  final VoidCallback onPressed;
+  final Color backgroundColor;
+  
+  const CustomButton({Key? key, required this.text, required this.onPressed, required this.backgroundColor}) : super(key: key);
+  
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      onPressed: onPressed,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: backgroundColor,
+        padding: EdgeInsets.symmetric(vertical: 12.h),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
+      ),
+      child: Text(text, style: TextStyle(color: Colors.white)),
+    );
+  }
+}
+
 
 class OngoingLessonScreen extends StatefulWidget {
   const OngoingLessonScreen({super.key});
