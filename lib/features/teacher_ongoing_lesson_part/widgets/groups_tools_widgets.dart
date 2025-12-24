@@ -33,7 +33,7 @@ class GroupToolsWidgets extends StatelessWidget {
         height: 44.h,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16.r),
+          borderRadius: BorderRadius.circular(8.r),
           border: border == null
               ? null
               : Border.all(
