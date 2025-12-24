@@ -755,10 +755,11 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
               Container(
                 width: double.infinity,
                     decoration: BoxDecoration(
-                  color: AppColors.c60AEE1.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(16.r),
+                  color: AppColors.cFFF5F5,
                    border: Border.all(
-                       color: AppColors.cCAEDFF,
-                        width: 0.2,
+                    color: AppColors.cFF949466,
+                    width: 1,
                     ),
                 ),
                 child: Padding(
