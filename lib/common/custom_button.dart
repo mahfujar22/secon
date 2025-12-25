@@ -40,9 +40,9 @@ class CustomButton extends StatelessWidget {
         alignment: Alignment.center,
         padding: EdgeInsets.symmetric(horizontal: 14.w),
         decoration: ShapeDecoration(
-          color: bgColor ?? AppColors.allPrimaryColor,
+          color: bgColor ?? AppColors.cEBEBEB,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(borderRadius ?? 12.r),
+            borderRadius: BorderRadius.circular(borderRadius ?? 16.r),
           ),
         ),
         child: FittedBox(
