@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:yanivash/gen/colors.gen.dart';
 
 import 'navigation_service.dart';
 
@@ -47,11 +48,11 @@ final class UIHelper {
   static double safePadding() =>
       MediaQuery.of(NavigationService.context).padding.top;
 
-  //   static Widget customDivider({required double? width}) => Container(
-  //         height: .6.h,
-  //         color: AppColors.cDFE3E8,
-  //         width: width ?? double.infinity,
-  //       );
+    // static Widget customDivider({required double? width}) => Container(
+    //       height: .6.h,
+    //       color: AppColors.cDFE3E8,
+    //       width: width ?? double.infinity,
+    //     );
 
   static double kDefaulutPadding() => 20.sp;
 }

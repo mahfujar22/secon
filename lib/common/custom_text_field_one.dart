@@ -41,7 +41,7 @@ class _CommonTextFieldState extends State<CommonTextField> {
       width: double.infinity,
       decoration: BoxDecoration(
           color: AppColors.cFFFFFF,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(12.r),
       ),
       child: TextFormField(
         controller: widget.controller,
@@ -71,7 +71,15 @@ class _CommonTextFieldState extends State<CommonTextField> {
           )
               : null,
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(12.r),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderSide: BorderSide(
+              color: AppColors.cEBEBEB,
+              width: 2,
+              
+            ),
+            borderRadius: BorderRadius.circular(12.r), 
           ),
         ),
       ),
