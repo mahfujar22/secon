@@ -1,20 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:syncfusion_flutter_gauges/gauges.dart';
+import 'package:yanivash/common/common_text_container.dart';
+import 'package:yanivash/common/custom_reaction_title.dart';
+import 'package:yanivash/constants/text_font_style.dart';
+import 'package:yanivash/features/teacher_ongoing_lesson_part/widgets/action_button.dart';
+import 'package:yanivash/features/teacher_ongoing_lesson_part/widgets/adjust_value_card.dart';
+import 'package:yanivash/features/teacher_ongoing_lesson_part/widgets/bonus_point_card.dart';
+import 'package:yanivash/features/teacher_ongoing_lesson_part/widgets/deduct_button.dart';
+import 'package:yanivash/features/teacher_ongoing_lesson_part/widgets/groups_tools_widgets.dart';
+import 'package:yanivash/features/teacher_ongoing_lesson_part/widgets/value_card.dart';
 import 'package:yanivash/features/teacher_ongoing_lesson_part/widgets/width_value_card.dart';
+import 'package:yanivash/gen/assets.gen.dart';
+import 'package:yanivash/gen/colors.gen.dart';
 import 'package:yanivash/helpers/all_routes.dart';
 import 'package:yanivash/helpers/navigation_service.dart';
 import 'package:yanivash/helpers/ui_helpers.dart';
 import 'package:yanivash/wheels/wheel.dart';
-import '../../../common/common_text_container.dart';
-import '../../../constants/text_font_style.dart';
-import '../../../gen/assets.gen.dart';
-import '../../../gen/colors.gen.dart';
-import '../widgets/action_button.dart';
-import '../widgets/bonus_point_card.dart';
-import '../../../common/custom_reaction_title.dart';
-import '../widgets/deduct_button.dart';
-import '../widgets/value_card.dart';
 
 class OngoingLessonScreen extends StatefulWidget {
   const OngoingLessonScreen({super.key});
@@ -27,6 +29,7 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
   bool isChecked = false;
   int selectedIndex = 0;
   bool isPanelExpanded = false;
+  bool isStatistic = false;
 
   final List<Map<String, dynamic>> tabs = [
     {"title": "Values", "icon": Icons.workspace_premium},
@@ -45,42 +48,45 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
         backgroundColor: AppColors.cFFFFFF,
         elevation: 0,
         automaticallyImplyLeading: false,
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        centerTitle: false,
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            Text(
+              'History - Grade 5',
+              style: TextFontStyle.textFontStyleFigtreeSamiBold16W600.copyWith(
+                fontSize: 18.sp,
+                color: AppColors.c2E3227,
+              ),
+            ),
+            Row(
               children: [
-                Text(
-                  'History - Grade 5',
-                  style: TextFontStyle.textFontStyleFigtreeSamiBold16W600
-                      .copyWith(fontSize: 18.sp, color: AppColors.c2E3227),
+                Container(
+                  width: 8.w,
+                  height: 8.h,
+                  decoration: const BoxDecoration(
+                    color: AppColors.c0D9488,
+                    shape: BoxShape.circle,
+                  ),
                 ),
-                Row(
-                  children: [
-                    Container(
-                      width: 8.w,
-                      height: 8.h,
-                      decoration: BoxDecoration(
-                        color: AppColors.c0D9488,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    UIHelper.horizontalSpace(6.w),
-                    Text(
-                      'Active Lesson',
-                      style: TextFontStyle.textFontStyleFigtreeRegular16W400
-                          .copyWith(fontSize: 12.sp, color: AppColors.c595C53),
-                    ),
-                  ],
+                UIHelper.horizontalSpace(6.w),
+                Text(
+                  'Active Lesson',
+                  style: TextFontStyle.textFontStyleFigtreeRegular16W400
+                      .copyWith(fontSize: 12.sp, color: AppColors.c595C53),
                 ),
               ],
             ),
-            ElevatedButton(
+          ],
+        ),
+        actions: [
+          Padding(
+            padding: EdgeInsets.only(right: 16.w),
+            child: ElevatedButton(
               onPressed: () {},
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.cD4183D,
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+                padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 8.h),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12.r),
                 ),
@@ -94,76 +100,14 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
                 ),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.all(UIHelper.kDefaulutPadding()),
           child: Column(
             children: [
-              UIHelper.verticalSpaceLarge,
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'History - Grade 5',
-                        style: TextFontStyle.textFontStyleFigtreeSamiBold16W600
-                            .copyWith(
-                              fontSize: 18.sp,
-                              color: AppColors.c2E3227,
-                            ),
-                      ),
-                      Row(
-                        children: [
-                          Container(
-                            width: 8.w,
-                            height: 8.h,
-                            decoration: BoxDecoration(
-                              color: AppColors.c0D9488,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                          UIHelper.horizontalSpace(6.w),
-                          Text(
-                            'Active Lesson',
-                            style: TextFontStyle
-                                .textFontStyleFigtreeRegular16W400
-                                .copyWith(
-                                  fontSize: 12.sp,
-                                  color: AppColors.c595C53,
-                                ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                  ElevatedButton(
-                    onPressed: () {},
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.cD4183D,
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 16.w,
-                        vertical: 10.h,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12.r),
-                      ),
-                      elevation: 0,
-                    ),
-                    child: Text(
-                      'End of Lesson',
-                      style: TextFontStyle.textFontStyleFigtreeMedium14W500
-                          .copyWith(fontSize: 12.sp, color: AppColors.cFFFFFF),
-                    ),
-                  ),
-                ],
-              ),
-
-              UIHelper.verticalSpaceMedium,
               GestureDetector(
                 onTap: () {
                   setState(() {
@@ -388,6 +332,7 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
                     ),
                   ],
                 ),
+
                 UIHelper.verticalSpace(24.h),
 
                 Row(
@@ -451,7 +396,7 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
                   title: 'Bonus Points',
                   subTitle: 'Excellent lesson',
                   points: '20 points',
-                  icon: Image.asset(Assets.images.trophy),
+                  icon: Image.asset(Assets.images.trophy, width: 20),
                   gradientColors: const [AppColors.cEAB800, AppColors.cFF6900],
                   onTap: () {},
                 ),
@@ -521,6 +466,7 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
   // ==================== GROUPS TAB ====================
   Widget _buildGroupsTab() {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
           width: 335.w,
@@ -805,8 +751,9 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
               Container(
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: AppColors.c60AEE1.withOpacity(0.1),
-                  border: Border.all(color: AppColors.cCAEDFF, width: 0.2),
+                  borderRadius: BorderRadius.circular(16.r),
+                  color: AppColors.cFFF5F5,
+                  border: Border.all(color: AppColors.cFF949466, width: 1),
                 ),
                 child: Padding(
                   padding: EdgeInsets.all(16.r),
@@ -1011,98 +958,446 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
                   ),
                 ),
               ),
-            ],
-          ),
-        ),
-        
-        UIHelper.verticalSpaceMedium,
-        Container(
-          width: double.infinity,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12.r),
-            color: AppColors.cFFFFFF,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Group Tools',style: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
-                color: AppColors.c3D3C36,
-                fontSize: 16.sp,
-              ),
-              ),
-              UIHelper.verticalSpace(12.h),
               Container(
                 width: double.infinity,
-                height: 145.h,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16.r),
-                  color: AppColors.cFFFFFF,
-                  border: Border.all(color: AppColors.cFB7422.withOpacity(0.1),width: 2)
-                ),
+                decoration: BoxDecoration(color: AppColors.cFFFFFF),
                 child: Padding(
-                  padding: EdgeInsets.all(16.r),
+                  padding: EdgeInsets.only(left: 8.w, top: 10.w, bottom: 16.w),
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                       GroupToolsWidgets(
-                        gradientColors: [
-                          AppColors.cD8AF0C,
-                          AppColors.cFF6900,
+                      Center(
+                        child: Text(
+                          '45',
+                          style: TextFontStyle.textFontStyleFigtreeMedium14W500
+                              .copyWith(
+                                fontSize: 32.sp,
+                                color: AppColors.c3D3C36,
+                              ),
+                        ),
+                      ),
+
+                      Center(
+                        child: Text(
+                          'Points',
+                          style: TextFontStyle.textFontStyleFigtreeRegular16W400
+                              .copyWith(
+                                fontSize: 14.sp,
+                                color: AppColors.c595C53,
+                              ),
+                        ),
+                      ),
+                      UIHelper.verticalSpaceMedium,
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          CommonTextContainer(
+                            name: '+ 10 points',
+                            bgColor: AppColors.allPrimaryColor,
+                            border: 1,
+                            borderColor: AppColors.allPrimaryColor,
+                            textStyle: TextFontStyle
+                                .textFontStyleFigtreeMedium14W500
+                                .copyWith(color: AppColors.cFFFFFF),
+                            height: 40.h,
+                            width: 145.w,
+                          ),
+                          CommonTextContainer(
+                            name: '+ 10 points',
+                            bgColor: AppColors.cFFFFFF,
+                            border: 1,
+                            borderColor: AppColors.cE83A55,
+                            textStyle: TextFontStyle
+                                .textFontStyleFigtreeMedium14W500
+                                .copyWith(color: AppColors.cE83A55),
+                            height: 40.h,
+                            width: 145.w,
+                          ),
                         ],
-                        icon: Icon(Icons.add,color: AppColors.cFFFFFF,),
-                        title: 'Bonus for veryone! 20+',
-                        onTap: (){},
-                        ),
-                        UIHelper.verticalSpaceMedium,
-                          GroupToolsWidgets(
-                        gradientColors: [
-                          AppColors.cFFFFFF,
-                          AppColors.cFFFFFF,
+                      ),
+                      UIHelper.verticalSpaceMedium,
+                      Text(
+                        'Eitan’s values',
+                        style: TextFontStyle.textFontStyleFigtreeMedium14W500
+                            .copyWith(
+                              fontSize: 18.sp,
+                              color: AppColors.c2E3227,
+                            ),
+                      ),
+                      UIHelper.verticalSpace(8.h),
+                      GridView.count(
+                        padding: EdgeInsets.zero,
+                        crossAxisCount: 2,
+                        crossAxisSpacing: 12,
+                        mainAxisSpacing: 12,
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        children: [
+                          CommonValueCard(
+                            title: 'Derech Erets',
+                            backgroundColor: AppColors.cFF6900,
+                            icon: Icon(
+                              Icons.sentiment_satisfied,
+                              color: AppColors.cFFFFFF,
+                              size: 30.sp,
+                            ),
+                            onTap: () {},
+                          ),
+                          CommonValueCard(
+                            title: 'Responsibility',
+                            backgroundColor: AppColors.c4CAF50,
+                            icon: Icon(
+                              Icons.eco,
+                              color: Colors.white,
+                              size: 30.sp,
+                            ),
+                            onTap: () {},
+                          ),
+                          CommonValueCard(
+                            title: 'Integrity',
+                            backgroundColor: AppColors.c176EC3,
+                            icon: Icon(
+                              Icons.star_border,
+                              color: AppColors.cFFFFFF,
+                              size: 30.sp,
+                            ),
+                            onTap: () {},
+                          ),
+                          CommonValueCard(
+                            title: 'Improvement',
+                            backgroundColor: AppColors.cD8AF0C,
+                            icon: Icon(
+                              Icons.trending_up,
+                              color: AppColors.cFFFFFF,
+                              size: 30.sp,
+                            ),
+                            onTap: () {},
+                          ),
+                          CommonValueCard(
+                            title: 'Kindness',
+                            backgroundColor: AppColors.cF79300,
+                            icon: Icon(
+                              Icons.favorite_border,
+                              color: AppColors.cFFFFFF,
+                              size: 30.sp,
+                            ),
+                            onTap: () {},
+                          ),
+                          CommonValueCard(
+                            title: 'Respact',
+                            backgroundColor: AppColors.cA855F7,
+                            icon: Icon(
+                              Icons.volunteer_activism,
+                              color: AppColors.cFFFFFF,
+                              size: 30.sp,
+                            ),
+                            onTap: () {},
+                          ),
                         ],
-                        icon: Icon(Icons.alarm,color: AppColors.c1988EA,),
-                        title: 'Timer',
-                        textStyle: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
-                          color: AppColors.c000000,
-                        ),
-                        onTap: (){},
-                        border: 1.5,
-                        borderColor: AppColors.cDFE3E8,
-                        ),
+                      ),
+                      UIHelper.verticalSpaceMedium,
+                      Text(
+                        'Adjust Values',
+                        style: TextFontStyle.textFontStyleFigtreeRegular16W400
+                            .copyWith(color: AppColors.c000000),
+                      ),
+                      UIHelper.verticalSpace(8.h),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          AdjustValueCard(
+                            backgroundColor: AppColors.allPrimaryColor,
+                            icon: Text('🤝', textAlign: TextAlign.center),
+                            onTap: () {},
+                          ),
+                          AdjustValueCard(
+                            backgroundColor: AppColors.allPrimaryColor,
+                            icon: Text('🤫', textAlign: TextAlign.center),
+                            onTap: () {},
+                          ),
+                          AdjustValueCard(
+                            backgroundColor: AppColors.allPrimaryColor,
+                            icon: Text('✨', textAlign: TextAlign.center),
+                            onTap: () {},
+                          ),
+                          AdjustValueCard(
+                            backgroundColor: AppColors.allPrimaryColor,
+                            icon: Text('🤝', textAlign: TextAlign.center),
+                            onTap: () {},
+                          ),
+                        ],
+                      ),
                     ],
                   ),
                 ),
               ),
-              UIHelper.verticalSpaceMediumLarge,
+            ],
+          ),
+        ),
+
+        UIHelper.verticalSpaceMedium,
+        Container(
+          width: double.infinity,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16.r),
+            color: AppColors.cFFFFFF,
+            border: Border.all(color: AppColors.cF4F6F8, width: 2),
+          ),
+          child: Column(
+            children: [
+              Container(
+                width: double.infinity,
+                height: 44.h,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(12),
+                    topRight: Radius.circular(12),
+                  ),
+                  color: AppColors.c60AEE1.withOpacity(0.2),
+                  border: Border.all(color: AppColors.cCAEDFF, width: 2),
+                ),
+                child: Row(
+                  children: [
+                    UIHelper.horizontalSpace(6.w),
+                    Container(
+                      width: 16.w,
+                      height: 16.h,
+                      decoration: BoxDecoration(
+                        color: AppColors.c1988EA,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    UIHelper.horizontalSpace(8.w),
+                    Text(
+                      'Group 2',
+                      style: TextFontStyle.textFontStyleFigtreeRegular16W400
+                          .copyWith(color: AppColors.c000000),
+                    ),
+                    UIHelper.horizontalSpace(8.w),
+                    Icon(Icons.edit, size: 18, color: AppColors.c3D3C36),
+                  ],
+                ),
+              ),
+
+              Container(
+                width: double.infinity,
+                height: 54.h,
+                decoration: BoxDecoration(
+                  color: AppColors.cFFFFFF,
+                  border: Border.all(color: AppColors.cF4F6F8, width: 2),
+                ),
+                child: Padding(
+                  padding: EdgeInsets.only(left: 8.r, top: 10.r),
+                  child: Text(
+                    'Gorups Members(4)',
+                    style: TextFontStyle.textFontStyleFigtreeRegular16W400
+                        .copyWith(color: AppColors.c000000),
+                  ),
+                ),
+              ),
+
               Container(
                 width: double.infinity,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16.r),
                   color: AppColors.cFFF5F5,
-                  border: Border.all(
-                    color: AppColors.cFF949466,
-                   width: 1,
-                  ),
+                  border: Border.all(color: AppColors.cFF949466, width: 1),
                 ),
                 child: Padding(
-                  padding:  EdgeInsets.all(16.r),
+                  padding: EdgeInsets.all(16.r),
                   child: Column(
                     children: [
-                      Text('This is your save group setup, you can delete it anytime',
-                      style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
-                        fontSize: 14.sp,
-                        color: AppColors.c3D3C36,
-                      ),
-                      ),
-                      UIHelper.verticalSpace(7.h),
                       Row(
                         children: [
-                          Icon(Icons.delete,color: AppColors.cE83A55,size: 20.sp,),
-                          UIHelper.horizontalSpace(8.w),
-                          Text(
-                            'Delete Everything',
-                            style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
-                              fontSize: 14.sp,
-                              color: AppColors.cE83A55,
-                              decoration: TextDecoration.underline,
+                          Container(
+                            width: 106.w,
+                            height: 36.h,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(16.r),
+                              color: AppColors.cFFFFFF,
+                              border: Border.all(
+                                color: AppColors.cF4F6F8,
+                                width: 2,
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                UIHelper.horizontalSpace(5.w),
+                                Container(
+                                  height: 30,
+                                  width: 30,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.cA0A4B8,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      'S1',
+                                      style: TextFontStyle
+                                          .textFontStyleFigtreeMedium14W500
+                                          .copyWith(
+                                            fontSize: 10.sp,
+                                            color: AppColors.cFFFFFF,
+                                          ),
+                                    ),
+                                  ),
+                                ),
+                                UIHelper.horizontalSpace(5.w),
+                                Text(
+                                  'Student 1',
+                                  style: TextFontStyle
+                                      .textFontStyleFigtreeRegular16W400
+                                      .copyWith(
+                                        fontSize: 14.sp,
+                                        color: AppColors.c3D3C36,
+                                      ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          UIHelper.horizontalSpace(10.w),
+                          Container(
+                            width: 106.w,
+                            height: 36.h,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(16.r),
+                              color: AppColors.cFFFFFF,
+                              border: Border.all(
+                                color: AppColors.cF4F6F8,
+                                width: 2,
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                UIHelper.horizontalSpace(5.w),
+                                Container(
+                                  height: 30,
+                                  width: 30,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.cA0A4B8,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      'S2',
+                                      style: TextFontStyle
+                                          .textFontStyleFigtreeMedium14W500
+                                          .copyWith(
+                                            fontSize: 10.sp,
+                                            color: AppColors.cFFFFFF,
+                                          ),
+                                    ),
+                                  ),
+                                ),
+                                UIHelper.horizontalSpace(5.w),
+                                Text(
+                                  'Student 2',
+                                  style: TextFontStyle
+                                      .textFontStyleFigtreeRegular16W400
+                                      .copyWith(
+                                        fontSize: 14.sp,
+                                        color: AppColors.c3D3C36,
+                                      ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      UIHelper.verticalSpaceSmall,
+                      Row(
+                        children: [
+                          Container(
+                            width: 106.w,
+                            height: 36.h,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(16.r),
+                              color: AppColors.cFFFFFF,
+                              border: Border.all(
+                                color: AppColors.cF4F6F8,
+                                width: 2,
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                UIHelper.horizontalSpace(5.w),
+                                Container(
+                                  height: 30,
+                                  width: 30,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.cA0A4B8,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      'S3',
+                                      style: TextFontStyle
+                                          .textFontStyleFigtreeMedium14W500
+                                          .copyWith(
+                                            fontSize: 10.sp,
+                                            color: AppColors.cFFFFFF,
+                                          ),
+                                    ),
+                                  ),
+                                ),
+                                UIHelper.horizontalSpace(5.w),
+                                Text(
+                                  'Student 3',
+                                  style: TextFontStyle
+                                      .textFontStyleFigtreeRegular16W400
+                                      .copyWith(
+                                        fontSize: 14.sp,
+                                        color: AppColors.c3D3C36,
+                                      ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          UIHelper.horizontalSpace(10.w),
+                          Container(
+                            width: 106.w,
+                            height: 36.h,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(16.r),
+                              color: AppColors.cFFFFFF,
+                              border: Border.all(
+                                color: AppColors.cF4F6F8,
+                                width: 2,
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                UIHelper.horizontalSpace(5.w),
+                                Container(
+                                  height: 30,
+                                  width: 30,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.cA0A4B8,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      'S4',
+                                      style: TextFontStyle
+                                          .textFontStyleFigtreeMedium14W500
+                                          .copyWith(
+                                            fontSize: 10.sp,
+                                            color: AppColors.cFFFFFF,
+                                          ),
+                                    ),
+                                  ),
+                                ),
+                                UIHelper.horizontalSpace(5.w),
+                                Text(
+                                  'Student 4',
+                                  style: TextFontStyle
+                                      .textFontStyleFigtreeRegular16W400
+                                      .copyWith(
+                                        fontSize: 14.sp,
+                                        color: AppColors.c3D3C36,
+                                      ),
+                                ),
+                              ],
                             ),
                           ),
                         ],
@@ -1111,11 +1406,785 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
                   ),
                 ),
               ),
-            
+              Container(
+                width: double.infinity,
+                decoration: BoxDecoration(color: AppColors.cFFFFFF),
+                child: Padding(
+                  padding: EdgeInsets.only(left: 8.w, top: 10.w, bottom: 16.w),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Center(
+                        child: Text(
+                          '45',
+                          style: TextFontStyle.textFontStyleFigtreeMedium14W500
+                              .copyWith(
+                                fontSize: 32.sp,
+                                color: AppColors.c3D3C36,
+                              ),
+                        ),
+                      ),
 
+                      Center(
+                        child: Text(
+                          'Points',
+                          style: TextFontStyle.textFontStyleFigtreeRegular16W400
+                              .copyWith(
+                                fontSize: 14.sp,
+                                color: AppColors.c595C53,
+                              ),
+                        ),
+                      ),
+                      UIHelper.verticalSpaceMedium,
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          CommonTextContainer(
+                            name: '+ 10 points',
+                            bgColor: AppColors.allPrimaryColor,
+                            border: 1,
+                            borderColor: AppColors.allPrimaryColor,
+                            textStyle: TextFontStyle
+                                .textFontStyleFigtreeMedium14W500
+                                .copyWith(color: AppColors.cFFFFFF),
+                            height: 40.h,
+                            width: 145.w,
+                          ),
+                          CommonTextContainer(
+                            name: '+ 10 points',
+                            bgColor: AppColors.cFFFFFF,
+                            border: 1,
+                            borderColor: AppColors.cE83A55,
+                            textStyle: TextFontStyle
+                                .textFontStyleFigtreeMedium14W500
+                                .copyWith(color: AppColors.cE83A55),
+                            height: 40.h,
+                            width: 145.w,
+                          ),
+                        ],
+                      ),
+                      UIHelper.verticalSpaceMedium,
+                      Text(
+                        'Eitan’s values',
+                        style: TextFontStyle.textFontStyleFigtreeMedium14W500
+                            .copyWith(
+                              fontSize: 18.sp,
+                              color: AppColors.c2E3227,
+                            ),
+                      ),
+                      UIHelper.verticalSpace(8.h),
+                      GridView.count(
+                        padding: EdgeInsets.zero,
+                        crossAxisCount: 2,
+                        crossAxisSpacing: 12,
+                        mainAxisSpacing: 12,
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        children: [
+                          CommonValueCard(
+                            title: 'Derech Erets',
+                            backgroundColor: AppColors.cFF6900,
+                            icon: Icon(
+                              Icons.sentiment_satisfied,
+                              color: AppColors.cFFFFFF,
+                              size: 30.sp,
+                            ),
+                            onTap: () {},
+                          ),
+                          CommonValueCard(
+                            title: 'Responsibility',
+                            backgroundColor: AppColors.c4CAF50,
+                            icon: Icon(
+                              Icons.eco,
+                              color: Colors.white,
+                              size: 30.sp,
+                            ),
+                            onTap: () {},
+                          ),
+                          CommonValueCard(
+                            title: 'Integrity',
+                            backgroundColor: AppColors.c176EC3,
+                            icon: Icon(
+                              Icons.star_border,
+                              color: AppColors.cFFFFFF,
+                              size: 30.sp,
+                            ),
+                            onTap: () {},
+                          ),
+                          CommonValueCard(
+                            title: 'Improvement',
+                            backgroundColor: AppColors.cD8AF0C,
+                            icon: Icon(
+                              Icons.trending_up,
+                              color: AppColors.cFFFFFF,
+                              size: 30.sp,
+                            ),
+                            onTap: () {},
+                          ),
+                          CommonValueCard(
+                            title: 'Kindness',
+                            backgroundColor: AppColors.cF79300,
+                            icon: Icon(
+                              Icons.favorite_border,
+                              color: AppColors.cFFFFFF,
+                              size: 30.sp,
+                            ),
+                            onTap: () {},
+                          ),
+                          CommonValueCard(
+                            title: 'Respact',
+                            backgroundColor: AppColors.cA855F7,
+                            icon: Icon(
+                              Icons.volunteer_activism,
+                              color: AppColors.cFFFFFF,
+                              size: 30.sp,
+                            ),
+                            onTap: () {},
+                          ),
+                        ],
+                      ),
+                      UIHelper.verticalSpaceMedium,
+                      Text(
+                        'Adjust Values',
+                        style: TextFontStyle.textFontStyleFigtreeRegular16W400
+                            .copyWith(color: AppColors.c000000),
+                      ),
+                      UIHelper.verticalSpace(8.h),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          AdjustValueCard(
+                            backgroundColor: AppColors.allPrimaryColor,
+                            icon: Text('🤝', textAlign: TextAlign.center),
+                            onTap: () {},
+                          ),
+                          AdjustValueCard(
+                            backgroundColor: AppColors.allPrimaryColor,
+                            icon: Text('🤫', textAlign: TextAlign.center),
+                            onTap: () {},
+                          ),
+                          AdjustValueCard(
+                            backgroundColor: AppColors.allPrimaryColor,
+                            icon: Text('✨', textAlign: TextAlign.center),
+                            onTap: () {},
+                          ),
+                          AdjustValueCard(
+                            backgroundColor: AppColors.allPrimaryColor,
+                            icon: Text('🤝', textAlign: TextAlign.center),
+                            onTap: () {},
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ],
           ),
+        ),
+
+        UIHelper.verticalSpaceMedium,
+        Container(
+          width: double.infinity,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16.r),
+            color: AppColors.cFFFFFF,
+            border: Border.all(color: AppColors.cF4F6F8, width: 2),
           ),
+          child: Column(
+            children: [
+              Container(
+                width: double.infinity,
+                height: 44.h,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(12),
+                    topRight: Radius.circular(12),
+                  ),
+                  color: AppColors.c60AEE1.withOpacity(0.2),
+                  border: Border.all(color: AppColors.cCAEDFF, width: 2),
+                ),
+                child: Row(
+                  children: [
+                    UIHelper.horizontalSpace(6.w),
+                    Container(
+                      width: 16.w,
+                      height: 16.h,
+                      decoration: BoxDecoration(
+                        color: AppColors.c1988EA,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    UIHelper.horizontalSpace(8.w),
+                    Text(
+                      'Group 3',
+                      style: TextFontStyle.textFontStyleFigtreeRegular16W400
+                          .copyWith(color: AppColors.c000000),
+                    ),
+                    UIHelper.horizontalSpace(8.w),
+                    Icon(Icons.edit, size: 18, color: AppColors.c3D3C36),
+                  ],
+                ),
+              ),
+
+              Container(
+                width: double.infinity,
+                height: 54.h,
+                decoration: BoxDecoration(
+                  color: AppColors.cFFFFFF,
+                  border: Border.all(color: AppColors.cF4F6F8, width: 2),
+                ),
+                child: Padding(
+                  padding: EdgeInsets.only(left: 8.r, top: 10.r),
+                  child: Text(
+                    'Gorups Members(4)',
+                    style: TextFontStyle.textFontStyleFigtreeRegular16W400
+                        .copyWith(color: AppColors.c000000),
+                  ),
+                ),
+              ),
+
+              Container(
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16.r),
+                  color: AppColors.cFFF5F5,
+                  border: Border.all(color: AppColors.cFF949466, width: 1),
+                ),
+                child: Padding(
+                  padding: EdgeInsets.all(16.r),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          Container(
+                            width: 106.w,
+                            height: 36.h,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(16.r),
+                              color: AppColors.cFFFFFF,
+                              border: Border.all(
+                                color: AppColors.cF4F6F8,
+                                width: 2,
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                UIHelper.horizontalSpace(5.w),
+                                Container(
+                                  height: 30,
+                                  width: 30,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.cA0A4B8,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      'S1',
+                                      style: TextFontStyle
+                                          .textFontStyleFigtreeMedium14W500
+                                          .copyWith(
+                                            fontSize: 10.sp,
+                                            color: AppColors.cFFFFFF,
+                                          ),
+                                    ),
+                                  ),
+                                ),
+                                UIHelper.horizontalSpace(5.w),
+                                Text(
+                                  'Student 1',
+                                  style: TextFontStyle
+                                      .textFontStyleFigtreeRegular16W400
+                                      .copyWith(
+                                        fontSize: 14.sp,
+                                        color: AppColors.c3D3C36,
+                                      ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          UIHelper.horizontalSpace(10.w),
+                          Container(
+                            width: 106.w,
+                            height: 36.h,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(16.r),
+                              color: AppColors.cFFFFFF,
+                              border: Border.all(
+                                color: AppColors.cF4F6F8,
+                                width: 2,
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                UIHelper.horizontalSpace(5.w),
+                                Container(
+                                  height: 30,
+                                  width: 30,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.cA0A4B8,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      'S2',
+                                      style: TextFontStyle
+                                          .textFontStyleFigtreeMedium14W500
+                                          .copyWith(
+                                            fontSize: 10.sp,
+                                            color: AppColors.cFFFFFF,
+                                          ),
+                                    ),
+                                  ),
+                                ),
+                                UIHelper.horizontalSpace(5.w),
+                                Text(
+                                  'Student 2',
+                                  style: TextFontStyle
+                                      .textFontStyleFigtreeRegular16W400
+                                      .copyWith(
+                                        fontSize: 14.sp,
+                                        color: AppColors.c3D3C36,
+                                      ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      UIHelper.verticalSpaceSmall,
+                      Row(
+                        children: [
+                          Container(
+                            width: 106.w,
+                            height: 36.h,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(16.r),
+                              color: AppColors.cFFFFFF,
+                              border: Border.all(
+                                color: AppColors.cF4F6F8,
+                                width: 2,
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                UIHelper.horizontalSpace(5.w),
+                                Container(
+                                  height: 30,
+                                  width: 30,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.cA0A4B8,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      'S3',
+                                      style: TextFontStyle
+                                          .textFontStyleFigtreeMedium14W500
+                                          .copyWith(
+                                            fontSize: 10.sp,
+                                            color: AppColors.cFFFFFF,
+                                          ),
+                                    ),
+                                  ),
+                                ),
+                                UIHelper.horizontalSpace(5.w),
+                                Text(
+                                  'Student 3',
+                                  style: TextFontStyle
+                                      .textFontStyleFigtreeRegular16W400
+                                      .copyWith(
+                                        fontSize: 14.sp,
+                                        color: AppColors.c3D3C36,
+                                      ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          UIHelper.horizontalSpace(10.w),
+                          Container(
+                            width: 106.w,
+                            height: 36.h,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(16.r),
+                              color: AppColors.cFFFFFF,
+                              border: Border.all(
+                                color: AppColors.cF4F6F8,
+                                width: 2,
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                UIHelper.horizontalSpace(5.w),
+                                Container(
+                                  height: 30,
+                                  width: 30,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.cA0A4B8,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      'S4',
+                                      style: TextFontStyle
+                                          .textFontStyleFigtreeMedium14W500
+                                          .copyWith(
+                                            fontSize: 10.sp,
+                                            color: AppColors.cFFFFFF,
+                                          ),
+                                    ),
+                                  ),
+                                ),
+                                UIHelper.horizontalSpace(5.w),
+                                Text(
+                                  'Student 4',
+                                  style: TextFontStyle
+                                      .textFontStyleFigtreeRegular16W400
+                                      .copyWith(
+                                        fontSize: 14.sp,
+                                        color: AppColors.c3D3C36,
+                                      ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Container(
+                width: double.infinity,
+                decoration: BoxDecoration(color: AppColors.cFFFFFF),
+                child: Padding(
+                  padding: EdgeInsets.only(left: 8.w, top: 10.w, bottom: 16.w),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Center(
+                        child: Text(
+                          '45',
+                          style: TextFontStyle.textFontStyleFigtreeMedium14W500
+                              .copyWith(
+                                fontSize: 32.sp,
+                                color: AppColors.c3D3C36,
+                              ),
+                        ),
+                      ),
+
+                      Center(
+                        child: Text(
+                          'Points',
+                          style: TextFontStyle.textFontStyleFigtreeRegular16W400
+                              .copyWith(
+                                fontSize: 14.sp,
+                                color: AppColors.c595C53,
+                              ),
+                        ),
+                      ),
+                      UIHelper.verticalSpaceMedium,
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          CommonTextContainer(
+                            name: '+ 10 points',
+                            bgColor: AppColors.allPrimaryColor,
+                            border: 1,
+                            borderColor: AppColors.allPrimaryColor,
+                            textStyle: TextFontStyle
+                                .textFontStyleFigtreeMedium14W500
+                                .copyWith(color: AppColors.cFFFFFF),
+                            height: 40.h,
+                            width: 145.w,
+                          ),
+                          CommonTextContainer(
+                            name: '+ 10 points',
+                            bgColor: AppColors.cFFFFFF,
+                            border: 1,
+                            borderColor: AppColors.cE83A55,
+                            textStyle: TextFontStyle
+                                .textFontStyleFigtreeMedium14W500
+                                .copyWith(color: AppColors.cE83A55),
+                            height: 40.h,
+                            width: 145.w,
+                          ),
+                        ],
+                      ),
+                      UIHelper.verticalSpaceMedium,
+                      Text(
+                        'Eitan’s values',
+                        style: TextFontStyle.textFontStyleFigtreeMedium14W500
+                            .copyWith(
+                              fontSize: 18.sp,
+                              color: AppColors.c2E3227,
+                            ),
+                      ),
+                      UIHelper.verticalSpace(8.h),
+                      GridView.count(
+                        padding: EdgeInsets.zero,
+                        crossAxisCount: 2,
+                        crossAxisSpacing: 12,
+                        mainAxisSpacing: 12,
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        children: [
+                          CommonValueCard(
+                            title: 'Derech Erets',
+                            backgroundColor: AppColors.cFF6900,
+                            icon: Icon(
+                              Icons.sentiment_satisfied,
+                              color: AppColors.cFFFFFF,
+                              size: 30.sp,
+                            ),
+                            onTap: () {},
+                          ),
+                          CommonValueCard(
+                            title: 'Responsibility',
+                            backgroundColor: AppColors.c4CAF50,
+                            icon: Icon(
+                              Icons.eco,
+                              color: Colors.white,
+                              size: 30.sp,
+                            ),
+                            onTap: () {},
+                          ),
+                          CommonValueCard(
+                            title: 'Integrity',
+                            backgroundColor: AppColors.c176EC3,
+                            icon: Icon(
+                              Icons.star_border,
+                              color: AppColors.cFFFFFF,
+                              size: 30.sp,
+                            ),
+                            onTap: () {},
+                          ),
+                          CommonValueCard(
+                            title: 'Improvement',
+                            backgroundColor: AppColors.cD8AF0C,
+                            icon: Icon(
+                              Icons.trending_up,
+                              color: AppColors.cFFFFFF,
+                              size: 30.sp,
+                            ),
+                            onTap: () {},
+                          ),
+                          CommonValueCard(
+                            title: 'Kindness',
+                            backgroundColor: AppColors.cF79300,
+                            icon: Icon(
+                              Icons.favorite_border,
+                              color: AppColors.cFFFFFF,
+                              size: 30.sp,
+                            ),
+                            onTap: () {},
+                          ),
+                          CommonValueCard(
+                            title: 'Respact',
+                            backgroundColor: AppColors.cA855F7,
+                            icon: Icon(
+                              Icons.volunteer_activism,
+                              color: AppColors.cFFFFFF,
+                              size: 30.sp,
+                            ),
+                            onTap: () {},
+                          ),
+                        ],
+                      ),
+                      UIHelper.verticalSpaceMedium,
+                      Text(
+                        'Adjust Values',
+                        style: TextFontStyle.textFontStyleFigtreeRegular16W400
+                            .copyWith(color: AppColors.c000000),
+                      ),
+                      UIHelper.verticalSpace(8.h),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          AdjustValueCard(
+                            backgroundColor: AppColors.allPrimaryColor,
+                            icon: Text('🤝', textAlign: TextAlign.center),
+                            onTap: () {},
+                          ),
+                          AdjustValueCard(
+                            backgroundColor: AppColors.allPrimaryColor,
+                            icon: Text('🤫', textAlign: TextAlign.center),
+                            onTap: () {},
+                          ),
+                          AdjustValueCard(
+                            backgroundColor: AppColors.allPrimaryColor,
+                            icon: Text('✨', textAlign: TextAlign.center),
+                            onTap: () {},
+                          ),
+                          AdjustValueCard(
+                            backgroundColor: AppColors.allPrimaryColor,
+                            icon: Text('🤝', textAlign: TextAlign.center),
+                            onTap: () {},
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        UIHelper.verticalSpaceMedium,
+        Text(
+          'Groups Tools',
+          style: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
+            fontSize: 16.sp,
+            color: AppColors.c3D3C36,
+          ),
+        ),
+        UIHelper.verticalSpace(12.h),
+        Container(
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: AppColors.cFFF5F5.withOpacity(0.1),
+            borderRadius: BorderRadius.circular(12.r),
+            border: Border.all(width: 1, color: AppColors.cFF949466),
+          ),
+          child: Padding(
+            padding: EdgeInsets.all(16.w),
+            child: Column(
+              children: [
+                GroupToolsWidgets(
+                  gradientColors: [AppColors.cFDC700, AppColors.cFF6900],
+                  icon: Icon(Icons.add, size: 25, color: AppColors.cFFFFFF),
+                  title: 'Bonous for everyone! 20+',
+                  border: 1,
+                  textStyle: TextFontStyle.textFontStyleFigtreeBold24W600
+                      .copyWith(fontSize: 14.sp, color: AppColors.cFFFFFF),
+                  onTap: () {},
+                ),
+                UIHelper.verticalSpaceMediumLarge,
+                GroupToolsWidgets(
+                  gradientColors: [AppColors.cFFFFFF, AppColors.cFFFFFF],
+                  icon: Icon(Icons.alarm, size: 25, color: AppColors.c1988EA),
+                  title: 'Timer',
+                  border: 1,
+                  borderColor: AppColors.cDFE3E8,
+                  textStyle: TextFontStyle.textFontStyleFigtreeMedium14W500
+                      .copyWith(color: AppColors.c000000),
+                  onTap: () {
+                    NavigationService.navigateTo(Routes.timerSetUpDialog);
+                  },
+                ),
+              ],
+            ),
+          ),
+        ),
+
+        UIHelper.verticalSpaceMediumLarge,
+        Container(
+          width: double.infinity,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16.r),
+            color: AppColors.cFFF5F5,
+            border: Border.all(width: 1),
+          ),
+          child: Padding(
+            padding: EdgeInsets.all(16.w),
+            child: Column(
+              children: [
+                Text(
+                  'This is your save group setup, you can delete it anytime',
+                  style: TextFontStyle.textFontStyleFigtreeRegular16W400
+                      .copyWith(fontSize: 14.sp, color: AppColors.c3D3C36),
+                ),
+                UIHelper.verticalSpace(6.h),
+                Row(
+                  children: [
+                    Icon(Icons.delete, size: 20, color: AppColors.cD4183D),
+                    UIHelper.horizontalSpace(8.w),
+                    Text(
+                      'Delete Everyting',
+                      style: TextFontStyle.textFontStyleFigtreeRegular16W400
+                          .copyWith(
+                            fontSize: 14.sp,
+                            color: AppColors.cD4183D,
+                            decoration: TextDecoration.underline,
+                          ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+
+        UIHelper.verticalSpaceMediumLarge,
+
+        Column(
+          children: [
+            GestureDetector(
+              onTap: () {
+                setState(() {
+                  isStatistic = !isStatistic;
+                });
+              },
+              child: Container(
+                height: 46.h,
+                width: double.infinity,
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12.r),
+                  color: AppColors.cFFFFFF,
+                  border: Border.all(color: AppColors.cEBEBEB, width: 1),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.emoji_events_outlined,
+                      size: 24.sp,
+                      color: AppColors.cE73186,
+                    ),
+                    SizedBox(width: 12.w),
+                    Text(
+                      'Group Statistics',
+                      style: TextFontStyle.textFontStyleFigtreeMedium14W500
+                          .copyWith(fontSize: 16.sp, color: AppColors.c000000),
+                    ),
+                    const Spacer(),
+                    Icon(
+                      isStatistic
+                          ? Icons.keyboard_arrow_up
+                          : Icons.keyboard_arrow_down,
+                      size: 28.sp,
+                      color: AppColors.c595C53,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            if (isStatistic)
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                decoration: BoxDecoration(
+                  color: AppColors.cFFFFFF,
+                  borderRadius: BorderRadius.circular(10.r),
+                ),
+                child: Column(
+                  children: [
+                    _buildStatRow('Group', '4', AppColors.c3D7FD8),
+                    _buildStatRow('Students', '4', AppColors.c0D9488),
+                    _buildStatRow(
+                      'Average score',
+                      '45 point',
+                      AppColors.allPrimaryColor,
+                    ),
+                    _buildStatRow(
+                      'Leading group',
+                      '4 Group',
+                      AppColors.c9333EA,
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
         UIHelper.verticalSpaceMedium,
         Container(
           width: 335.w,
@@ -1462,11 +2531,11 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
                           ),
                           UIHelper.horizontalSpace(8.w),
                           Padding(
-                            padding:  EdgeInsets.only(top: 6.0),
+                            padding: const EdgeInsets.only(top: 6.0),
                             child: Container(
                               width: 4.w,
                               height: 4.h,
-                              decoration:  BoxDecoration(
+                              decoration: const BoxDecoration(
                                 color: AppColors.c3D7FD8,
                                 shape: BoxShape.circle,
                               ),
@@ -1513,6 +2582,7 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
                           ),
                         ],
                       ),
+
                       UIHelper.verticalSpaceMedium,
                       Row(
                         children: [
@@ -1583,6 +2653,7 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
                   ),
                 ),
               ),
+
               UIHelper.verticalSpace(16.h),
               Container(
                 width: double.infinity,
@@ -2133,6 +3204,38 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
             style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
               fontSize: 12.sp,
               color: AppColors.c1A1A1A,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStatRow(String title, String value, Color dotColor) {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 8.h),
+      child: Row(
+        children: [
+          Container(
+            width: 12.w,
+            height: 12.h,
+            decoration: BoxDecoration(color: dotColor, shape: BoxShape.circle),
+          ),
+          SizedBox(width: 12.w),
+          Expanded(
+            child: Text(
+              title,
+              style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
+                fontSize: 14.sp,
+                color: AppColors.c3D3C36,
+              ),
+            ),
+          ),
+          Text(
+            value,
+            style: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
+              fontSize: 14.sp,
+              color: AppColors.c3D3C36,
             ),
           ),
         ],

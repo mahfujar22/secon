@@ -30,12 +30,15 @@ class AdjustValueCard extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          SizedBox(
-            height: 28.h,
-            width: 28.w,
-            child: icon,
+          Padding(
+            padding:  EdgeInsets.only(top: 10.w),
+            child: SizedBox(
+              height: 40.h,
+              width: 70.w,
+              child: icon,
+            ),
           ),
-          UIHelper.verticalSpace(8.h),
+          UIHelper.verticalSpace(3.h),
           Container(
             width: 33.w,
             height: 21.h,
@@ -43,8 +46,8 @@ class AdjustValueCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8.r),
                 color: Colors.transparent,
                 border: Border.all(
-                  color: AppColors.cF4F6F8,
-                  width: 0.2,
+                  color: Colors.transparent,
+                  width: 0.5,
                 ),
               ),
                child: Text(
