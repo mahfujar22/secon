@@ -18,6 +18,7 @@ import 'package:yanivash/features/teacher_ongoing_lesson_part/presentation/creat
 import 'package:yanivash/features/teacher_ongoing_lesson_part/presentation/edit_spical_button_screen.dart';
 import 'package:yanivash/features/teacher_ongoing_lesson_part/presentation/ongoing_timer.dart';
 import 'package:yanivash/features/teacher_ongoing_lesson_part/presentation/previously_setup_groups.dart';
+import 'package:yanivash/features/teacher_ongoing_lesson_part/presentation/settings_screen.dart';
 import 'package:yanivash/features/teacher_ongoing_lesson_part/presentation/timer_setup_dialog_screen.dart';
 
 import '../features/auth/presentation/forgot_password_screen.dart';
@@ -63,6 +64,7 @@ final class Routes {
   static const String previouslySetupGroups = '/previouslySetupGroups';
   static const String timerSetUpDialog = '/timerSetUpDialog';
   static const String createNewGroupScreen = '/createNewGroupScreen';
+  static const String settingScreen = '/settingScreen';
 
 
  // ################## HomeScreen Setting Menue ##################
@@ -253,6 +255,11 @@ case Routes.createNewGroupScreen:
   return Platform.isAndroid
       ? _FadedTransitionRoute(widget:  CreateNewGroupScreen(), settings: settings)
       : CupertinoPageRoute(builder: (context) =>  CreateNewGroupScreen());
+
+case Routes.settingScreen :
+  return Platform.isAndroid
+      ? _FadedTransitionRoute(widget: SettingsScreen(), settings: settings)
+      : CupertinoPageRoute(builder: (context) => SettingsScreen());
 
 
 

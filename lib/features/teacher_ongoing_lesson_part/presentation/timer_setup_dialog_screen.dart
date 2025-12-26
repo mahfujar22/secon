@@ -122,7 +122,10 @@ class TimerSetupDialog extends StatelessWidget {
                 ),
               ],
             ),
+           
+           
             UIHelper.verticalSpaceMedium,
+          
             Row(
               children: [
                 UIHelper.horizontalSpace(15.w),
@@ -192,6 +195,8 @@ class TimerSetupDialog extends StatelessWidget {
                 ),
               ],
             ),
+        
+        
           ],
         ),
       ),

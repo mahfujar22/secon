@@ -467,7 +467,6 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
 
   // ==================== GROUPS TAB ====================
   Widget _buildGroupsTab() {
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -655,26 +654,31 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
               ),
             ),
             Spacer(),
-            Container(
-              alignment: Alignment.center,
-              width: 90.w,
-              height: 31.h,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8.r),
-                color: AppColors.cFFFFFF,
-                border: Border.all(color: AppColors.cF4F6F8, width: 2),
-              ),
-              child: Row(
-                children: [
-                  UIHelper.horizontalSpace(5.w),
-                  Icon(Icons.settings, size: 20, color: AppColors.c595C53),
-                  UIHelper.horizontalSpace(5.w),
-                  Text(
-                    'Settings',
-                    style: TextFontStyle.textFontStyleFigtreeRegular16W400
-                        .copyWith(fontSize: 14.sp, color: AppColors.c595C53),
-                  ),
-                ],
+            GestureDetector(
+              onTap: () {
+                NavigationService.navigateTo(Routes.settingScreen);
+              },
+              child: Container(
+                alignment: Alignment.center,
+                width: 90.w,
+                height: 31.h,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8.r),
+                  color: AppColors.cFFFFFF,
+                  border: Border.all(color: AppColors.cF4F6F8, width: 2),
+                ),
+                child: Row(
+                  children: [
+                    UIHelper.horizontalSpace(5.w),
+                    Icon(Icons.settings, size: 20, color: AppColors.c595C53),
+                    UIHelper.horizontalSpace(5.w),
+                    Text(
+                      'Settings',
+                      style: TextFontStyle.textFontStyleFigtreeRegular16W400
+                          .copyWith(fontSize: 14.sp, color: AppColors.c595C53),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
@@ -1548,8 +1552,7 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
                           ),
                         ],
                       ),
-                     
-                     
+
                       UIHelper.verticalSpaceMedium,
                       Text(
                         'Adjust Values',
@@ -2152,7 +2155,7 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
                       style: TextFontStyle.textFontStyleFigtreeMedium14W500
                           .copyWith(fontSize: 16.sp, color: AppColors.c000000),
                     ),
-                    const Spacer(),
+                    Spacer(),
                     Icon(
                       isStatistic
                           ? Icons.keyboard_arrow_up
@@ -2166,7 +2169,7 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
             ),
             if (isStatistic)
               Container(
-                padding: EdgeInsets.symmetric( vertical: 16.h),
+                padding: EdgeInsets.symmetric(vertical: 16.h),
                 decoration: BoxDecoration(
                   color: AppColors.cFFFFFF,
                   borderRadius: BorderRadius.circular(10.r),
@@ -2193,120 +2196,111 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
               ),
           ],
         ),
-     
-     
-       UIHelper.verticalSpaceMediumLarge,
-       
-    Column(
-  children: [
-    GestureDetector(
-      onTap: () {
-        setState(() {
-          isCustomizedButton = !isCustomizedButton;
-        });
-      },
-      child: Container(
-        height: 46.h,
-        width: double.infinity,
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12.r),
-          color: AppColors.cFFFFFF,
-          border: Border.all(color: AppColors.cEBEBEB, width: 1),
-        ),
-        child: Row(
+
+        UIHelper.verticalSpaceMediumLarge,
+
+        Column(
           children: [
-            Icon(
-              Icons.emoji_events_outlined,
-              size: 24.sp,
-              color: AppColors.cE73186,
-            ),
-            SizedBox(width: 12.w),
-            Text(
-              'Customized Button',
-              style: TextFontStyle.textFontStyleFigtreeMedium14W500.copyWith(
-                fontSize: 16.sp,
-                color: AppColors.c000000,
+            GestureDetector(
+              onTap: () {
+                setState(() {
+                  isCustomizedButton = !isCustomizedButton;
+                });
+              },
+              child: Container(
+                height: 46.h,
+                width: double.infinity,
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12.r),
+                  color: AppColors.cFFFFFF,
+                  border: Border.all(color: AppColors.cEBEBEB, width: 1),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.emoji_events_outlined,
+                      size: 24.sp,
+                      color: AppColors.cE73186,
+                    ),
+                    SizedBox(width: 12.w),
+                    Text(
+                      'Customized Button',
+                      style: TextFontStyle.textFontStyleFigtreeMedium14W500
+                          .copyWith(fontSize: 16.sp, color: AppColors.c000000),
+                    ),
+                    const Spacer(),
+                    Icon(
+                      isCustomizedButton
+                          ? Icons.keyboard_arrow_up
+                          : Icons.keyboard_arrow_down,
+                      size: 28.sp,
+                      color: AppColors.c595C53,
+                    ),
+                  ],
+                ),
               ),
             ),
-            const Spacer(),
-            Icon(
-              isCustomizedButton
-                  ? Icons.keyboard_arrow_up
-                  : Icons.keyboard_arrow_down,
-              size: 28.sp,
-              color: AppColors.c595C53,
-            ),
+
+            if (isCustomizedButton)
+              Container(
+                padding: EdgeInsets.symmetric(vertical: 16.h),
+                decoration: BoxDecoration(
+                  color: AppColors.cFFFFFF,
+                  borderRadius: BorderRadius.circular(10.r),
+                ),
+                child: Column(
+                  children: [
+                    _customizedButton(
+                      title: 'Collaboration',
+                      value: '10',
+                      icon: Icons.delete,
+                      iconColor: AppColors.cE83A55,
+                    ),
+                    UIHelper.verticalSpaceSmall,
+                    _customizedButton(
+                      title: 'Queit Work',
+                      value: '10',
+                      icon: Icons.delete,
+                      iconColor: AppColors.cE83A55,
+                    ),
+                    UIHelper.verticalSpaceSmall,
+                    _customizedButton(
+                      title: 'Order and cleanliness',
+                      value: '10',
+                      icon: Icons.delete,
+                      iconColor: AppColors.cE83A55,
+                    ),
+                    UIHelper.verticalSpaceSmall,
+                    _customizedButton(
+                      title: 'creativity',
+                      value: '10',
+                      icon: Icons.delete,
+                      iconColor: AppColors.cE83A55,
+                    ),
+                    UIHelper.verticalSpaceSmall,
+                    GroupToolsWidgets(
+                      gradientColors: [AppColors.c4CAF50, AppColors.c4CAF50],
+                      icon: Icon(Icons.add, size: 25, color: AppColors.cFFFFFF),
+                      title: 'Add New a Button',
+                      border: 1,
+                      textStyle: TextFontStyle.textFontStyleFigtreeMedium14W500
+                          .copyWith(fontSize: 14.sp, color: AppColors.cFFFFFF),
+                      onTap: () {},
+                    ),
+                    UIHelper.verticalSpaceSmall,
+                    Divider(color: AppColors.cDFE3E8, height: 30, thickness: 2),
+                    UIHelper.verticalSpaceSmall,
+                    CustomButtonTow(
+                      name: 'Save Change',
+                      onCallBack: () {},
+                      context: context,
+                    ),
+                  ],
+                ),
+              ),
           ],
         ),
-      ),
-    ),
-
-    if (isCustomizedButton)
-      Container(
-        padding: EdgeInsets.symmetric(vertical: 16.h),
-        decoration: BoxDecoration(
-          color: AppColors.cFFFFFF,
-          borderRadius: BorderRadius.circular(10.r),
-        ),
-        child: Column(
-          children: [
-            _customizedButton(
-              title: 'Collaboration',
-              value: '10',
-              icon: Icons.delete,
-              iconColor: AppColors.cE83A55,
-            ),
-            UIHelper.verticalSpaceSmall,
-             _customizedButton(
-              title: 'Queit Work',
-              value: '10',
-              icon: Icons.delete,
-              iconColor: AppColors.cE83A55,
-            ),
-             UIHelper.verticalSpaceSmall,
-             _customizedButton(
-              title: 'Order and cleanliness',
-              value: '10',
-              icon: Icons.delete,
-              iconColor: AppColors.cE83A55,
-            ),
-              UIHelper.verticalSpaceSmall,
-             _customizedButton(
-              title: 'creativity',
-              value: '10',
-              icon: Icons.delete,
-              iconColor: AppColors.cE83A55,
-            ),
-            UIHelper.verticalSpaceSmall,
-              GroupToolsWidgets(
-                  gradientColors: [AppColors.c4CAF50, AppColors.c4CAF50,],
-                  icon: Icon(Icons.add, size: 25, color: AppColors.cFFFFFF),
-                  title: 'Add New a Button',
-                  border: 1,
-                  textStyle: TextFontStyle.textFontStyleFigtreeMedium14W500
-                      .copyWith(fontSize: 14.sp, color: AppColors.cFFFFFF),
-                  onTap: () {},
-                ),
-                UIHelper.verticalSpaceSmall,
-                Divider(
-                  color: AppColors.cDFE3E8,
-                  height: 30,
-                  thickness: 2,
-                ),
-                UIHelper.verticalSpaceSmall,
-                CustomButtonTow(
-                  name: 'Save Change', 
-                  onCallBack: (){}, 
-                  context: context),
-          ],
-        ),
-      ),
-  ],
-),
-
-     
-     
         UIHelper.verticalSpaceMedium,
         Container(
           width: 335.w,
@@ -3335,11 +3329,11 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
 
   Widget _buildStatRow(String title, String value, Color dotColor) {
     return Container(
-    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
-    decoration: BoxDecoration(
-      color: AppColors.cF4F6F8,
-      borderRadius: BorderRadius.circular(16.r),
-    ),
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+      decoration: BoxDecoration(
+        color: AppColors.cF4F6F8,
+        borderRadius: BorderRadius.circular(16.r),
+      ),
       child: Row(
         children: [
           Container(
@@ -3369,84 +3363,73 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
     );
   }
 
-Widget _customizedButton({
-  required String title,
-  required String value,
-  required IconData icon,
-  required Color iconColor,
-}) {
-  return Container(
-    margin: EdgeInsets.only(bottom: 12.h),
-    padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
-    decoration: BoxDecoration(
-      border: Border.all(color: AppColors.cDFE3E8),
-      borderRadius: BorderRadius.circular(14.r),
-    ),
-    child: Row(
-      children: [
-        Expanded(
-          child: Container(
-            width: double.infinity,
+  Widget _customizedButton({
+    required String title,
+    required String value,
+    required IconData icon,
+    required Color iconColor,
+  }) {
+    return Container(
+      margin: EdgeInsets.only(bottom: 12.h),
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+      decoration: BoxDecoration(
+        border: Border.all(color: AppColors.cDFE3E8),
+
+        borderRadius: BorderRadius.circular(14.r),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Container(
+              width: double.infinity,
+              height: 44.h,
+              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8.r),
+                color: AppColors.cFFFFFF,
+                border: Border.all(color: AppColors.cF0F0F0, width: 2),
+              ),
+              child: Text(
+                title,
+                style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
+                  fontSize: 14.sp,
+                  color: AppColors.c3D3C36,
+                ),
+              ),
+            ),
+          ),
+          UIHelper.horizontalSpace(7.w),
+          Container(
+            width: 44.w,
             height: 44.h,
-            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
             decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8.r),
-            color: AppColors.cFFFFFF,
-            border: Border.all(
-              color: AppColors.cF0F0F0,
-              width: 2,
+              borderRadius: BorderRadius.circular(8.r),
+              color: AppColors.cFFFFFF,
+              border: Border.all(color: AppColors.cF0F0F0, width: 2),
             ),
-          ),
-            child: Text(
-              title,
-              style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
-                fontSize: 14.sp,
-                color: AppColors.c3D3C36,
+            child: Center(
+              child: Text(
+                value,
+                style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
+                  fontSize: 14.sp,
+                  color: AppColors.c595C53,
+                ),
               ),
             ),
           ),
-        ),
-        UIHelper.horizontalSpace(7.w),
-        Container(
-          width: 44.w,
-          height: 44.h,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8.r),
-            color: AppColors.cFFFFFF,
-            border: Border.all(
-              color: AppColors.cF0F0F0,
-              width: 2,
+          UIHelper.horizontalSpace(7.w),
+          Container(
+            width: 44.w,
+            height: 44.h,
+            decoration: BoxDecoration(
+              color: AppColors.cFFFFFF,
+              borderRadius: BorderRadius.circular(10.r),
+              border: Border.all(color: AppColors.cF0F0F0, width: 1),
             ),
+            child: Icon(icon, color: iconColor),
           ),
-          child: Center(
-            child: Text(
-              value,
-              style: TextFontStyle.textFontStyleFigtreeRegular16W400.copyWith(
-                fontSize: 14.sp,
-                color: AppColors.c595C53,
-              ),
-            ),
-          ),
-        ),
-        UIHelper.horizontalSpace(7.w),
-        Container(
-          width: 44.w,
-          height: 44.h,
-          decoration: BoxDecoration(
-            color: AppColors.cFFFFFF,
-            borderRadius: BorderRadius.circular(10.r),
-            border: Border.all(
-              color: AppColors.cF0F0F0,
-              width: 1,
-            ),
-          ),
-          child: Icon(icon, color: iconColor),
-        ),
-      ],
-    ),
-  );
-}
-
-
-
+        ],
+      ),
+    );
+  }
 }
