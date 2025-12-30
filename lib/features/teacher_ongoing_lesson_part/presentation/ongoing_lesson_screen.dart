@@ -155,7 +155,6 @@ class _OngoingLessonScreenState extends State<OngoingLessonScreen> {
                   ),
                 ),
               ),
-
               if (isPanelExpanded) _buildLessonDetailPanel(),
 
               UIHelper.verticalSpaceMedium,
